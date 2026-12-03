@@ -44,6 +44,11 @@ cilium:
 
   rollOutCiliumPods: true
 
+  # One node at a time (the default is two), so only one node is without its agent or proxy during an upgrade
+  updateStrategy:
+    rollingUpdate:
+      maxUnavailable: 1
+
   operator:
     # Two, so a drain doesn't leave new pods waiting for an IP
     replicas: 2
@@ -60,6 +65,9 @@ cilium:
         enabled: true
 
   envoy:
+    updateStrategy:
+      rollingUpdate:
+        maxUnavailable: 1
     prometheus:
       serviceMonitor:
         enabled: true
