@@ -29,6 +29,8 @@ env:
   NTFY_ATTACHMENT_CACHE_DIR: /var/lib/ntfy/attachments
   # Needed for instant notifications on iOS
   NTFY_UPSTREAM_BASE_URL: https://ntfy.sh
+  # Margin for alert groups with many alerts
+  NTFY_MESSAGE_SIZE_LIMIT: "16k"
   NTFY_ENABLE_METRICS: "true"
   NTFY_METRICS_LISTEN_HTTP: ":9090"
 
@@ -48,6 +50,30 @@ persistence:
   size: 1Gi
   mountPath: /var/lib/ntfy
   storageClass: zfs-fast
+
+# Used as `?template=alerts` by Alertmanager: the built-in one without the long Prometheus links
+configFiles:
+  - name: templates
+    mountPath: /etc/ntfy/templates
+    files:
+      alerts.yml: |
+        title: |
+          {{- if eq .status "firing" }}Alert{{ else }}Resolved{{ end }}: {{ (first .alerts).labels.alertname }}
+          {{- with .commonLabels.namespace }} ({{ . }}){{ end }}
+        message: |
+          {{- range .alerts }}
+          {{ .labels.severity }}:
+          {{- if .labels.pod }} {{ .labels.pod }}
+          {{- else if .labels.instance }} {{ .labels.instance }}
+          {{- else }} {{ .labels.job }}{{ end }}
+          {{- with .annotations.summary }}
+          {{ . }}
+          {{- end }}
+          {{- with .annotations.description }}
+          {{ . }}
+          {{- end }}
+          Since {{ .startsAt }}{{ if and .endsAt (ne .endsAt "0001-01-01T00:00:00Z") }}, until {{ .endsAt }}{{ end }}
+          {{ end }}
 
 route:
   enabled: true
