@@ -1,5 +1,5 @@
 ---
-name: cluster-triage
+name: cluster-debugger
 description: >-
   Use when an app is OutOfSync, Degraded, Progressing for too long, fails to sync or start, or a service misbehaves, to
   find the cause without changing anything. Returns the diagnosis and the proposed fix.

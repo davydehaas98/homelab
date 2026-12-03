@@ -1,11 +1,11 @@
 ---
-name: triage-updates
+name: check-updates
 description: >-
   Use when checking the open Renovate PRs, or asked which updates can be merged. Reviews every update that did not
   automerge, image tags included, before anything is merged.
 ---
 
-# Triage the open updates
+# Check the open updates
 
 Renovate automerges patch and digest updates once `validate` passes; everything else waits here. A small diff and a
 green check say nothing about breaking changes, so no update counts as easy without its release notes.
