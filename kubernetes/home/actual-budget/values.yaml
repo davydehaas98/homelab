@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/actualbudget/actual
-  tag: 26.11.0
+  tag: 26.12.0
 
 port: 5006
 
