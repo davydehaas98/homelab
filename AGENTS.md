@@ -40,11 +40,11 @@ storage node `midgard-0` (amd64) and the Raspberry Pi `vanaheim-0`, Cilium, and 
   (`192.168.15.0/24`); only `midgard-0` and the LAN reach them, and they only reach Mosquitto on `midgard-0`
   (`terraform/unifi/firewall.tf`).
 - **Traffic.** The UniFi gateway forwards 80, 443 and UDP 443 to the Envoy Gateway's L2 address (`192.168.10.56`), the
-  entry point; the home network reaches it on `192.168.200.56`.
-  The old domain `*.davydehaas.nl` serves Plex and redirects other names to `davydehaas.dev`
-  (`nlRedirects` in `kubernetes/core/envoy-gateway/values.yaml`); its DNS is a wildcard. Publish an app with an `HTTPRoute` on Gateway
-  `envoy-gateway` (`sectionName: web-https`), no Ingress. Every hostname needs a DNS record in `terraform/cloudflare/davydehaas.dev/dns_record.tf`:
-  `kubernetes_apps`, or `kubernetes_aliases` for `route.aliases`. Tools only for the home network go on Gateway
+  entry point; the home network reaches it on `192.168.200.56`. The old domain `*.davydehaas.nl` serves Plex and
+  redirects other names to `davydehaas.dev` (`nlRedirects` in `kubernetes/core/envoy-gateway/values.yaml`); its DNS is a
+  wildcard. Publish an app with an `HTTPRoute` on Gateway `envoy-gateway` (`sectionName: web-https`), no Ingress. Every
+  hostname needs a DNS record in `terraform/cloudflare/davydehaas.dev/dns_record.tf`: `kubernetes_apps`, or
+  `kubernetes_aliases` for `route.aliases`. Tools only for the home network go on Gateway
   `envoy-gateway-private` (`192.168.200.61`, not forwarded) under `*.mcp.davydehaas.dev`, and APIs under
   `*.lan.davydehaas.dev` with `oidc.privateHostname` of the library chart, each with a record in
   `kubernetes_private_apps`. The public gateway does not see real client addresses, so do not restrict by source address
@@ -56,11 +56,11 @@ storage node `midgard-0` (amd64) and the Raspberry Pi `vanaheim-0`, Cilium, and 
   `zfs-fast` (default, NVMe) or `zfs-tank` (RAIDZ1, for large files). A pod with such a volume can only run there and
   must tolerate its taint, which the library chart does. The media is a `local` volume on the same node. The RK1 nodes
   have no usable data disk, so node-local storage there (Longhorn) is not an option.
-- **Network.** Databases, caches and SeaweedFS only take connections from their own clients, through a `NetworkPolicy`
-  in the templates of the app. A new client of one needs a rule there; Hubble shows what Cilium drops.
+- **Network policies.** Databases, caches and SeaweedFS only take connections from their own clients, through a
+  `NetworkPolicy` in the templates of the app. A new client of one needs a rule there; Hubble shows what Cilium drops.
 - **Monitoring.** Prometheus picks up ServiceMonitors and PodMonitors from all namespaces. Its CRDs come from the
   `prometheus-crd` app, which must match the operator version. Grafana only reads dashboard ConfigMaps from its
-  own namespace.
+  own namespace. Querying Prometheus, Alertmanager and Loki: `kubernetes/monitoring/prometheus/README.md`.
 - **Sync.** Apps with `serverSideApply: true` also get the `ServerSideDiff` annotation, so defaults the API server
   adds don't show as `OutOfSync`.
 
@@ -70,8 +70,9 @@ CLI versions are pinned in `mise.toml`, and the dev container (`.devcontainer/`)
 dev container, never on the host, which may lack them or have other versions. Validate before pushing with
 `scripts/validate.sh` (yamllint on the plain YAML, see `.yamllint`, and per app the dependencies, lint, a render with a
 Namespace and the architectures of its images; `-t` adds the Terraform). The `validate` workflow runs it on the apps a
-pull request changes, and Renovate only automerges when it passes. `scripts/render-diff.sh` shows what a change does to
-an app's manifests. The same scripts debug an app (`scripts/debug-app.sh`) and seal a Secret (`scripts/seal-secret.sh`).
+pull request changes. Renovate bumps chart, image and tool versions, and automerges patch and digest updates only when
+it passes. `scripts/render-diff.sh` shows what a change does to an app's manifests, `scripts/debug-app.sh` debugs an
+app and `scripts/seal-secret.sh` seals a Secret.
 
 Library charts only render through an app that uses them. `kubectl apply --dry-run=server -f -` checks a render
 against the cluster.
@@ -85,5 +86,3 @@ hand, see `terraform/README.md`. Never commit `*.tfvars` or state.
 Run the scripts from `talos/`; `talos/README.md` is the runbook. A node config is `talosctl gen config` plus
 `<board>/nodes/<node>.yaml`, `patches/cluster.yaml` and, for the control plane, `patches/controlplane.yaml`.
 `talosctl` in `mise.toml` must equal the Talos version on the nodes.
-
-Renovate bumps chart, image and tool versions, and automerges patch and digest updates.
