@@ -1,11 +1,11 @@
 ---
-name: debug-argocd-app
+name: debug-app
 description: >-
-  Use when an app is OutOfSync, Degraded, Progressing for too long, or fails to sync or start. Read-only triage that
-  follows the way this cluster is wired, before anything is changed.
+  Use when an app is OutOfSync, Degraded, Progressing for too long, fails to sync or start, or misbehaves. Read-only
+  debugging that follows the way this cluster is wired, before anything is changed.
 ---
 
-# Debug an Argo CD app
+# Debug an app
 
 Read-only first: `get`, `describe`, `logs`, `events`. Do not sync, delete, restart or edit anything until the cause is
 known and the user agrees. The fix goes in git, as `AGENTS.md` says; a merge to `main` is a deployment.
@@ -15,8 +15,9 @@ Start with `scripts/debug-app.sh <app>`, which prints the Application, SealedSec
 logs and route status, and changes nothing. The steps say what to make of it and where to dig further.
 
 1. **Is it deployed at all?** The app needs `kubernetes/<group>/<app>/argocd.yaml` with `deploy: true`, and its
-   group in the generator of `kubernetes/core/argocd/templates/applicationset.yaml`. Then `kubectl -n argocd get application <app> -o yaml` and read
-   `status.conditions`, `status.sync`, `status.health` and `status.operationState.message`.
+   group in the generator of `kubernetes/core/argocd/templates/applicationset.yaml`. Then
+   `kubectl -n argocd get application <app> -o yaml` and read `status.conditions`, `status.sync`, `status.health` and
+   `status.operationState.message`.
 2. **Automated sync?** `autoSync: false` turns it off: OutOfSync is expected and only a manual sync moves it.
    **Health `Suspended`** is not a failure: a Deployment paused in the Argo CD UI (`spec.paused`, git never sets it,
    so it stays until `kubectl rollout resume`), a hibernated CloudNativePG cluster, or `suspend: true` in `argocd.yaml`.
@@ -42,12 +43,14 @@ logs and route status, and changes nothing. The steps say what to make of it and
    `logs --previous` for crash loops. Check, in order:
    - `ImagePullBackOff` or `exec format error`: the image has no build for the node (arm64 on the RK1s, amd64 on
      `midgard-0`).
-   - `Pending` on a PVC: the StorageClass, the dataset of a static volume, or a pod without the toleration of `midgard-0`.
+   - `Pending` on a PVC: the StorageClass, the dataset of a static volume, or a pod without the toleration of
+     `midgard-0`.
    - `ContainerCreating` with `verifyMount: volume is not ready`: the ZFSVolume lost `status.state`. Every pod that
      restarts then hangs, so check all of them (`kubernetes/storage/zfs-localpv/README.md`).
    - `FailedMount` on a Secret or ConfigMap: it is missing or in another namespace.
 8. **Reachable?** `kubectl -n <ns> get httproute` and check it is `Accepted` and `ResolvedRefs`, with parent Gateway
-   `envoy-gateway`, `sectionName: web-https`. Then the DNS record in `terraform/cloudflare/davydehaas.dev/dns_record.tf`.
+   `envoy-gateway`, `sectionName: web-https`. Then the DNS record in
+   `terraform/cloudflare/davydehaas.dev/dns_record.tf`.
    A `SecurityPolicy` whose Secret is missing breaks the route, and one left `Invalid` by an Authentik restart makes it
    answer 500 (skill `add-oidc-client`).
 

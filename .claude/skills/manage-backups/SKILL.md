@@ -1,5 +1,5 @@
 ---
-name: backups
+name: manage-backups
 description: >-
   Use when checking that the nightly backups ran, restoring a volume or database, or testing a restore. Covers Velero
   and the Barman plugin of CloudNativePG, and how to prove a restore without touching the real data.
@@ -30,9 +30,9 @@ Restore next to the real data first, also for a real recovery, and compare befor
 overwriting its volume needs the user's go-ahead.
 
 - **A volume, from Velero:** a Restore of `persistentvolumeclaims` only, with `namespaceMapping` to a test namespace, so
-  no second copy of an app starts. Stop if a restored claim has a `volumeName` of a real volume (`zfs-*`). It waits until
-  a pod uses the claim, so start one on `midgard-0` with its toleration. To select some claims, label them before the
-  Backup, as a Restore cannot pick them by name; remove the labels afterwards.
+  no second copy of an app starts. Stop if a restored claim has a `volumeName` of a real volume (`zfs-*`). It waits
+  until a pod uses the claim, so start one on `midgard-0` with its toleration. To select some claims, label them before
+  the Backup, as a Restore cannot pick them by name; remove the labels afterwards.
 - **A database, from Barman:** a temporary Cluster next to the real one, as in the CloudNativePG README. No `plugins` of
   its own in a test, so it does not write to the same path.
 - **A database on a snapshot:** start its image on the restored claim with the settings of the real pod, on a local

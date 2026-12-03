@@ -11,9 +11,9 @@ Read `AGENTS.md` and, for single-container apps, `kubernetes/_library/app/README
 tick each off before reporting the app as done.
 
 1. **Start from `kubernetes/_base/`.** Copy the whole directory, including `templates/namespace.yaml` and `argocd.yaml`;
-   Argo CD does not create namespaces, so an app without one fails to sync. Fill in every blank in the copy (chart name, namespace
-   name). The namespace equals `namespace:` in the app's `argocd.yaml`, else the app name. An app in another app's
-   namespace, such as `media-server`, leaves out `namespace.yaml`.
+   Argo CD does not create namespaces, so an app without one fails to sync. Fill in every blank in the copy (chart
+   name, namespace name). The namespace equals `namespace:` in the app's `argocd.yaml`, else the app name. An app in
+   another app's namespace, such as `media-server`, leaves out `namespace.yaml`.
 2. **Library app** (single container): `Chart.yaml` with the `app` dependency, `templates/app.yaml` with
    `{{ include "app.resources" . }}`, the rest in `values.yaml`. **Upstream chart**: the chart as a dependency.
 3. **Register it** in the copied `argocd.yaml`: `deploy: true`, plus `namespace:` and the other keys from
@@ -26,8 +26,8 @@ tick each off before reporting the app as done.
 6. **Login**: Authentik OIDC (the `add-oidc-client` skill), or the app's own. Kyverno's `require-route-login` refuses a
    route without a login, so an app without one sets `route.auth` (library README). Commit the sealed credentials in the
    same change as the policy. Other secrets: the `seal-secret` skill.
-7. **Storage and monitoring**: a volume as in the library README (`zfs-fast` by default, `zfs-tank` for large files), and
-   a ServiceMonitor, PodMonitor or dashboard ConfigMap when the app exposes metrics. Velero backs up a new volume by
+7. **Storage and monitoring**: a volume as in the library README (`zfs-fast` by default, `zfs-tank` for large files),
+   and a ServiceMonitor, PodMonitor or dashboard ConfigMap when the app exposes metrics. Velero backs up a new volume by
    itself; a claim not worth keeping gets the label `velero.io/exclude-from-backup: "true"`. A media app mounts its own
    folder of the `media` claim (`kubernetes/media-server/media-server/README.md`), which must exist with the owner of
    the media before the first deploy.
