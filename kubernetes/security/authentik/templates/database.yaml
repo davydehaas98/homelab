@@ -6,8 +6,9 @@ metadata:
     # Hibernates while the app is suspended
     cnpg.io/hibernation: {{ if eq (toString .Values.suspend) "true" }}"on"{{ else }}"off"{{ end }}
 spec:
-  instances: 1
-  # With one instance, its budget would block every drain
+  # A replica, so an update switches over in seconds instead of stopping every login. Both run on midgard-0 (the
+  # volumes are there), which is also why a budget would block its drain.
+  instances: 2
   enablePDB: false
   plugins:
     - name: barman-cloud.cloudnative-pg.io
@@ -35,8 +36,9 @@ spec:
     pvcTemplate:
       accessModes:
         - ReadWriteOnce
+      # The first instance's claim stays bound to the static volume zfs-authentik-database through its claimRef; the
+      # replica gets a new dataset
       storageClassName: zfs-fast
-      volumeName: zfs-authentik-database
       resources:
         requests:
           storage: 2Gi
