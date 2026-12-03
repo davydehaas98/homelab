@@ -1,12 +1,12 @@
 ---
-name: review-chart-upgrade
+name: review-update
 description: >-
-  Use when reviewing a Renovate PR or bump of a Helm chart dependency or image that did not automerge (minor or major),
-  or before bumping one by hand. Finds renamed values, changed defaults, CRD changes and delete hooks before the merge
-  deploys it.
+  Use when reviewing a Renovate PR or bump of a Helm chart or image tag that did not automerge (minor or major), or
+  before bumping one by hand. Finds breaking changes, renamed values, changed defaults, CRD changes and delete hooks
+  before the merge deploys it.
 ---
 
-# Review a chart upgrade
+# Review an update
 
 Renovate automerges patch and digest updates of the charts and image tags; the rest waits for a review, an image tag
 alone included. A merge to `main` deploys.

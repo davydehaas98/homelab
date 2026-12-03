@@ -13,7 +13,7 @@ green check say nothing about breaking changes, so no update counts as easy with
 1. **List** the open PRs with their checks (`gh pr list`; without a login, the Renovate branches with `git fetch` and
    the checks from the GitHub API). Leave patch and digest updates to the automerge, and group a minor that a newer one
    of the same package replaces with that newer one.
-2. **Review** every remaining update, chart or image tag alike, with one `upgrade-reviewer` agent each, in parallel.
+2. **Review** every remaining update, chart or image tag alike, with one `update-reviewer` agent each, in parallel.
    Tools only used in CI or the dev container need their release notes read, not a render.
 3. **Compare with use** where the risk is in the app's own configuration rather than the manifests: the breaking
    changes of a Home Assistant release against the integrations in `.storage` (the `hass-inspector` agent), and of
