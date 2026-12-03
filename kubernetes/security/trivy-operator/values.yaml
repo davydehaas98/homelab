@@ -32,9 +32,12 @@ trivy-operator:
   trivy:
     # A cache, downloaded again after a restart
     storageClassEnabled: false
+    # Scans of large images (authentik, dispatcharr) took longer than 5m at 500m CPU and were retried endlessly
+    timeout: "15m0s"
     # Scans of large images filled a node's /var and caused evictions
     resources:
       limits:
+        cpu: 1000m
         ephemeralStorage: 2Gi
       requests:
         ephemeralStorage: 512Mi
