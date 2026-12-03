@@ -1,5 +1,8 @@
 # Kyverno audits the pod configuration, so only the image and secret scanners run
 trivy-operator:
+  # Without job: each hourly Velero maintenance Job got its own scan of the same image
+  targetWorkloads: "pod,replicaset,replicationcontroller,statefulset,daemonset,cronjob"
+
   operator:
     builtInTrivyServer: true
     configAuditScannerEnabled: false
