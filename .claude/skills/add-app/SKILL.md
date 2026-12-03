@@ -1,6 +1,8 @@
 ---
 name: add-app
-description: Use when adding a new app to the cluster (a new directory under kubernetes/). Checklist of everything a new app needs, including the files that are easy to forget.
+description: >-
+  Use when adding a new app to the cluster (a new directory under kubernetes/). Checklist of everything a new app needs,
+  including the files that are easy to forget.
 ---
 
 # Add an app

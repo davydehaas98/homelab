@@ -1,12 +1,15 @@
 ---
 name: review-chart-upgrade
-description: Use when reviewing a Renovate PR or bump of a Helm chart dependency or image that did not automerge (minor or major), or before bumping one by hand. Finds renamed values, changed defaults, CRD changes and delete hooks before the merge deploys it.
+description: >-
+  Use when reviewing a Renovate PR or bump of a Helm chart dependency or image that did not automerge (minor or major),
+  or before bumping one by hand. Finds renamed values, changed defaults, CRD changes and delete hooks before the merge
+  deploys it.
 ---
 
 # Review a chart upgrade
 
-Renovate automerges patch and digest updates of the charts and image tags; the rest waits for a review. A merge to
-`main` deploys.
+Renovate automerges patch and digest updates of the charts and image tags; the rest waits for a review, an image tag
+alone included. A merge to `main` deploys.
 
 1. **Read the release notes** between the two versions (the chart's changelog or GitHub releases, and the app's for a
    new app version): breaking changes, renamed or removed values, new required values, minimum Kubernetes version.

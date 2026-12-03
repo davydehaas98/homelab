@@ -1,6 +1,8 @@
 ---
 name: add-oidc-client
-description: Use when an app should be behind the Authentik login (OIDC) on its route. Covers the Authentik client, the sealed credentials, and the route policy, which must land together.
+description: >-
+  Use when an app should be behind the Authentik login (OIDC) on its route. Covers the Authentik client, the sealed
+  credentials, and the route policy, which must land together.
 ---
 
 # Add an OIDC client

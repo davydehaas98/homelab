@@ -1,6 +1,8 @@
 ---
 name: debug-argocd-app
-description: Use when an app is OutOfSync, Degraded, Progressing for too long, or fails to sync or start. Read-only triage that follows the way this cluster is wired, before anything is changed.
+description: >-
+  Use when an app is OutOfSync, Degraded, Progressing for too long, or fails to sync or start. Read-only triage that
+  follows the way this cluster is wired, before anything is changed.
 ---
 
 # Debug an Argo CD app

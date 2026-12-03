@@ -1,6 +1,8 @@
 ---
 name: fix-policy-reports
-description: Use when the Kyverno policy reports show failing policies (Pod Security Standards), or before adding an exemption. Reads the reports, separates stale entries from real ones, and fixes in the chart before exempting.
+description: >-
+  Use when the Kyverno policy reports show failing policies (Pod Security Standards), or before adding an exemption.
+  Reads the reports, separates stale entries from real ones, and fixes in the chart before exempting.
 ---
 
 # Fix failing policy reports

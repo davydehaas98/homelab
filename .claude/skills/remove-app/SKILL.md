@@ -1,6 +1,8 @@
 ---
 name: remove-app
-description: Use when an app should be stopped for a while or removed from the cluster for good. deploy false only removes the Argo CD Application and leaves everything running, so this lists what else has to go, in order.
+description: >-
+  Use when an app should be stopped for a while or removed from the cluster for good. deploy false only removes the Argo
+  CD Application and leaves everything running, so this lists what else has to go, in order.
 ---
 
 # Stop or remove an app

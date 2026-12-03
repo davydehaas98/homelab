@@ -1,6 +1,9 @@
 ---
 name: upgrade-reviewer
-description: Use to review one Renovate PR or bump of a Helm chart dependency or image that did not automerge (minor or major), or before bumping one by hand. Returns a verdict with what has to change in the values. Read-only; give one PR or app per agent, several can run at once.
+description: >-
+  Use to review one Renovate PR or bump of a Helm chart dependency or image that did not automerge (minor or major), or
+  before bumping one by hand. Returns a verdict with what has to change in the values. Read-only; give one PR or app per
+  agent, several can run at once.
 tools: Bash, Read, Grep, Glob, WebFetch
 model: opus
 effort: high

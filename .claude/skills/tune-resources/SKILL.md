@@ -1,6 +1,8 @@
 ---
 name: tune-resources
-description: Use when setting or changing CPU and memory requests and limits of apps, or when the cluster's summed limits or requests look too high or too low. Sizes from VPA recommendations and actual use, with the rounding the user wants.
+description: >-
+  Use when setting or changing CPU and memory requests and limits of apps, or when the cluster's summed limits or
+  requests look too high or too low. Sizes from VPA recommendations and actual use, with the rounding the user wants.
 ---
 
 # Tune requests and limits

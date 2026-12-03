@@ -1,6 +1,8 @@
 ---
 name: backups
-description: Use when checking that the nightly backups ran, restoring a volume or database, or testing a restore. Covers Velero and the Barman plugin of CloudNativePG, and how to prove a restore without touching the real data.
+description: >-
+  Use when checking that the nightly backups ran, restoring a volume or database, or testing a restore. Covers Velero
+  and the Barman plugin of CloudNativePG, and how to prove a restore without touching the real data.
 ---
 
 # Check or restore backups

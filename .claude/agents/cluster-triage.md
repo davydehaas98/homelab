@@ -1,6 +1,8 @@
 ---
 name: cluster-triage
-description: Use when an app is OutOfSync, Degraded, Progressing for too long, fails to sync or start, or a service misbehaves, to find the cause without changing anything. Returns the diagnosis and the proposed fix.
+description: >-
+  Use when an app is OutOfSync, Degraded, Progressing for too long, fails to sync or start, or a service misbehaves, to
+  find the cause without changing anything. Returns the diagnosis and the proposed fix.
 tools: Bash, Read, Grep, Glob
 model: sonnet
 effort: high

@@ -1,6 +1,8 @@
 ---
 name: validator
-description: Use after changing files under kubernetes/ or terraform/, before a commit, to run the repository's validation in the dev container and get back only what fails. Changes nothing.
+description: >-
+  Use after changing files under kubernetes/ or terraform/, before a commit, to run the repository's validation in the
+  dev container and get back only what fails. Changes nothing.
 tools: Bash, Read, Grep, Glob
 model: haiku
 effort: low

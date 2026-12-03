@@ -1,6 +1,8 @@
 ---
 name: seal-secret
-description: Use when a Secret has to be added or changed in the cluster (a password, token, credentials file). Seals it as a SealedSecret without writing or printing the plaintext.
+description: >-
+  Use when a Secret has to be added or changed in the cluster (a password, token, credentials file). Seals it as a
+  SealedSecret without writing or printing the plaintext.
 ---
 
 # Seal a secret
