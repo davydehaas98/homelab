@@ -1,0 +1,49 @@
+# Restored from the home server. The other settings are in the server.properties of its world.
+image:
+  repository: docker.io/itzg/minecraft-server
+  tag: 2026.12.0-java8
+
+port: 25565
+
+podSecurityContext:
+  fsGroup: 1000
+  runAsUser: 1000
+  runAsGroup: 1000
+  runAsNonRoot: true
+
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+
+env:
+  EULA: "TRUE"
+  VERSION: "1.12.2"
+  # FTB Revelation 3.6.0
+  TYPE: FTBA
+  FTB_MODPACK_ID: "35"
+  FTB_MODPACK_VERSION_ID: "2129"
+  INIT_MEMORY: 2G
+  MAX_MEMORY: 6G
+
+# The server port is TCP
+probe:
+  tcpSocket:
+    port: 25565
+
+resources:
+  limits:
+    memory: 8Gi
+  requests:
+    cpu: 500m
+    memory: 3Gi
+
+persistence:
+  size: 20Gi
+  mountPath: /data
+  storageClass: zfs-fast
+
+service:
+  type: LoadBalancer
+  annotations:
+    lbipam.cilium.io/ips: 192.168.200.66
