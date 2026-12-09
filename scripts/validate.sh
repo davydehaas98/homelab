@@ -89,7 +89,7 @@ done
 
 if [ -n "${TERRAFORM}" ]; then
     echo "Validating terraform.."
-    for STACK in terraform/cloudflare/davydehaas.dev terraform/cloudflare/davydehaas.nl terraform/devopsarr terraform/unifi; do
+    for STACK in terraform/bootstrap terraform/cloudflare/davydehaas.dev terraform/cloudflare/davydehaas.nl terraform/devopsarr terraform/unifi; do
         echo "-- ${STACK}"
         LOCKED=""
         [ -f "${STACK}/.terraform.lock.hcl" ] && LOCKED=1

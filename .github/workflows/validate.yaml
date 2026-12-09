@@ -28,7 +28,7 @@ jobs:
       - name: Setup tools
         uses: jdx/mise-action@v5.5.0
         with:
-          install_args: crane helm uv yq pipx:yamllint
+          install_args: crane helm terraform uv yq pipx:yamllint
 
       # The changed apps, and every app of the library chart when it changed
       - name: Find changed apps
@@ -49,4 +49,4 @@ jobs:
           echo "apps=${APPS}" >> "$GITHUB_OUTPUT"
 
       - name: Validate
-        run: sh scripts/validate.sh ${{ steps.apps.outputs.apps }}
+        run: sh scripts/validate.sh -t ${{ steps.apps.outputs.apps }}

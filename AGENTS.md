@@ -70,9 +70,9 @@ CLI versions are pinned in `mise.toml`, and the dev container (`.devcontainer/`)
 dev container, never on the host, which may lack them or have other versions. Validate before pushing with
 `scripts/validate.sh` (yamllint on the plain YAML, see `.yamllint`, and per app the dependencies, lint, a render with a
 Namespace and the architectures of its images; `-t` adds the Terraform). The `validate` workflow runs it on the apps a
-pull request changes. Renovate bumps chart, image and tool versions, and automerges patch and digest updates only when
-it passes. `scripts/render-diff.sh` shows what a change does to an app's manifests, `scripts/debug-app.sh` debugs an
-app and `scripts/seal-secret.sh` seals a Secret.
+pull request changes, always with `-t`. Renovate bumps chart, image and tool versions, and automerges patch and digest
+updates only when it passes. `scripts/render-diff.sh` shows what a change does to an app's manifests,
+`scripts/debug-app.sh` debugs an app and `scripts/seal-secret.sh` seals a Secret.
 
 Library charts only render through an app that uses them. `kubectl apply --dry-run=server -f -` checks a render
 against the cluster.
