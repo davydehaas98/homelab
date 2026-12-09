@@ -18,7 +18,7 @@ securityContext:
 
 env:
   EULA: "TRUE"
-  VERSION: LATEST
+  VERSION: "26.3"
   INIT_MEMORY: 1G
   MAX_MEMORY: 3G
   SERVER_NAME: vanilla
