@@ -1,8 +1,8 @@
 apiVersion: v2
 name: authentik
-version: 1.0.2
+version: 1.0.3
 
 dependencies:
   - name: authentik
-    version: 2026.8.7
+    version: 2026.11.0
     repository: https://charts.goauthentik.io
