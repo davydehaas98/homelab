@@ -1,7 +1,7 @@
 # Users and tokens: see README.md
 image:
   repository: docker.io/binwiederhier/ntfy
-  tag: v2.38.3
+  tag: v2.38.4
 
 port: 8080
 metricsPort: 9090
