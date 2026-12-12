@@ -1,8 +1,8 @@
 apiVersion: v2
 name: prometheus
-version: 2.0.17
+version: 2.0.18
 
 dependencies:
   - name: kube-prometheus-stack
-    version: 94.6.0
+    version: 96.2.1
     repository: https://prometheus-community.github.io/helm-charts
