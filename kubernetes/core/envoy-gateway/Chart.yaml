@@ -4,5 +4,5 @@ version: 1.0.17
 
 dependencies:
   - name: gateway-helm
-    version: 1.10.0
+    version: 1.10.1
     repository: oci://docker.io/envoyproxy
