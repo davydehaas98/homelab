@@ -14,7 +14,7 @@ stern = "1.35.0"
 # Keep equal to the Talos version on the nodes
 talosctl = "1.14.7"
 # Keep equal to the version in the terraform-cloudflare workflow
-terraform = "1.17.2"
+terraform = "1.17.3"
 # For pipx
 uv = "0.13.12"
 yq = "4.54.3"
