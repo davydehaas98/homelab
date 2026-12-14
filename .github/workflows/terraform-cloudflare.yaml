@@ -44,7 +44,7 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
-          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/${{ matrix.role }}
+          role-to-assume: arn:aws:iam::043752923123:role/${{ matrix.role }}
           aws-region: eu-central-1
 
       # The version of mise.toml

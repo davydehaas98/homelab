@@ -86,7 +86,7 @@ Library charts only render through an app that uses them, so after changing `_li
 depends on it. `kubectl apply --dry-run=server -f -` checks a render against the cluster.
 
 Terraform without credentials: `terraform init -backend=false && terraform validate && terraform fmt -check`. CI
-applies both `cloudflare/` stacks and `oci/` on a merge to `main`, and `aws-bootstrap/`, `devopsarr/`, `oci-bootstrap/`
+applies both `cloudflare/` stacks, `aws/` and `oci/` on a merge to `main`, and `aws-bootstrap/`, `devopsarr/`, `oci-bootstrap/`
 and `unifi/` are applied by hand, see `docs/terraform/index.md`. Never commit `*.tfvars` or state.
 
 ## Talos

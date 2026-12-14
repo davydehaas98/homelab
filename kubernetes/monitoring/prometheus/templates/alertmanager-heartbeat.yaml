@@ -1,0 +1,14 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: alertmanager-heartbeat
+  namespace: prometheus
+spec:
+  encryptedData:
+    credentials: AgA+5Ud+j6BAnhCSdW50L4wSDt7DU0qH4GLfZrvxboLGbYngoPt917yocEiJkosPNdPGlDKeeGsrdRgGuffPH93q66Yfv7WF6DNW3athaIKOd0BpuDeWGHdVL3cMiqyArZJR36QSO+yQh74IiJ4x9K+yscSRZpMqXu5QFuw9kwZHVtD6eW63SsVQhze8cfW4e3KWSYtHP4JEsBDF+toJDy6WzrZRwOrqSeSRtU3jktVuYGai2ZrVgjI7caPTuwWmJHFyaN3ImF8eye3weNbakYsLTMjRisGbkZa5uE9xEuPXgFIfbhvHe1UIwrcwGadv7oBr1pmgghDVwqm56KoGMYDm89pXRYyJTlVnr3Tb2er+I+LfVBFGbQDGPyErt6xo+mwlEEL/QrGF4OzZZIzmVP2sL9hnj/qaMxP5M11/ngyNQZjfPf2vZ0RpSUIYNAToVZ8ywAU15yy8TrliS7d9cXnaOaIxZsMgzC+TfQjavHnKIylazFYpw+Ia9rx2wlT433p6I3OjT6sC5wHF26Qc/mo44t9Ht7b73LJ5nP3frfO0U2dOOrxLu1gkqOdF9qRyURnqDz3sOMCDz8DUFXcNrpxseHcPkz4YoKmEUw9ITg7ERdSU2u80Xs+Bz/W93Qbpdi8D/DZ6PHp2+PV/eomoQN6pvYIyYJaqXFcW4AIEY6WxHWB2RMI+NbpDWTEBux9XX+2rIwCvyVWCmNQX2pnsLT0lwePvvQbizxxChMKi/cxbogRpkLjDOyEsloUdNTK0e9KWw58r1j8z8FucgTIcy5dQpRkurnMQdQl/ypaWVMKlnLL2hueWLdkj+wX7W+FZhVavMZPzhbr7hElXeWGQNYNd
+  template:
+    metadata:
+      name: alertmanager-heartbeat
+      namespace: prometheus
+    type: Opaque

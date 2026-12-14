@@ -1,0 +1,104 @@
+# Copies the backup buckets on SeaweedFS to S3, encrypted by rclone before they leave. It runs here for the Velero
+# identity of SeaweedFS, which can read every bucket, and for the network policy of SeaweedFS.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: offsite-backup
+spec:
+  schedule: {{ .Values.offsite.schedule | quote }}
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          automountServiceAccountToken: false
+          restartPolicy: OnFailure
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            runAsNonRoot: true
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: rclone
+              image: {{ .Values.offsite.image.repository }}:{{ .Values.offsite.image.tag }}
+              imagePullPolicy: IfNotPresent
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  set -eu
+                  export RCLONE_CONFIG_CRYPT_PASSWORD="$(printf %s "$CRYPT_PASSWORD" | rclone obscure -)"
+                  export RCLONE_CONFIG_CRYPT_PASSWORD2="$(printf %s "$CRYPT_SALT" | rclone obscure -)"
+                  for bucket in {{ join " " .Values.offsite.buckets }}; do
+                    rclone sync "seaweedfs:$bucket" "crypt:$bucket" \
+                      --fast-list --update --use-server-modtime --transfers 8 --stats-one-line --stats 5m -v
+                  done
+              env:
+                - name: RCLONE_CONFIG
+                  value: /tmp/rclone.conf
+                - name: AWS_SHARED_CREDENTIALS_FILE
+                  value: /credentials/cloud
+                - name: RCLONE_CONFIG_SEAWEEDFS_TYPE
+                  value: s3
+                - name: RCLONE_CONFIG_SEAWEEDFS_PROVIDER
+                  value: Other
+                - name: RCLONE_CONFIG_SEAWEEDFS_ENDPOINT
+                  value: http://seaweedfs-all-in-one.seaweedfs:8333
+                - name: RCLONE_CONFIG_SEAWEEDFS_ENV_AUTH
+                  value: "true"
+                - name: RCLONE_CONFIG_AWS_TYPE
+                  value: s3
+                - name: RCLONE_CONFIG_AWS_PROVIDER
+                  value: AWS
+                - name: RCLONE_CONFIG_AWS_REGION
+                  value: {{ .Values.offsite.region }}
+                # The user may not look up or create the bucket
+                - name: RCLONE_CONFIG_AWS_NO_CHECK_BUCKET
+                  value: "true"
+                - name: RCLONE_CONFIG_AWS_ACCESS_KEY_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: offsite-backup-credentials
+                      key: access-key-id
+                - name: RCLONE_CONFIG_AWS_SECRET_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: offsite-backup-credentials
+                      key: secret-access-key
+                - name: RCLONE_CONFIG_CRYPT_TYPE
+                  value: crypt
+                - name: RCLONE_CONFIG_CRYPT_REMOTE
+                  value: aws:{{ .Values.offsite.bucket }}
+                - name: CRYPT_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: offsite-backup-credentials
+                      key: password
+                - name: CRYPT_SALT
+                  valueFrom:
+                    secretKeyRef:
+                      name: offsite-backup-credentials
+                      key: salt
+              resources:
+                {{- toYaml .Values.offsite.resources | nindent 16 }}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop:
+                    - ALL
+              volumeMounts:
+                - name: tmp
+                  mountPath: /tmp
+                - name: credentials
+                  mountPath: /credentials
+                  readOnly: true
+          volumes:
+            - name: tmp
+              emptyDir: {}
+            - name: credentials
+              secret:
+                secretName: velero-credentials

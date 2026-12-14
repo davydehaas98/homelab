@@ -27,6 +27,13 @@
       "automerge": false
     },
     {
+      "description": "An Authentik patch stays in its release line (2026.11), so it is a real patch.",
+      "matchPackageNames": ["authentik"],
+      "matchDatasources": ["helm"],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
+    },
+    {
       "description": "The personal website is my own image, so every release merges.",
       "matchPackageNames": [
         "ghcr.io/davydehaas98/personal-website"

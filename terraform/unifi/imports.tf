@@ -77,3 +77,8 @@ import {
   to = unifi_device_port.switch[each.key]
   id = "${local.switch_mac}/${each.key}"
 }
+
+import {
+  to = unifi_device_port.gateway_midgard
+  id = "0c:ea:14:61:52:39/1"
+}

@@ -13,7 +13,7 @@ kept from when this lived in `home-server`.
 
 **CI** (`.github/workflows/terraform-cloudflare.yaml`) runs a job per zone, for this stack and `davydehaas.nl`, on
 pushes to `main` that touch `terraform/cloudflare/` and on manual runs. A plan with changes is applied right after, with
-no approval, so a merge to `main` changes DNS. It needs the repository secrets `AWS_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`
+no approval, so a merge to `main` changes DNS. It needs the repository secrets `CLOUDFLARE_API_TOKEN`
 (DNS, Zone Settings and SSL and Certificates edit on both zones) and `SERVER_IPV4_ADDRESS`. The IAM roles
 `github-state-cloudflare-dev` and `github-state-cloudflare-nl` come from the
 [`aws-bootstrap`](aws-bootstrap.md) stack, and their trust policies must allow the subject

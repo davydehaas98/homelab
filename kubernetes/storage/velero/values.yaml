@@ -82,10 +82,31 @@ velero:
     daily:
       schedule: "0 2 * * *"
       template:
-        ttl: 720h
+        ttl: 168h
         snapshotVolumes: true
         snapshotMoveData: true
         excludedNamespaces:
           - loki
           - prometheus
           - seaweedfs
+
+# The off-site copy, an hour after talos-backup (templates/offsite-backup.yaml, terraform/aws-bootstrap/backup.tf)
+offsite:
+  image:
+    repository: docker.io/rclone/rclone
+    tag: 1.76.1
+
+  schedule: "0 4 * * *"
+  region: eu-central-1
+  bucket: davydehaas-homelab-backup
+  buckets:
+    - velero
+    - cnpg
+    - talos-backup
+
+  resources:
+    limits:
+      memory: 512Mi
+    requests:
+      cpu: 10m
+      memory: 128Mi

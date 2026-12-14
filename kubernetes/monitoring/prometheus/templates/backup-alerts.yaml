@@ -36,6 +36,17 @@ spec:
           annotations:
             summary: "Prometheus has no Velero backup metrics"
             description: "Check the ServiceMonitor `velero` and its target in Prometheus."
+        # Counts from the CronJob's creation until the first run succeeds
+        - alert: OffsiteBackupTooOld
+          expr: >-
+            time() - (kube_cronjob_status_last_successful_time{namespace="velero", cronjob="offsite-backup"}
+            or kube_cronjob_created{namespace="velero", cronjob="offsite-backup"}) > 26 * 3600
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{`The last copy of the backups to S3 is {{ $value | humanizeDuration }} old`}}"
+            description: "Check the Jobs of CronJob `offsite-backup` in velero and their logs."
     - name: cloudnative-pg
       rules:
         - alert: DatabaseBackupTooOld

@@ -2,7 +2,7 @@
 
 Source: [`kubernetes/storage/velero/`](https://github.com/davydehaas98/homelab/tree/main/kubernetes/storage/velero)
 
-Backs up cluster resources and volumes daily at 02:00 UTC (kept 30 days) to the `velero` bucket on SeaweedFS, whose data
+Backs up cluster resources and volumes daily at 02:00 UTC (kept 7 days) to the `velero` bucket on SeaweedFS, whose data
 is on `tank`. Each volume gets a CSI snapshot, which a data mover pod copies to the bucket with Kopia before the snapshot
 is removed, so every file in a volume is from the same moment. A new volume is included without any setting.
 
@@ -12,7 +12,38 @@ cache. A pod with the annotation `backup.velero.io/backup-volumes` would get a c
 snapshot, so don't set it.
 
 The CloudNativePG databases also have their own backups, see [`storage/cloudnative-pg`](cloudnative-pg.md).
-Nothing here protects against losing `tank`.
+## Repository password
+
+Kopia encrypts the volume backups with the password in `templates/velero-repo-credentials.yaml`, which is in 1Password.
+Velero can't change it for existing backups: with a new password, delete the backups, their `BackupRepository` objects
+and the data in the bucket first.
+
+## Off-site copy
+
+`templates/offsite-backup.yaml` copies the buckets `velero`, `cnpg` and `talos-backup` to the S3 bucket
+`davydehaas-homelab-backup` daily at 04:00 UTC, with `rclone crypt`. The bucket and its user are in
+[`terraform/aws-bootstrap`](../terraform/aws-bootstrap.md); old versions are kept 7 days. It is the only backup that
+survives losing `tank`, and it needs the encryption password and salt, which are in 1Password.
+
+Make an access key for the IAM user `homelab-backup` and two random values in 1Password, then seal them from the
+repository root:
+
+```shell
+read -r -p 'Access key ID: ' id
+read -r -s -p 'Secret access key: ' key && echo
+read -r -s -p 'Encryption password: ' password && echo
+read -r -s -p 'Salt: ' salt && echo
+printf '%s\n' "$id" "$key" "$password" "$salt" |
+  jq -Rn '[inputs] | {apiVersion: "v1", kind: "Secret", type: "Opaque",
+    metadata: {name: "offsite-backup-credentials", namespace: "velero"},
+    stringData: {"access-key-id": .[0], "secret-access-key": .[1], password: .[2], salt: .[3]}}' |
+  kubeseal --controller-namespace kube-system --controller-name sealed-secrets-controller --format yaml \
+    > kubernetes/storage/velero/templates/offsite-backup-credentials.yaml
+unset id key password salt
+```
+
+Restore: with the same `rclone` settings as the CronJob, `rclone copy crypt:<bucket> seaweedfs:<bucket>`, then restore
+as usual.
 
 `templates/velero-credentials.yaml` holds the `velero` identity of SeaweedFS and is sealed together with SeaweedFS's
 config, see the [SeaweedFS docs](seaweedfs.md#credentials). That rotates the Loki credentials too: restart

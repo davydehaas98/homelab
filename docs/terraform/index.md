@@ -4,6 +4,7 @@ One stack per directory, each with its own page.
 
 - [`aws-bootstrap`](aws-bootstrap.md): the S3 state bucket, the AWS cost budget and the CI roles of the other
   stacks, applied by hand.
+- [`aws`](aws.md): an email when the home goes quiet, applied by CI on a merge to `main`.
 - [`cloudflare/davydehaas.dev`](cloudflare-davydehaas-dev.md) and
   [`cloudflare/davydehaas.nl`](cloudflare-davydehaas-nl.md): DNS records of the two domains, each with its own
   state, applied by CI on a merge to `main`.

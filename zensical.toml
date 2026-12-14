@@ -29,6 +29,7 @@ nav = [
   { "Talos" = "talos.md" },
   { "Terraform" = [
     "terraform/index.md",
+    "terraform/aws.md",
     "terraform/aws-bootstrap.md",
     "terraform/cloudflare-davydehaas-dev.md",
     "terraform/cloudflare-davydehaas-nl.md",

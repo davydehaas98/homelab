@@ -88,16 +88,26 @@ kube-prometheus-stack:
           - namespace
           - alertname
         routes:
-          # Always fires, to prove the pipeline works
-          - receiver: "null"
+          # Always fires, so AWS can tell when it stops (terraform/aws)
+          - receiver: heartbeat
             matchers:
               - alertname = "Watchdog"
+            group_wait: 0s
+            group_interval: 1m
+            repeat_interval: 5m
           # Only says that another alert is suppressed
           - receiver: "null"
             matchers:
               - alertname = "InfoInhibitor"
       receivers:
         - name: "null"
+        # The keys are in the credentials file of Secret alertmanager-heartbeat
+        - name: heartbeat
+          sns_configs:
+            - topic_arn: arn:aws:sns:eu-central-1:043752923123:homelab-heartbeat
+              sigv4:
+                region: eu-central-1
+              send_resolved: false
         - name: default
           discord_configs:
             - webhook_url_file: /etc/alertmanager/secrets/alertmanager-discord/webhook-url
@@ -114,6 +124,21 @@ kube-prometheus-stack:
       secrets:
         - alertmanager-discord
         - alertmanager-ntfy
+      # Optional, so a missing Secret only stops the heartbeat, not Alertmanager
+      volumes:
+        - name: heartbeat
+          secret:
+            secretName: alertmanager-heartbeat
+            optional: true
+      volumeMounts:
+        - name: heartbeat
+          mountPath: /etc/alertmanager/heartbeat
+          readOnly: true
+      containers:
+        - name: alertmanager
+          env:
+            - name: AWS_SHARED_CREDENTIALS_FILE
+              value: /etc/alertmanager/heartbeat/credentials
       resources:
         limits:
           memory: 150Mi

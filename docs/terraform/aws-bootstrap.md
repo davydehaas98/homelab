@@ -7,6 +7,11 @@ GitHub Actions OIDC provider, and one role per stack that CI assumes through it.
 stack's key prefix in the bucket, plus the AWS permissions that stack's provider needs; none can change IAM. The roles
 trust `main` of this repository only.
 
+`backup.tf` holds the bucket `davydehaas-homelab-backup` of the [off-site backup copy](../kubernetes/velero.md) and its
+IAM user `homelab-backup`, whose access key is made by hand. It is here so CI can't touch it.
+
+`heartbeat.tf` holds the IAM user of the [heartbeat](aws.md) and the role of the `aws` stack.
+
 **State** is in the bucket it creates, key `bootstrap/terraform.tfstate`, kept from before this stack was renamed from
 `bootstrap`.
 

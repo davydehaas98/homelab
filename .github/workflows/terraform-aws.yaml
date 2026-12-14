@@ -1,0 +1,68 @@
+name: Terraform AWS
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "terraform/aws/**"
+      - ".github/workflows/terraform-aws.yaml"
+  workflow_dispatch:
+
+env:
+  TF_VAR_alert_email: ${{ secrets.ALERT_EMAIL }}
+
+jobs:
+  terraform:
+    name: aws
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # A newer run waits for the apply of an older one
+    concurrency:
+      group: terraform-aws
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: terraform/aws
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::043752923123:role/github-aws
+          aws-region: eu-central-1
+
+      # The version of mise.toml
+      - name: Setup Terraform
+        uses: jdx/mise-action@v5.6.1
+        with:
+          install_args: terraform
+
+      - name: Init
+        run: terraform init -input=false
+
+      - name: Format
+        run: terraform fmt -check -diff
+
+      - name: Validate
+        run: terraform validate
+
+      # Exit code 2 means changes
+      - name: Plan
+        id: plan
+        run: |
+          set +e
+          terraform plan -input=false -detailed-exitcode -out=tfplan
+          code=$?
+          set -e
+          [ "$code" -ne 1 ] || exit 1
+          if [ "$code" -eq 2 ]; then echo "changes=true"; else echo "changes=false"; fi >> "$GITHUB_OUTPUT"
+
+      - name: Apply
+        if: steps.plan.outputs.changes == 'true'
+        run: terraform apply -input=false tfplan
