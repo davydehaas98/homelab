@@ -13,15 +13,22 @@ probe:
   tcpSocket:
     port: http
 
-media:
-  claimName: media
-  # One mount, so a finished download is moved, not copied
-  mounts:
-    - mountPath: /data
-      subPath: data
-      directories:
-        - downloads/complete
-        - downloads/incomplete
+extraClaims:
+  - name: media
+    createDirs: true
+    # One mount, so a finished download is moved, not copied
+    mounts:
+      - mountPath: /data
+        subPath: data
+        directories:
+          - downloads/complete
+          - downloads/incomplete
+  # Set as the Backup Folder in SABnzbd
+  - name: backups
+    createDirs: true
+    mounts:
+      - mountPath: /backup
+        subPath: sabnzbd
 
 resources:
   limits:
@@ -30,12 +37,6 @@ resources:
   requests:
     cpu: 10m
     memory: 2Gi
-
-# Set as the Backup Folder in SABnzbd
-backups:
-  claimName: backups
-  subPath: sabnzbd
-  mountPath: /backup
 
 persistence:
   size: 1Gi

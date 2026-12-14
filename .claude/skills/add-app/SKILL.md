@@ -29,8 +29,8 @@ tick each off before reporting the app as done.
 7. **Storage and monitoring**: a volume as in the library README (`zfs-fast` by default, `zfs-tank` for large files),
    and a ServiceMonitor, PodMonitor or dashboard ConfigMap when the app exposes metrics. Velero backs up a new volume by
    itself; a claim not worth keeping gets the label `velero.io/exclude-from-backup: "true"`. A media app mounts its own
-   folder of the `media` claim (`kubernetes/media-server/media-server/README.md`), which must exist with the owner of
-   the media before the first deploy.
+   folder of the `media` claim (`kubernetes/media-server/media-server/README.md`) through `extraClaims`, with
+   `createDirs: true`.
 8. **Find it**: an entry in `kubernetes/tools/homepage/config/services.yaml` and a check in
    `kubernetes/tools/gatus/config/config.yaml`.
 9. **Validate** with `scripts/validate.sh` (`-t` when `dns_record.tf` changed), always in the dev container

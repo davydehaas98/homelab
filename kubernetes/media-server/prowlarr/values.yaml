@@ -23,9 +23,12 @@ resources:
     cpu: 60m
     memory: 250Mi
 
-backups:
-  claimName: backups
-  subPath: prowlarr
+extraClaims:
+  - name: backups
+    createDirs: true
+    mounts:
+      - mountPath: /config/Backups
+        subPath: prowlarr
 
 persistence:
   size: 1Gi

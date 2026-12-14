@@ -13,14 +13,20 @@ probe:
     path: /ping
     port: http
 
-media:
-  claimName: media
-  mounts:
-    # The same paths as in Radarr and Sonarr
-    - mountPath: /data/movies/library
-      subPath: data/movies/library
-    - mountPath: /data/series/library
-      subPath: data/series/library
+extraClaims:
+  - name: media
+    createDirs: true
+    mounts:
+      # The same paths as in Radarr and Sonarr
+      - mountPath: /data/movies/library
+        subPath: data/movies/library
+      - mountPath: /data/series/library
+        subPath: data/series/library
+  - name: backups
+    createDirs: true
+    mounts:
+      - mountPath: /config/backup
+        subPath: bazarr
 
 resources:
   limits:
@@ -29,11 +35,6 @@ resources:
   requests:
     cpu: 300m
     memory: 400Mi
-
-backups:
-  claimName: backups
-  subPath: bazarr
-  mountPath: /config/backup
 
 persistence:
   size: 1Gi

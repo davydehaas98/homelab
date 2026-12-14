@@ -15,16 +15,22 @@ env:
       name: sonarr-api-key
       key: api-key
 
-media:
-  claimName: media
-  # One mount, so an import moves the file instead of copying it
-  mounts:
-    - mountPath: /data/series
-      subPath: data/series
-      directories:
-        - downloads
-        - library
-        - recycle
+extraClaims:
+  - name: media
+    createDirs: true
+    # One mount, so an import moves the file instead of copying it
+    mounts:
+      - mountPath: /data/series
+        subPath: data/series
+        directories:
+          - downloads
+          - library
+          - recycle
+  - name: backups
+    createDirs: true
+    mounts:
+      - mountPath: /config/Backups
+        subPath: sonarr
 
 resources:
   limits:
@@ -33,10 +39,6 @@ resources:
   requests:
     cpu: 40m
     memory: 1000Mi
-
-backups:
-  claimName: backups
-  subPath: sonarr
 
 persistence:
   size: 5Gi

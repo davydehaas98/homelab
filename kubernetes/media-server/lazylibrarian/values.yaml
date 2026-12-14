@@ -9,15 +9,16 @@ securityContext: {}
 
 port: 5299
 
-media:
-  claimName: media
-  # One mount, so an import moves the file instead of copying it
-  mounts:
-    - mountPath: /data/books
-      subPath: data/books
-      directories:
-        - downloads
-        - library
+extraClaims:
+  - name: media
+    createDirs: true
+    # One mount, so an import moves the file instead of copying it
+    mounts:
+      - mountPath: /data/books
+        subPath: data/books
+        directories:
+          - downloads
+          - library
 
 resources:
   limits:

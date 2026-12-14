@@ -50,14 +50,13 @@ Run `helm dependency update` on the app chart before rendering it locally; Argo 
 | `persistence.size` | | Size of the volume. |
 | `persistence.mountPath` | `/config` | Where the volume is mounted. |
 | `persistence.storageClass` | default class | StorageClass of the claim. |
-| `persistence.volumeName` | none | Bind the claim to a static volume, such as a ZFS volume of `kubernetes/storage/zfs-localpv` (`zfs-<name>`, with `storageClass` its pool's class). A pod with `persistence`, `media` or `backups` tolerates the taint of `midgard-0`, where those volumes are. |
+| `persistence.volumeName` | none | Bind the claim to a static volume, such as a ZFS volume of `kubernetes/storage/zfs-localpv` (`zfs-<name>`, with `storageClass` its pool's class). A pod with `persistence` or `extraClaims` tolerates the taint of `midgard-0`, where those volumes are. |
 | `persistence.labels` | | Extra labels of the claim. |
-| `media.claimName`, `media.mounts` | none | Mount `subPath`s of an existing claim, as a list of `mountPath` + `subPath` (+ `readOnly: true`, or `directories` to create below it). An init container with the app's image creates missing ones as 911, the owner of the media. |
-| `extraClaims` | none | More existing claims, a list of `name` and `mounts` (`mountPath` + `subPath`), mounted after the app's volume, such as data to keep out of its backup. |
+| `extraClaims` | none | Existing claims, a list of `name` (of the claim) and `mounts` (`mountPath` + `subPath`, + `readOnly: true`). With `createDirs: true`, an init container with the app's image creates missing `subPath`s, and the `directories` below them, as `dirsUser`. |
+| `dirsUser` | `911` | User and group that creates those folders, the one that has to own them. |
 | `envFrom` | none | Environment variables from Secrets or ConfigMaps, a list of `secretRef` or `configMapRef` entries. |
 | `configFiles` | none | Files mounted into the app, a list of `name`, `mountPath` and either `files` (a map of file name to content) and/or `glob` (files of the app chart, such as `config/*.yaml`, not recursive), rendered into a ConfigMap, and the pod restarts when it changes, or `secret` (the name of an existing Secret, with `keys` to mount). `defaultMode` sets the permissions of the files. Each file is mounted on its own with a `subPath`, so it can sit in an `emptyDirs` folder that stays writable. |
 | `emptyDirs` | none | Scratch volumes, a list of `name`, `mountPath` and optionally `medium: Memory` and `sizeLimit`. Gone when the pod restarts. |
-| `backups.claimName`, `backups.subPath`, `backups.mountPath` | none, none, `/config/Backups` | Mount a `subPath` of an existing claim for the app's own backups, outside the `/config` volume. |
 | `route.enabled`, `route.hostnames`, `route.parentRefs` | off | `HTTPRoute` to the app. Also takes `annotations`, `labels`, `filters`, `matches` and `additionalRules`. |
 | `route.aliases` | none | Extra hostnames that redirect (301) to the first hostname. A separate route, so the login keeps working. They need a DNS record too. |
 | `route.auth` | none | Why an app has no login at the gateway, with `oidc.enabled: false`: `native` (the app's own login, such as a mobile app that cannot follow a redirect) or `public`. Set as the annotation `davydehaas.dev/auth` of the route, which the Kyverno policy `require-route-login` checks. The route of a login is annotated `gateway`, an alias route `redirect` and a bypass route `bypass`. |

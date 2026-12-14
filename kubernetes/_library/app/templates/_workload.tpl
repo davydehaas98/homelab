@@ -33,7 +33,7 @@ spec:
       nodeSelector:
         {{- toYaml . | nindent 8 }}
       {{- end }}
-      {{- if or .Values.persistence .Values.media .Values.backups }}
+      {{- if or .Values.persistence .Values.extraClaims }}
       tolerations:
         - key: davydehaas.dev/dedicated
           operator: Equal
@@ -54,28 +54,35 @@ spec:
         - name: gpu
           resourceClaimTemplateName: {{ template "app.fullname" . }}-gpu
       {{- end }}
-      {{- $mediaMounts := (.Values.media | default dict).mounts }}
-      {{- if or $mediaMounts .Values.initContainers }}
+      {{- $dirClaims := list }}
+      {{- range .Values.extraClaims }}
+      {{- if .createDirs }}
+      {{- $dirClaims = append $dirClaims . }}
+      {{- end }}
+      {{- end }}
+      {{- if or $dirClaims .Values.initContainers }}
       initContainers:
-        {{- with $mediaMounts }}
-        # kubelet creates a missing subPath as root, so the owner of the media creates them first
-        - name: media-dirs
+        {{- with $dirClaims }}
+        # kubelet creates a missing subPath as root, so the owner of the files creates them first
+        - name: claim-dirs
           image: "{{ $.Values.image.repository }}:{{ $.Values.image.tag }}"
           command:
             - sh
             - -c
-            - umask 002 && mkdir -p{{ range $mount := . }} /media/{{ $mount.subPath }}{{ range $mount.directories }} /media/{{ $mount.subPath }}/{{ . }}{{ end }}{{ end }}
+            - umask 002 && mkdir -p{{ range $claim := . }}{{ range $mount := $claim.mounts }} /claims/{{ $claim.name }}/{{ $mount.subPath }}{{ range $mount.directories }} /claims/{{ $claim.name }}/{{ $mount.subPath }}/{{ . }}{{ end }}{{ end }}{{ end }}
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
                 - ALL
-            runAsGroup: 911
+            runAsGroup: {{ $.Values.dirsUser | default 911 }}
             runAsNonRoot: true
-            runAsUser: 911
+            runAsUser: {{ $.Values.dirsUser | default 911 }}
           volumeMounts:
-            - mountPath: /media
-              name: media
+            {{- range . }}
+            - mountPath: /claims/{{ .name }}
+              name: {{ .name }}
+            {{- end }}
         {{- end }}
         {{- with .Values.initContainers }}
         {{- toYaml . | nindent 8 }}
@@ -130,16 +137,6 @@ spec:
             - mountPath: {{ .Values.persistence.mountPath | default "/config" }}
               name: config
             {{- end }}
-            {{- with (.Values.media | default dict).mounts }}
-            {{- range . }}
-            - mountPath: {{ .mountPath }}
-              name: media
-              subPath: {{ .subPath }}
-              {{- if .readOnly }}
-              readOnly: true
-              {{- end }}
-            {{- end }}
-            {{- end }}
             {{- range .Values.emptyDirs }}
             - mountPath: {{ .mountPath }}
               name: {{ .name }}
@@ -152,16 +149,14 @@ spec:
               readOnly: true
             {{- end }}
             {{- end }}
-            {{- with .Values.backups }}
-            - mountPath: {{ .mountPath | default "/config/Backups" }}
-              name: backups
-              subPath: {{ .subPath }}
-            {{- end }}
             {{- range $claim := .Values.extraClaims }}
             {{- range .mounts }}
             - mountPath: {{ .mountPath | quote }}
               name: {{ $claim.name }}
               subPath: {{ .subPath | quote }}
+              {{- if .readOnly }}
+              readOnly: true
+              {{- end }}
             {{- end }}
             {{- end }}
       volumes:
@@ -169,16 +164,6 @@ spec:
         - name: config
           persistentVolumeClaim:
             claimName: {{ template "app.fullname" . }}-config
-        {{- end }}
-        {{- if (.Values.media | default dict).mounts }}
-        - name: media
-          persistentVolumeClaim:
-            claimName: {{ .Values.media.claimName }}
-        {{- end }}
-        {{- with .Values.backups }}
-        - name: backups
-          persistentVolumeClaim:
-            claimName: {{ .claimName }}
         {{- end }}
         {{- range .Values.extraClaims }}
         - name: {{ .name }}

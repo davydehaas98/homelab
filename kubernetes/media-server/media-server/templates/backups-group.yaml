@@ -1,0 +1,53 @@
+# A new volume belongs to root; the kubelet gives it fsGroup, so that the apps can create their folders
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: backups-group
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+spec:
+  template:
+    spec:
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      tolerations:
+        - key: davydehaas.dev/dedicated
+          operator: Equal
+          value: storage
+          effect: NoSchedule
+      securityContext:
+        fsGroup: 911
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 911
+        runAsNonRoot: true
+        runAsUser: 911
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: backups-group
+          image: docker.io/library/busybox:1.38.0
+          command:
+            - ls
+            - -ld
+            - /backups
+          resources:
+            limits:
+              cpu: 100m
+              memory: 32Mi
+            requests:
+              cpu: 10m
+              memory: 16Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - mountPath: /backups
+              name: backups
+      volumes:
+        - name: backups
+          persistentVolumeClaim:
+            claimName: backups

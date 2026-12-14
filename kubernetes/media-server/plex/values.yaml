@@ -41,28 +41,27 @@ extraClaims:
         subPath: Media
       - mountPath: /config/Library/Application Support/Plex Media Server/Metadata
         subPath: Metadata
-
-# The libraries in Plex refer to these paths
-media:
-  claimName: media
-  mounts:
-    - mountPath: /movies
-      subPath: data/movies/library
-      readOnly: true
-    - mountPath: /series
-      subPath: data/series/library
-      readOnly: true
-    - mountPath: /movies-4k
-      subPath: data/movies-4k/library
-      readOnly: true
-    - mountPath: /series-4k
-      subPath: data/series-4k/library
-      readOnly: true
-    - mountPath: /music
-      subPath: data/music/library
-      readOnly: true
-    - mountPath: /dvr
-      subPath: data/dvr
+  # The libraries in Plex refer to these paths
+  - name: media
+    createDirs: true
+    mounts:
+      - mountPath: /movies
+        subPath: data/movies/library
+        readOnly: true
+      - mountPath: /series
+        subPath: data/series/library
+        readOnly: true
+      - mountPath: /movies-4k
+        subPath: data/movies-4k/library
+        readOnly: true
+      - mountPath: /series-4k
+        subPath: data/series-4k/library
+        readOnly: true
+      - mountPath: /music
+        subPath: data/music/library
+        readOnly: true
+      - mountPath: /dvr
+        subPath: data/dvr
 
 emptyDirs:
   - name: transcode
