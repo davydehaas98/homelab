@@ -10,6 +10,7 @@ storage node `midgard-0` (amd64) and the Raspberry Pi `vanaheim-0`, Cilium, and 
 
 Documentation is in `docs/`, published to GitHub Pages; add no READMEs next to the code. `scripts/docs.sh` builds the
 site and lists the deployed apps from the `description` in each `argocd.yaml`.
+Before changing an app, read its page `docs/kubernetes/<app>.md`, if it has one.
 
 ## Apps
 
@@ -72,15 +73,17 @@ site and lists the deployed apps from the `description` in each `argocd.yaml`.
 ## Validating
 
 CLI versions are pinned in `mise.toml`, and the dev container (`.devcontainer/`) has them. Always run the CLIs in the
-dev container, never on the host, which may lack them or have other versions. Validate before pushing with
-`scripts/validate.sh` (yamllint on the plain YAML, see `.yamllint`, and per app the dependencies, lint, a render with a
-Namespace and the architectures of its images; `-t` adds the Terraform). The `validate` workflow runs it on the apps a
-pull request changes, always with `-t`. Renovate bumps chart, image and tool versions, and automerges patch and digest
-updates only when it passes. `scripts/render-diff.sh` shows what a change does to an app's manifests,
-`scripts/debug-app.sh` debugs an app and `scripts/seal-secret.sh` seals a Secret.
+dev container, never on the host, which may lack them or have other versions; from the host,
+`podman exec -w /workspace homelab-dev <command>`. Validate before pushing with
+`sh scripts/validate.sh [-t] <group>/<app> ...` (there are no other tests: yamllint on the plain YAML, see
+`.yamllint`, and per app the dependencies, lint, a render with a Namespace and the architectures of its images; `-t`
+adds the Terraform). The `validate` workflow runs it on the apps a pull request changes, always with `-t`. Renovate
+bumps chart, image and tool versions, and automerges patch and digest updates only when it passes.
+`scripts/render-diff.sh` shows what a change does to an app's manifests, `scripts/debug-app.sh` debugs an app and
+`scripts/seal-secret.sh` seals a Secret.
 
-Library charts only render through an app that uses them. `kubectl apply --dry-run=server -f -` checks a render
-against the cluster.
+Library charts only render through an app that uses them, so after changing `_library/app`, validate every app that
+depends on it. `kubectl apply --dry-run=server -f -` checks a render against the cluster.
 
 Terraform without credentials: `terraform init -backend=false && terraform validate && terraform fmt -check`. CI
 applies both `cloudflare/` stacks and `oci/` on a merge to `main`, and `aws-bootstrap/`, `devopsarr/`, `oci-bootstrap/`
