@@ -1,2 +1,2 @@
-# Off until it is switched on, see README.md
+# Off until it is switched on, see docs/kubernetes/wireguard.md
 deploy: false

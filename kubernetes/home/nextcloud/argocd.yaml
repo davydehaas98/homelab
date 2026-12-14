@@ -4,3 +4,4 @@ suspend: true
 suspendValues:
   nextcloud:
     replicaCount: 0
+description: Files and sync

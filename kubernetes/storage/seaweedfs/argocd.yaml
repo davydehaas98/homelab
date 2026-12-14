@@ -5,3 +5,4 @@ ignoreDifferences:
     name: seaweedfs-sftp-secret
     jsonPointers:
       - /data
+description: S3 storage

@@ -38,7 +38,7 @@ logs and route status, and changes nothing. The steps say what to make of it and
 6. **SealedSecret not decrypting**: `kubectl -n <ns> get sealedsecret` and `describe` it, and
    `kubectl -n kube-system logs deploy/sealed-secrets-controller`. A seal is bound to its name and namespace, so a
    renamed Secret or a changed `namespace:` needs a re-seal (skill `seal-secret`). `no key could decrypt` means the
-   controller lacks the key, see "Sealed-secrets keys" in `talos/README.md`.
+   controller lacks the key, see "Sealed-secrets keys" in `docs/talos.md`.
 7. **Healthy sync, broken pod**: `kubectl -n <ns> get pods`, then `describe pod` (events) and
    `logs --previous` for crash loops. Check, in order:
    - `ImagePullBackOff` or `exec format error`: the image has no build for the node (arm64 on the RK1s, amd64 on
@@ -46,7 +46,7 @@ logs and route status, and changes nothing. The steps say what to make of it and
    - `Pending` on a PVC: the StorageClass, the dataset of a static volume, or a pod without the toleration of
      `midgard-0`.
    - `ContainerCreating` with `verifyMount: volume is not ready`: the ZFSVolume lost `status.state`. Every pod that
-     restarts then hangs, so check all of them (`kubernetes/storage/zfs-localpv/README.md`).
+     restarts then hangs, so check all of them (`docs/kubernetes/zfs-localpv.md`).
    - `FailedMount` on a Secret or ConfigMap: it is missing or in another namespace.
 8. **Reachable?** `kubectl -n <ns> get httproute` and check it is `Accepted` and `ResolvedRefs`, with parent Gateway
    `envoy-gateway`, `sectionName: web-https`. Then the DNS record in

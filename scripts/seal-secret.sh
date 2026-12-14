@@ -6,7 +6,7 @@ set -e
 # several lines), and never printed or written in plain text. A SealedSecret only decrypts under
 # the name and namespace it was sealed for, and cannot be edited. With -m the keys of the live Secret are kept and
 # the given keys replaced or added, so a key can be added to an existing Secret. Needs `kubeseal` and `jq`, and
-# `kubectl` for -m, with access to the cluster. Run it in the dev container (.devcontainer/README.md).
+# `kubectl` for -m, with access to the cluster. Run it in the dev container (docs/dev-container.md).
 #
 # Usage: sh scripts/seal-secret.sh -n <name> -N <namespace> -a <group>/<app> -k <key> [-k <key> ...] [-m]
 

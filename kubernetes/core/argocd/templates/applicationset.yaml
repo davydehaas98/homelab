@@ -1,6 +1,6 @@
 {{- /* Helm must not render the Go templates of the ApplicationSet, so the manifest is a raw string. */ -}}
 {{ `
-# One Application per argocd.yaml with deploy: true; keys in kubernetes/README.md
+# One Application per argocd.yaml with deploy: true; keys in docs/kubernetes/index.md
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:

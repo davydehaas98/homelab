@@ -20,7 +20,7 @@ stop.
 
 - For a fault, follow the preloaded `debug-app` skill.
 - Prometheus, Alertmanager and Loki hold the history from before the events; how to query them is in
-  `kubernetes/monitoring/prometheus/README.md`.
+  `docs/kubernetes/prometheus.md`.
 - Short-lived pods, such as the trivy-operator scan jobs, are gone soon after they end; find them in the metrics by
   their name pattern, and keep them apart from the long-running apps in a comparison.
 

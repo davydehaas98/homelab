@@ -7,8 +7,8 @@ description: >-
 
 # Add an OIDC client
 
-The steps and the shell are in `kubernetes/security/authentik/README.md` ("OIDC clients"). Use that, and the
-`oidc` keys of the library chart (`kubernetes/_library/app/README.md`) for a library app. Zigbee2MQTT is a worked
+The steps and the shell are in `docs/kubernetes/authentik.md` ("OIDC clients"). Use that, and the
+`oidc` keys of the library chart (`docs/kubernetes/app-chart.md`) for a library app. Zigbee2MQTT is a worked
 example of an upstream chart with its own `SecurityPolicy`.
 
 Pick the login first. A mobile app or API client cannot follow a redirect to the identity provider, so those apps keep

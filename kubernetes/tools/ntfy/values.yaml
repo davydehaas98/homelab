@@ -1,4 +1,4 @@
-# Users and tokens: see README.md
+# Users and tokens: see docs/kubernetes/ntfy.md
 image:
   repository: docker.io/binwiederhier/ntfy
   tag: v2.38.4

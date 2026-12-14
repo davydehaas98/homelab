@@ -31,7 +31,7 @@ allocatable memory.
   those unless the user asks.
 - Leave the Talos static pods (`kube-apiserver`, `kube-controller-manager`, `kube-scheduler`) alone.
 
-**Where the keys are:** library apps `resources` (`kubernetes/_library/app/README.md`); upstream charts their own keys,
+**Where the keys are:** library apps `resources` (`docs/kubernetes/app-chart.md`); upstream charts their own keys,
 read from the chart's values (sidecars, init containers and exporters often have separate ones); CloudNativePG
 `spec.resources` on the `Cluster`; containers made by an operator (Prometheus config-reloader, Envoy proxy and
 shutdown-manager in the `EnvoyProxy`) through that operator's settings.

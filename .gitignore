@@ -7,6 +7,11 @@
 **/charts/*.tgz
 **/Chart.lock
 
+# Docs site
+site/
+docs/apps.md
+.cache/
+
 # Secrets and generated Talos configs
 talos/gen
 talos/talosconfig

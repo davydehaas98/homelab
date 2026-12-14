@@ -1,4 +1,4 @@
-# Denies an HTTPRoute without `davydehaas.dev/auth`: gateway, native, public, redirect or bypass (library README).
+# Denies an HTTPRoute without `davydehaas.dev/auth`: gateway, native, public, redirect or bypass (docs/kubernetes/app-chart.md).
 # The CRD is in this chart, so the first sync cannot dry-run this policy.
 apiVersion: policies.kyverno.io/v1
 kind: ValidatingPolicy
@@ -29,7 +29,7 @@ spec:
         object.metadata.annotations[k] in ['gateway', 'native', 'public', 'redirect', 'bypass'])
       message: >-
         The route needs the annotation davydehaas.dev/auth: gateway (a login at the gateway), or native, public,
-        redirect or bypass as the reason it has none. See kubernetes/_library/app/README.md.
+        redirect or bypass as the reason it has none. See docs/kubernetes/app-chart.md.
 ---
 # Audits that a `gateway` route has an OIDC SecurityPolicy
 apiVersion: policies.kyverno.io/v1

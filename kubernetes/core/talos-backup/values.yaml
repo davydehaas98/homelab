@@ -5,7 +5,7 @@ image:
 # An hour after the Velero backup
 schedule: "0 3 * * *"
 
-# Public key of the age pair, see README.md
+# Public key of the age pair, see docs/kubernetes/talos-backup.md
 agePublicKey: age1786zmdzlg2cd8wuedvrlr0lurhuw6krt669dgnswcevz724c2aeqwzcu54
 
 s3:

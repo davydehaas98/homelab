@@ -6,16 +6,21 @@ GitOps repo for the homelab cluster `yggdrasil`: Talos on 4x Turing RK1 nodes (`
 storage node `midgard-0` (amd64) and the Raspberry Pi `vanaheim-0`, Cilium, and Argo CD syncing `kubernetes/` from
 `main`. A merge to `main` is a deployment.
 
+## Docs
+
+Documentation is in `docs/`, published to GitHub Pages; add no READMEs next to the code. `scripts/docs.sh` builds the
+site and lists the deployed apps from the `description` in each `argocd.yaml`.
+
 ## Apps
 
 - The ApplicationSet in `kubernetes/core/argocd/templates/applicationset.yaml` makes one Application per
   `kubernetes/<group>/<app>/argocd.yaml` with `deploy: true`. A directory without it is not deployed. `deploy: false`
   or removing the file leaves the workloads running, as the Applications have no finalizer.
 - The namespace is the app name unless `namespace:` is set in `argocd.yaml`. Its other keys are in
-  `kubernetes/README.md`; `autoSync: false` turns off automated sync (manual sync only), as for `cilium`.
+  `docs/kubernetes/index.md`; `autoSync: false` turns off automated sync (manual sync only), as for `cilium`.
 - Each app is a wrapper chart: the upstream chart as a dependency, its overrides in `values.yaml`, and extra
   manifests in `templates/`. Single-container apps use the library chart `kubernetes/_library/app` instead and
-  only set values (see its README). New apps start from a copy of `kubernetes/_base/`, following the `add-app` skill.
+  only set values (`docs/kubernetes/app-chart.md`). New apps start from a copy of `kubernetes/_base/`, following the `add-app` skill.
 - Images must publish the architecture of their node: amd64 for an app with a volume, which runs on `midgard-0`, and
   arm64 for the rest, which run on the RK1 nodes.
 - YAML style: `image` and `replicas` first in the values of an app, `resources` with `limits` before `requests` and
@@ -50,9 +55,9 @@ storage node `midgard-0` (amd64) and the Raspberry Pi `vanaheim-0`, Cilium, and 
   `kubernetes_private_apps`. The public gateway does not see real client addresses, so do not restrict by source address
   there.
 - **Logins.** Authentik, through a gateway `SecurityPolicy`, the app's native OIDC, or the app's own login. Adding
-  a client is in `kubernetes/security/authentik/README.md`. Ship the sealed credentials in the same commit as the
+  a client is in `docs/kubernetes/authentik.md`. Ship the sealed credentials in the same commit as the
   policy: a policy without its Secret breaks the route.
-- **Storage.** Volumes are ZFS datasets on `midgard-0`, see `kubernetes/storage/zfs-localpv/README.md`: StorageClass
+- **Storage.** Volumes are ZFS datasets on `midgard-0`, see `docs/kubernetes/zfs-localpv.md`: StorageClass
   `zfs-fast` (default, NVMe) or `zfs-tank` (RAIDZ1, for large files). A pod with such a volume can only run there and
   must tolerate its taint, which the library chart does. The media is a `local` volume on the same node. The RK1 nodes
   have no usable data disk, so node-local storage there (Longhorn) is not an option.
@@ -60,7 +65,7 @@ storage node `midgard-0` (amd64) and the Raspberry Pi `vanaheim-0`, Cilium, and 
   `NetworkPolicy` in the templates of the app. A new client of one needs a rule there; Hubble shows what Cilium drops.
 - **Monitoring.** Prometheus picks up ServiceMonitors and PodMonitors from all namespaces. Its CRDs come from the
   `prometheus-crd` app, which must match the operator version. Grafana only reads dashboard ConfigMaps from its
-  own namespace. Querying Prometheus, Alertmanager and Loki: `kubernetes/monitoring/prometheus/README.md`.
+  own namespace. Querying Prometheus, Alertmanager and Loki: `docs/kubernetes/prometheus.md`.
 - **Sync.** Apps with `serverSideApply: true` also get the `ServerSideDiff` annotation, so defaults the API server
   adds don't show as `OutOfSync`.
 
@@ -79,10 +84,10 @@ against the cluster.
 
 Terraform without credentials: `terraform init -backend=false && terraform validate && terraform fmt -check`. CI
 applies both `cloudflare/` stacks and `oci/` on a merge to `main`, and `aws-bootstrap/`, `devopsarr/`, `oci-bootstrap/`
-and `unifi/` are applied by hand, see `terraform/README.md`. Never commit `*.tfvars` or state.
+and `unifi/` are applied by hand, see `docs/terraform/index.md`. Never commit `*.tfvars` or state.
 
 ## Talos
 
-Run the scripts from `talos/`; `talos/README.md` is the runbook. A node config is `talosctl gen config` plus
+Run the scripts from `talos/`; `docs/talos.md` is the runbook. A node config is `talosctl gen config` plus
 `<board>/nodes/<node>.yaml`, `patches/cluster.yaml` and, for the control plane, `patches/controlplane.yaml`.
 `talosctl` in `mise.toml` must equal the Talos version on the nodes.

@@ -1,2 +1,3 @@
 # The ServiceAccount kind below only exists with the Talos API access of talos/patches/controlplane.yaml
 deploy: true
+description: etcd snapshots

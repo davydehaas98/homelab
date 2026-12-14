@@ -7,9 +7,9 @@ description: >-
 
 # Check or restore backups
 
-What runs is in `kubernetes/storage/velero/README.md`, `kubernetes/storage/cloudnative-pg/README.md` and
+What runs is in `docs/kubernetes/velero.md`, `docs/kubernetes/cloudnative-pg.md` and
 `kubernetes/core/talos-backup`. All of it is on SeaweedFS on `tank`, and Velero leaves out the claims and namespaces its
-README names. Say so when it matters: losing `tank` loses these too.
+docs name. Say so when it matters: losing `tank` loses these too.
 
 ## Check
 
@@ -33,7 +33,7 @@ overwriting its volume needs the user's go-ahead.
   no second copy of an app starts. Stop if a restored claim has a `volumeName` of a real volume (`zfs-*`). It waits
   until a pod uses the claim, so start one on `midgard-0` with its toleration. To select some claims, label them before
   the Backup, as a Restore cannot pick them by name; remove the labels afterwards.
-- **A database, from Barman:** a temporary Cluster next to the real one, as in the CloudNativePG README. No `plugins` of
+- **A database, from Barman:** a temporary Cluster next to the real one, as in the CloudNativePG docs. No `plugins` of
   its own in a test, so it does not write to the same path.
 - **A database on a snapshot:** start its image on the restored claim with the settings of the real pod, on a local
   socket. It goes through crash recovery, which is expected.

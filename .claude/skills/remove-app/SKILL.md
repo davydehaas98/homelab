@@ -9,7 +9,7 @@ description: >-
 
 Decide first which one the user wants:
 
-- **Stop for a while, keep the data:** `suspend: true` in the app's `argocd.yaml` (see `kubernetes/README.md`; an app
+- **Stop for a while, keep the data:** `suspend: true` in the app's `argocd.yaml` (see `docs/kubernetes/index.md`; an app
   that is not a library app also needs `suspendValues` and its own templates reading `.Values.suspend`, as `nextcloud`
   does). The route stays and answers an error. Undo by removing the line.
 - **Remove for good:** the steps below. Deleting volumes loses data; get the user's go-ahead for each of those steps,

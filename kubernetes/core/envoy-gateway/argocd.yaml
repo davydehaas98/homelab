@@ -1,2 +1,3 @@
 deploy: true
 serverSideApply: true
+description: Gateway API ingress

@@ -1,3 +1,4 @@
 deploy: true
 # Privileged on the host's /sys, which kube-system allows and Kyverno excludes
 namespace: kube-system
+description: Fan control of the RK1 nodes

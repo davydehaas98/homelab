@@ -1,0 +1,66 @@
+[project]
+site_name = "Homelab"
+site_url = "https://davydehaas98.github.io/homelab/"
+repo_url = "https://github.com/davydehaas98/homelab"
+repo_name = "davydehaas98/homelab"
+nav = [
+  { "Home" = "index.md" },
+  { "Apps" = "apps.md" },
+  { "Kubernetes" = [
+    "kubernetes/index.md",
+    "kubernetes/app-chart.md",
+    "kubernetes/argocd.md",
+    "kubernetes/authentik.md",
+    "kubernetes/cert-manager.md",
+    "kubernetes/cloudnative-pg.md",
+    "kubernetes/grafana.md",
+    "kubernetes/home-assistant.md",
+    "kubernetes/loki.md",
+    "kubernetes/media-server.md",
+    "kubernetes/nextcloud.md",
+    "kubernetes/ntfy.md",
+    "kubernetes/prometheus.md",
+    "kubernetes/seaweedfs.md",
+    "kubernetes/talos-backup.md",
+    "kubernetes/velero.md",
+    "kubernetes/wireguard.md",
+    "kubernetes/zfs-localpv.md",
+  ] },
+  { "Talos" = "talos.md" },
+  { "Terraform" = [
+    "terraform/index.md",
+    "terraform/aws-bootstrap.md",
+    "terraform/cloudflare-davydehaas-dev.md",
+    "terraform/cloudflare-davydehaas-nl.md",
+    "terraform/devopsarr.md",
+    "terraform/oci.md",
+    "terraform/oci-bootstrap.md",
+    "terraform/unifi.md",
+  ] },
+  { "Dev container" = "dev-container.md" },
+  { "Diagrams" = "diagrams/index.md" },
+]
+
+[project.theme]
+features = ["content.code.copy", "navigation.indexes", "navigation.top", "search.highlight"]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions]
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.highlight = {}
+pymdownx.inlinehilite = {}
+pymdownx.superfences = {}
