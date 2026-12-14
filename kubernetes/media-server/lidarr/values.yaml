@@ -21,6 +21,10 @@ media:
   mounts:
     - mountPath: /data/music
       subPath: data/music
+      directories:
+        - downloads
+        - library
+        - recycle
 
 resources:
   limits:

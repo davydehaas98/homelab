@@ -64,7 +64,7 @@ spec:
           command:
             - sh
             - -c
-            - umask 002 && mkdir -p{{ range . }} /media/{{ .subPath }}{{ end }}
+            - umask 002 && mkdir -p{{ range $mount := . }} /media/{{ $mount.subPath }}{{ range $mount.directories }} /media/{{ $mount.subPath }}/{{ . }}{{ end }}{{ end }}
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

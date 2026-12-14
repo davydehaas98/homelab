@@ -21,6 +21,10 @@ media:
   mounts:
     - mountPath: /data/series
       subPath: data/series
+      directories:
+        - downloads
+        - library
+        - recycle
 
 resources:
   limits:

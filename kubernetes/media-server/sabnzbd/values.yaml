@@ -19,6 +19,9 @@ media:
   mounts:
     - mountPath: /data
       subPath: data
+      directories:
+        - downloads/complete
+        - downloads/incomplete
 
 resources:
   limits:

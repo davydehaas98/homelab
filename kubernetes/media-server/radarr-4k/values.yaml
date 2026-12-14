@@ -21,6 +21,10 @@ media:
   mounts:
     - mountPath: /data/movies-4k
       subPath: data/movies-4k
+      directories:
+        - downloads
+        - library
+        - recycle
 
 resources:
   limits:
@@ -51,3 +55,4 @@ oidc:
   enabled: true
   bypassPaths:
     - /api
+  privateHostname: radarr-4k.lan.davydehaas.dev

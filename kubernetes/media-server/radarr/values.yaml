@@ -21,6 +21,10 @@ media:
   mounts:
     - mountPath: /data/movies
       subPath: data/movies
+      directories:
+        - downloads
+        - library
+        - recycle
 
 resources:
   limits:

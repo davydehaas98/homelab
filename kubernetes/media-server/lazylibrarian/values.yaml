@@ -15,6 +15,9 @@ media:
   mounts:
     - mountPath: /data/books
       subPath: data/books
+      directories:
+        - downloads
+        - library
 
 resources:
   limits:
