@@ -8,6 +8,7 @@
   "mounts": [
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.kube,target=/root/.kube,type=bind",
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.talos,target=/root/.talos,type=bind",
+    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.oci,target=/root/.oci,type=bind,readonly",
     "source=homelab-claude-config,target=/root/.claude,type=volume"
   ],
   "remoteEnv": {

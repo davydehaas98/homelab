@@ -47,11 +47,11 @@ jobs:
           role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/${{ matrix.role }}
           aws-region: eu-central-1
 
+      # The version of mise.toml
       - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v4.0.1
+        uses: jdx/mise-action@v5.6.1
         with:
-          terraform_version: "v1.17.3"
-          terraform_wrapper: false
+          install_args: terraform
 
       - name: Init
         run: terraform init -input=false

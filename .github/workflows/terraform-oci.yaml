@@ -1,0 +1,80 @@
+name: Terraform OCI
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "terraform/oci/**"
+      - ".github/workflows/terraform-oci.yaml"
+  workflow_dispatch:
+
+env:
+  TF_VAR_tenancy_ocid: ${{ secrets.OCI_TENANCY_OCID }}
+
+jobs:
+  terraform:
+    name: oci
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # A newer run waits for the apply of an older one
+    concurrency:
+      group: terraform-oci
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: terraform/oci
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      # The provider and the backend read profile DEFAULT, as locally
+      - name: Configure OCI credentials
+        env:
+          OCI_USER_OCID: ${{ secrets.OCI_USER_OCID }}
+          OCI_FINGERPRINT: ${{ secrets.OCI_FINGERPRINT }}
+          OCI_PRIVATE_KEY: ${{ secrets.OCI_PRIVATE_KEY }}
+        run: |
+          mkdir -m 700 ~/.oci
+          printf '%s\n' "${OCI_PRIVATE_KEY}" > ~/.oci/oci_api_key.pem
+          chmod 600 ~/.oci/oci_api_key.pem
+          cat > ~/.oci/config <<CONFIG
+          [DEFAULT]
+          user=${OCI_USER_OCID}
+          fingerprint=${OCI_FINGERPRINT}
+          tenancy=${TF_VAR_tenancy_ocid}
+          region=eu-amsterdam-1
+          key_file=~/.oci/oci_api_key.pem
+          CONFIG
+
+      # The version of mise.toml
+      - name: Setup Terraform
+        uses: jdx/mise-action@v5.6.1
+        with:
+          install_args: terraform
+
+      - name: Init
+        run: terraform init -input=false
+
+      - name: Format
+        run: terraform fmt -check -diff
+
+      - name: Validate
+        run: terraform validate
+
+      # Exit code 2 means changes
+      - name: Plan
+        id: plan
+        run: |
+          set +e
+          terraform plan -input=false -detailed-exitcode -out=tfplan
+          code=$?
+          set -e
+          [ "$code" -ne 1 ] || exit 1
+          if [ "$code" -eq 2 ]; then echo "changes=true"; else echo "changes=false"; fi >> "$GITHUB_OUTPUT"
+
+      - name: Apply
+        if: steps.plan.outputs.changes == 'true'
+        run: terraform apply -input=false tfplan
