@@ -31,8 +31,10 @@ resource "radarr_media_management" "radarr" {
   recycle_bin                          = "/data/movies/recycle"
   recycle_bin_cleanup_days             = 7
   rescan_after_refresh                 = "always"
+  script_import_path                   = ""
   set_permissions_linux                = false
   skip_free_space_check_when_importing = false
+  use_script_import                    = false
 }
 
 resource "radarr_download_client_sabnzbd" "sabnzbd" {
