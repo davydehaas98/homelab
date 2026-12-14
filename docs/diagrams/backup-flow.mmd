@@ -1,6 +1,6 @@
 flowchart LR
     subgraph k8s["Cluster yggdrasil"]
-        etcd[("etcd<br/>RK1 control plane")]
+        etcd[("etcd<br/>control plane")]
         subgraph midgard["midgard-0"]
             volumes[("ZFS volumes")]
             databases[("CloudNativePG<br/>databases")]

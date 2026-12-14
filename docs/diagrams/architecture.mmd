@@ -3,16 +3,18 @@ flowchart TB
     dns(["Cloudflare DNS<br/>one A record per app"])
     github(["GitHub<br/>davydehaas98/homelab"])
 
-    unifi["UniFi Gateway Ultra<br/>port forward :80, :443"]
+    unifi["UniFi Gateway Ultra<br/>port forward :80, :443, :32400"]
 
-    subgraph k8s["Cluster yggdrasil, Talos"]
-        subgraph rk1["4x Turing RK1, arm64"]
+    %% The &nbsp; padding moves the titles clear of the connector lines
+    subgraph k8s["Cluster yggdrasil, Talos&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+        vanaheim["vanaheim-0, Raspberry Pi, arm64<br/>control plane, with<br/>jotunheim-0 and midgard-0"]
+        subgraph rk1["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4x Turing RK1, arm64"]
             envoy["Envoy Gateway<br/>192.168.10.56, BGP 192.168.200.56"]
             argo["Argo CD"]
-        end
-        subgraph midgard["midgard-0, amd64: apps with data"]
             authentik["Authentik<br/>OIDC login"]
-            apps["Media apps<br/>Plex, Sonarr, Radarr, Lidarr, Prowlarr,<br/>Bazarr, SABnzbd, Seerr, Jellyfin"]
+        end
+        subgraph midgard["midgard-0, amd64, control plane: apps with data"]
+            apps["Media apps<br/>Plex, Sonarr, Radarr, Lidarr, LazyLibrarian,<br/>Prowlarr, Bazarr, SABnzbd, Seerr, Jellyfin"]
             immich["Immich<br/>CloudNativePG database"]
             factorio["Factorio<br/>LoadBalancer 192.168.200.58"]
             monitoring["Prometheus, Grafana, Loki"]
@@ -26,6 +28,7 @@ flowchart TB
     dns -.->|A record| unifi
     browser -->|HTTPS| unifi
     unifi -->|forward| envoy
+    unifi -->|Plex 32400| apps
     envoy -->|OIDC| authentik
     envoy -->|HTTPRoute| apps
     envoy -->|HTTPRoute| immich
@@ -36,6 +39,7 @@ flowchart TB
     apps -->|app backups| tank
     immich -->|photo library| tank
     immich -->|database| fast
+    authentik -->|database| fast
 
     github -->|syncs main| argo
     argo -->|deploys| apps
