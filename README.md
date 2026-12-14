@@ -1,5 +1,21 @@
 # Homelab
 
+**Pipelines**
+
+[![Validate](https://github.com/davydehaas98/homelab/actions/workflows/validate.yaml/badge.svg?event=pull_request)](https://github.com/davydehaas98/homelab/actions/workflows/validate.yaml)<br/>
+[![Terraform Cloudflare](https://github.com/davydehaas98/homelab/actions/workflows/terraform-cloudflare.yaml/badge.svg)](https://github.com/davydehaas98/homelab/actions/workflows/terraform-cloudflare.yaml)<br/>
+[![Terraform OCI](https://github.com/davydehaas98/homelab/actions/workflows/terraform-oci.yaml/badge.svg)](https://github.com/davydehaas98/homelab/actions/workflows/terraform-oci.yaml)
+
+**Versions**
+
+[![Talos](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdavydehaas98%2Fhomelab%2Fmain%2Fkubernetes%2Fcore%2Ftuppr%2Fvalues.yaml&query=%24.talos.image.tag&label=Talos&logo=talos)](kubernetes/core/tuppr/values.yaml)<br/>
+[![Kubernetes](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdavydehaas98%2Fhomelab%2Fmain%2Fkubernetes%2Fcore%2Ftuppr%2Fvalues.yaml&query=%24.kubernetes.image.tag&label=Kubernetes&logo=kubernetes)](kubernetes/core/tuppr/values.yaml)<br/>
+[![Cilium](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdavydehaas98%2Fhomelab%2Fmain%2Fkubernetes%2Fcore%2Fcilium%2FChart.yaml&query=%24.dependencies%5B0%5D.version&label=Cilium&logo=cilium)](kubernetes/core/cilium/Chart.yaml)<br/>
+[![Argo CD](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdavydehaas98%2Fhomelab%2Fmain%2Fmise.toml&query=%24.tools.argocd&label=Argo%20CD&logo=argo)](kubernetes/core/argocd/Chart.yaml)<br/>
+[![Terraform](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdavydehaas98%2Fhomelab%2Fmain%2Fmise.toml&query=%24.tools.terraform&label=Terraform&logo=terraform)](terraform/README.md)
+
+[![License](https://img.shields.io/github/license/davydehaas98/homelab)](LICENSE)
+
 Kubernetes cluster `yggdrasil` on Talos, with Cilium and Argo CD. Argo CD deploys `kubernetes/` from `main`.
 Agent guidance is in [`AGENTS.md`](AGENTS.md).
 
@@ -8,7 +24,8 @@ Agent guidance is in [`AGENTS.md`](AGENTS.md).
 - `kubernetes/`: one Helm chart per app, by group, deployed by an ApplicationSet once its `argocd.yaml` has
   `deploy: true`, see [`kubernetes/README.md`](kubernetes/README.md).
 - `talos/`: node configs and the bootstrap runbook, see [`talos/README.md`](talos/README.md).
-- `terraform/`: Cloudflare DNS, the arr settings (devopsarr) and the UniFi gateway, see [`terraform/README.md`](terraform/README.md).
+- `terraform/`: Cloudflare DNS, the AWS and Oracle Cloud accounts, the arr settings (devopsarr) and the UniFi gateway,
+  see [`terraform/README.md`](terraform/README.md).
 - `.devcontainer/`: the CLIs from `mise.toml`, see [`.devcontainer/README.md`](.devcontainer/README.md).
 - `docs/`: the diagrams below ([`docs/diagrams/`](docs/diagrams/README.md)) and manuals of the smart meter and water meter
   gateways.
