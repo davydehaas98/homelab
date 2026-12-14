@@ -1,12 +1,12 @@
 # Homelab
 
-**Pipelines**
+**Pipelines:**
 
 [![Validate](https://github.com/davydehaas98/homelab/actions/workflows/validate.yaml/badge.svg?event=pull_request)](https://github.com/davydehaas98/homelab/actions/workflows/validate.yaml)<br/>
 [![Terraform Cloudflare](https://github.com/davydehaas98/homelab/actions/workflows/terraform-cloudflare.yaml/badge.svg)](https://github.com/davydehaas98/homelab/actions/workflows/terraform-cloudflare.yaml)<br/>
 [![Terraform OCI](https://github.com/davydehaas98/homelab/actions/workflows/terraform-oci.yaml/badge.svg)](https://github.com/davydehaas98/homelab/actions/workflows/terraform-oci.yaml)
 
-**Versions**
+**Versions:**
 
 [![Talos](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdavydehaas98%2Fhomelab%2Fmain%2Fkubernetes%2Fcore%2Ftuppr%2Fvalues.yaml&query=%24.talos.image.tag&label=Talos&logo=talos)](kubernetes/core/tuppr/values.yaml)<br/>
 [![Kubernetes](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdavydehaas98%2Fhomelab%2Fmain%2Fkubernetes%2Fcore%2Ftuppr%2Fvalues.yaml&query=%24.kubernetes.image.tag&label=Kubernetes&logo=kubernetes)](kubernetes/core/tuppr/values.yaml)<br/>
@@ -32,31 +32,53 @@ Agent guidance is in [`AGENTS.md`](AGENTS.md).
 
 ## Diagrams
 
-### Architecture
+### Cluster
+
+<details open>
+<summary>Architecture</summary>
 
 ![Architecture](docs/diagrams/architecture.png)
 
-### Request and login
+</details>
 
-![Request and login](docs/diagrams/login-flow.png)
-
-### Deploy
+<details>
+<summary>Deploy</summary>
 
 ![Deploy](docs/diagrams/deploy-flow.png)
 
-### Backups
+</details>
+
+<details>
+<summary>Request and login</summary>
+
+![Request and login](docs/diagrams/login-flow.png)
+
+</details>
+
+<details>
+<summary>Backups</summary>
 
 ![Backups](docs/diagrams/backup-flow.png)
 
-### Media stack
+</details>
+
+### Media
+
+<details>
+<summary>Media stack</summary>
 
 ![Media stack](docs/diagrams/media-stack.png)
 
-### Media request
+</details>
+
+<details>
+<summary>Media request</summary>
 
 Sonarr handles series and Radarr movies; the flow is the same.
 
 ![Media request](docs/diagrams/request-flow.png)
+
+</details>
 
 ## Apps
 
