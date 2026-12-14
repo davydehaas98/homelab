@@ -14,8 +14,8 @@ moves the file instead of copying it, and they can't see each other's media. The
 creates these folders, and `recycle`, from the `directories` of their mount in `extraClaims`. SABnzbd mounts all of `data` at `/data` for
 the same reason. Its folders `/data/downloads/incomplete` and `/data/downloads/complete` and the `downloads` folder per
 category are in its config, not in Terraform. `data/movies-4k` and `data/series-4k` are the same for Radarr 4K and
-Sonarr 4K, which Plex mounts as separate libraries. Bazarr uses the paths of the `*arr` apps, and Plex and Jellyfin
-mount each `library`.
+Sonarr 4K, which Plex mounts as separate libraries. Bazarr uses the paths of the `*arr` apps, Plex mounts each `library`,
+and Jellyfin those of movies, series and music.
 
 The media disk has no redundancy until a second 16T disk gets a pool, the media is copied over, and this disk is wiped
 and attached as its mirror (`zpool attach`).

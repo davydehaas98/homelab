@@ -47,7 +47,7 @@ Run `helm dependency update` on the app chart before rendering it locally; Argo 
 | `hostPort` | none | Also listen on this port of the pod's node, for a client that cannot change its address. The namespace needs the label `pod-security.kubernetes.io/enforce: privileged`. |
 | `serviceAccountName` | none | Service account of the pod, for an app (or an init container) that talks to the Kubernetes API. The app's chart makes the account and its role. |
 | `initContainers` | none | A list of init containers, as in a pod spec. One with `restartPolicy: Always` is a sidecar that starts before the app and runs next to it. The volume of the app is named `config`. |
-| `probe` | `httpGet` on `/` | Liveness and readiness probe; the port is named `http`. |
+| `probe` | `httpGet` on `/` | Startup, liveness and readiness probe; the port is named `http`. The startup probe allows 15 minutes. |
 | `persistence` | none | The app's volume, a claim named `<app>-config`. Leave it out for a stateless app. |
 | `persistence.size` | | Size of the volume. |
 | `persistence.mountPath` | `/config` | Where the volume is mounted. |

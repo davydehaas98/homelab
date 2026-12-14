@@ -22,8 +22,8 @@ and crashes on its delay profile and download clients, so those stay in the UI.
 ## Scoring
 
 Releases are ranked by quality first, then by the summed scores of their custom formats, then by how close their size is
-to the preferred size of the quality definition. Surround sound weighs most, then HEVC, then 10 bit and HDR; HDR weighs
-more in the 2160p profile. A score of -10000 blocks a release. Upgrades stop at the cutoff with a score of 60, which
+to the preferred size of the quality definition. Multi Audio (below) weighs most, then surround sound, HEVC, repacks, and
+last 10 bit and HDR; in the 2160p profile HDR weighs as much as Multi Audio. A score of -10000 blocks a release. Upgrades stop at the cutoff with a score of 60, which
 includes the Multi Audio score below, and need a gain of at least 10. The cutoff is WEB for series and Blu-ray for
 movies. Formats scored 0 are left out of a profile, as the apps drop them.
 

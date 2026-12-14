@@ -1,6 +1,6 @@
 # Dev container
 
-Debian with the CLIs from [`mise.toml`](https://github.com/davydehaas98/homelab/blob/main/mise.toml) and Claude Code, mounting `~/.kube` and `~/.talos` from the host.
+Debian with the CLIs from [`mise.toml`](https://github.com/davydehaas98/homelab/blob/main/mise.toml) and Claude Code, mounting `~/.kube`, `~/.talos` and `~/.oci` (read-only) from the host.
 Versions Renovate bumps install on first use, without a rebuild.
 
 ## Podman
@@ -25,7 +25,7 @@ logins of Claude Code and `gh` in volumes:
 ```shell
 podman build -t homelab-dev -f .devcontainer/Dockerfile .
 podman run -d --name homelab-dev --hostname homelab --restart unless-stopped -p 127.0.0.1:2222:22 \
-  -v "$PWD:/workspace" -v "$HOME/.kube:/root/.kube" -v "$HOME/.talos:/root/.talos" \
+  -v "$PWD:/workspace" -v "$HOME/.kube:/root/.kube" -v "$HOME/.talos:/root/.talos" -v "$HOME/.oci:/root/.oci:ro" \
   -v "$HOME/.ssh/homelab-ssh.pub:/etc/ssh/authorized_keys:ro" -v homelab-dev-ssh:/etc/ssh/keys \
   -v homelab-claude-config:/root/.claude -v homelab-gh-config:/root/.config/gh \
   -v "$HOME/.claude/CLAUDE.md:/root/.claude/CLAUDE.md:ro" -e GRAFANA_MCP_TOKEN -w /workspace localhost/homelab-dev

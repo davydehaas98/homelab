@@ -11,5 +11,6 @@ trust `main` of this repository only.
 `bootstrap`.
 
 **Applying** is by hand only, never by CI, with the administrator credentials in the AWS profile `bootstrap`; keep them
-out of shared terminals. In the dev container: `AWS_PROFILE=bootstrap terraform init && terraform plan`. Building the
+out of shared terminals. The dev container does not mount `~/.aws`, so add that mount first, then run
+`AWS_PROFILE=bootstrap terraform init && terraform plan`. Building the
 bucket from nothing needs the backend block left out on the first apply, and `terraform init -migrate-state` after.

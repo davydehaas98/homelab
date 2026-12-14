@@ -23,8 +23,9 @@ sh backup-configs.sh -c yggdrasil
 A board's schematic, node patches and scripts are in its directory (`rk1/`, `rpi4/`):
 
 ```shell
-sh gen-image.sh -b rk1 -n jotunheim-0 -v v1.14.5   # and jotunheim-1..3
-sh gen-image.sh -b rpi4 -n vanaheim-0 -v v1.14.5
+v=$(yq '.talos.image.tag' ../kubernetes/core/tuppr/values.yaml)
+sh gen-image.sh -b rk1 -n jotunheim-0 -v "$v"   # and jotunheim-1..3
+sh gen-image.sh -b rpi4 -n vanaheim-0 -v "$v"
 ```
 
 Flash an RK1 through the BMC (firmware 2.0.0+ needs credentials for every command):
@@ -47,7 +48,7 @@ The i5-10600k (`midgard-0`) boots in UEFI mode from `sda`, with systemd-boot and
 image to `sda` from a live USB, as nothing else on the node has a shell:
 
 ```shell
-sh gen-image.sh -b i5-10600k -n midgard-0 -v v1.14.5
+sh gen-image.sh -b i5-10600k -n midgard-0 -v "$(yq '.talos.image.tag' ../kubernetes/core/tuppr/values.yaml)"
 ```
 
 Check in maintenance mode that only `sda` matches the `diskSelector` (`talosctl get disks --insecure -n <ip>`), then
@@ -82,7 +83,7 @@ board's extensions change, upgrade its nodes once by hand, which builds the imag
 at a time, control plane first, and check it is healthy before the next:
 
 ```shell
-sh upgrade-talos.sh -b rk1 -n jotunheim-0 -v v1.14.2
+sh upgrade-talos.sh -b rk1 -n jotunheim-0 -v "$(yq '.talos.image.tag' ../kubernetes/core/tuppr/values.yaml)"
 talosctl --nodes jotunheim-0 etcd members
 kubectl get nodes
 ```
@@ -93,7 +94,7 @@ Install Cilium and sealed-secrets by hand. Argo CD then adopts both.
 
 ```shell
 helm repo add cilium https://helm.cilium.io/
-helm install cilium cilium/cilium --version 1.19.9 --namespace kube-system \
+helm install cilium cilium/cilium --version "$(yq '.dependencies[0].version' ../kubernetes/core/cilium/Chart.yaml)" --namespace kube-system \
     --set ipam.mode=kubernetes \
     --set kubeProxyReplacement=true \
     --set securityContext.capabilities.ciliumAgent="{CHOWN,KILL,NET_ADMIN,NET_RAW,IPC_LOCK,SYS_ADMIN,SYS_RESOURCE,DAC_OVERRIDE,FOWNER,SETGID,SETUID}" \
@@ -104,7 +105,7 @@ helm install cilium cilium/cilium --version 1.19.9 --namespace kube-system \
     --set k8sServicePort=7445
 
 helm repo add sealed-secrets https://bitnami.github.io/sealed-secrets
-helm install sealed-secrets sealed-secrets/sealed-secrets --version 2.20.0 --namespace kube-system \
+helm install sealed-secrets sealed-secrets/sealed-secrets --version "$(yq '.dependencies[0].version' ../kubernetes/core/sealed-secrets/Chart.yaml)" --namespace kube-system \
     --set-string fullnameOverride=sealed-secrets-controller
 ```
 
@@ -129,7 +130,7 @@ ApplicationSet, which creates every app, including `argocd`, which adopts this r
 
 ```shell
 helm repo add argo https://argoproj.github.io/argo-helm
-helm install argocd argo/argo-cd --version 9.7.1 -n argocd --create-namespace --wait
+helm install argocd argo/argo-cd --version "$(yq '.dependencies[0].version' ../kubernetes/core/argocd/Chart.yaml)" -n argocd --create-namespace --wait
 helm dependency update ../kubernetes/core/argocd
 helm template argocd ../kubernetes/core/argocd -n argocd \
     -s templates/applicationset.yaml | kubectl apply -f -

@@ -14,4 +14,4 @@ kept from when this lived in `home-server`. The provider keeps its alias `nl`, w
 
 **CI** is the workflow of the `davydehaas.dev` stack, see its docs, so a merge to `main` changes DNS here too.
 
-**Locally**, set `TF_VAR_cloudflare_api_token` and `TF_VAR_ipv4_address`, then `terraform init && terraform plan`.
+**Locally**, set `TF_VAR_cloudflare_api_token` and `TF_VAR_ipv4_address`, and have AWS credentials for the state, then `terraform init && terraform plan`.

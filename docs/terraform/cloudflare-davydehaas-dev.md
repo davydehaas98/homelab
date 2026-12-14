@@ -19,6 +19,6 @@ no approval, so a merge to `main` changes DNS. It needs the repository secrets `
 [`aws-bootstrap`](aws-bootstrap.md) stack, and their trust policies must allow the subject
 `repo:davydehaas98/homelab:ref:refs/heads/main`.
 
-**Locally**, set `TF_VAR_cloudflare_api_token` and `TF_VAR_ipv4_address`, then
+**Locally**, set `TF_VAR_cloudflare_api_token` and `TF_VAR_ipv4_address`, and have AWS credentials for the state, then
 `terraform init && terraform plan`. Commit `.terraform.lock.hcl`, and after a provider bump refresh it with
 `terraform providers lock -platform=linux_amd64 -platform=linux_arm64 -platform=darwin_arm64`.
