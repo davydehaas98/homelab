@@ -1,9 +1,9 @@
 # bootstrap
 
-The S3 bucket `davydehaas-terraform-state` that holds the state of the other stacks, the GitHub Actions OIDC provider,
-and one role per stack that CI assumes through it. Each role can only reach its own stack's key prefix in the bucket,
-plus the AWS permissions that stack's provider needs; none can change IAM. The roles trust `main` of this repository and
-of `home-server`, whose `aws/` and `oci/` stacks use `github-aws` and `github-state-oci`.
+The S3 bucket `davydehaas-terraform-state` that holds the state of the other stacks, the monthly AWS cost budget, the
+GitHub Actions OIDC provider, and one role per stack that CI assumes through it. Each role can only reach its own stack's
+key prefix in the bucket, plus the AWS permissions that stack's provider needs; none can change IAM. The roles trust
+`main` of this repository only.
 
 **State** is in the bucket it creates, key `bootstrap/terraform.tfstate`, kept from when this lived in `home-server`.
 
