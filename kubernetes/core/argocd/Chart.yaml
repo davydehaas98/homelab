@@ -1,8 +1,8 @@
 apiVersion: v2
 name: argo-cd
-version: 1.0.78
+version: 1.0.79
 
 dependencies:
   - name: argo-cd
-    version: 10.20.9
+    version: 10.20.11
     repository: https://argoproj.github.io/argo-helm
