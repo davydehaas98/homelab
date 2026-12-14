@@ -1,26 +1,3 @@
-terraform {
-  required_version = "~> 1.17"
-
-  required_providers {
-    lidarr = {
-      source  = "devopsarr/lidarr"
-      version = "1.13.0"
-    }
-    prowlarr = {
-      source  = "devopsarr/prowlarr"
-      version = "3.2.2"
-    }
-    radarr = {
-      source  = "devopsarr/radarr"
-      version = "2.6.0"
-    }
-    sonarr = {
-      source  = "devopsarr/sonarr"
-      version = "3.6.0"
-    }
-  }
-}
-
 # On the private gateway, so an apply needs the home network or the VPN
 provider "lidarr" {
   url     = "https://lidarr.lan.davydehaas.dev"
@@ -37,7 +14,19 @@ provider "radarr" {
   api_key = var.radarr_api_key
 }
 
+provider "radarr" {
+  alias   = "uhd"
+  url     = "https://radarr-4k.lan.davydehaas.dev"
+  api_key = var.radarr_4k_api_key
+}
+
 provider "sonarr" {
   url     = "https://sonarr.lan.davydehaas.dev"
   api_key = var.sonarr_api_key
+}
+
+provider "sonarr" {
+  alias   = "uhd"
+  url     = "https://sonarr-4k.lan.davydehaas.dev"
+  api_key = var.sonarr_4k_api_key
 }

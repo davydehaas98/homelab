@@ -1,4 +1,4 @@
-# Scores per quality profile in quality_profiles.tf; -10000 blocks a release
+# Scores per quality profile in quality.tf; -10000 blocks a release
 locals {
   # Not HDRip, a re-encode
   hdr = "\\bHDR(?!Rip)|\\bHLG\\b"
@@ -137,36 +137,4 @@ locals {
       ]
     }
   }
-}
-
-resource "sonarr_custom_format" "this" {
-  for_each = { for key, format in local.custom_formats : key => format if contains(format.apps, "sonarr") }
-
-  include_custom_format_when_renaming = false
-  name                                = each.value.name
-  specifications = [
-    for specification in each.value.specifications : {
-      implementation = try(specification.implementation, "ReleaseTitleSpecification")
-      name           = specification.name
-      negate         = try(specification.negate, false)
-      required       = true
-      value          = specification.value
-    }
-  ]
-}
-
-resource "radarr_custom_format" "this" {
-  for_each = { for key, format in local.custom_formats : key => format if contains(format.apps, "radarr") }
-
-  include_custom_format_when_renaming = false
-  name                                = each.value.name
-  specifications = [
-    for specification in each.value.specifications : {
-      implementation = try(specification.implementation, "ReleaseTitleSpecification")
-      name           = specification.name
-      negate         = try(specification.negate, false)
-      required       = true
-      value          = specification.value
-    }
-  ]
 }

@@ -5,16 +5,14 @@ defaults. Settings left out here are managed in the apps' UI.
 
 ## Files
 
-| File                  | Holds                                                                                    |
-|-----------------------|------------------------------------------------------------------------------------------|
-| `sonarr.tf`           | The same as `radarr.tf`, plus the Plex metadata                                          |
-| `radarr.tf`           | Root folder, naming, media management, SABnzbd, delay profile, Discord, quality sizes    |
-| `lidarr.tf`           | Root folder, the `Lossless` quality profile, naming, media management, Discord           |
-| `prowlarr.tf`         | The apps Prowlarr syncs its indexers to, the Usenet sync profile and the NZBgeek indexer |
-| `custom_formats.tf`   | Custom formats of Sonarr and Radarr with their score per quality profile                 |
-| `quality_profiles.tf` | The `1080p/720p` and `2160p` quality profiles of Sonarr and Radarr                       |
-| `env.sh`              | Exports the secrets as `TF_VAR_*`, see below                                             |
-| `imports.tf`          | Import blocks that adopt the settings made in the UI                                     |
+| File                | Holds                                                                              |
+|---------------------|------------------------------------------------------------------------------------|
+| `<app>.tf`          | The module calls; Radarr and Sonarr have one for the normal and one for the 4K app |
+| `modules/<app>/`    | The settings of that app                                                           |
+| `quality.tf`        | The `1080p/720p` and `2160p` profiles and the quality sizes; 4K has only `2160p`   |
+| `custom_formats.tf` | Custom formats with their score per quality profile                                |
+| `env.sh`            | Exports the secrets as `TF_VAR_*`, see below                                       |
+| `imports.tf`        | Import blocks that adopt the settings that exist on the apps                       |
 
 Indexers reach Sonarr, Radarr and Lidarr through the Prowlarr sync only. The Lidarr provider is behind on Lidarr's API
 and crashes on its delay profile and download clients, so those stay in the UI.
@@ -35,7 +33,7 @@ applying it.
 
 ## Applying
 
-Only by hand, there is no CI. The state is local (`terraform.tfstate`, gitignored) and holds the secrets in plain text.
+Only by hand, there is no CI. The SABnzbd categories `movies-4k` and `series-4k` must exist first. The state is local (`terraform.tfstate`, gitignored) and holds the secrets in plain text.
 If it is lost, the import blocks adopt the settings again on the next apply.
 
 In the dev container, with the kubeconfig mounted:

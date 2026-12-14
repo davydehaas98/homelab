@@ -20,7 +20,9 @@ arr_web_hook_url() {
 }
 
 TF_VAR_sonarr_api_key=$(arr_api_key sonarr)
+TF_VAR_sonarr_4k_api_key=$(arr_api_key sonarr-4k)
 TF_VAR_radarr_api_key=$(arr_api_key radarr)
+TF_VAR_radarr_4k_api_key=$(arr_api_key radarr-4k)
 TF_VAR_lidarr_api_key=$(arr_api_key lidarr)
 TF_VAR_prowlarr_api_key=$(arr_api_key prowlarr)
 TF_VAR_sabnzbd_api_key=$(arr_exec sabnzbd "sed -n 's/^api_key = //p' /config/sabnzbd.ini" | head -1)
@@ -40,11 +42,13 @@ if [ -z "${TF_VAR_nzbgeek_api_key}" ]; then
     echo
 fi
 
-export TF_VAR_sonarr_api_key TF_VAR_radarr_api_key TF_VAR_lidarr_api_key TF_VAR_prowlarr_api_key \
+export TF_VAR_sonarr_api_key TF_VAR_sonarr_4k_api_key TF_VAR_radarr_api_key TF_VAR_radarr_4k_api_key \
+    TF_VAR_lidarr_api_key TF_VAR_prowlarr_api_key \
     TF_VAR_sabnzbd_api_key TF_VAR_sonarr_discord_web_hook_url TF_VAR_radarr_discord_web_hook_url \
     TF_VAR_lidarr_discord_web_hook_url TF_VAR_nzbgeek_api_key
 
-for ARR_VAR in sonarr_api_key radarr_api_key lidarr_api_key prowlarr_api_key sabnzbd_api_key \
+for ARR_VAR in sonarr_api_key sonarr_4k_api_key radarr_api_key radarr_4k_api_key lidarr_api_key prowlarr_api_key \
+    sabnzbd_api_key \
     sonarr_discord_web_hook_url radarr_discord_web_hook_url lidarr_discord_web_hook_url nzbgeek_api_key; do
     eval "[ -n \"\${TF_VAR_${ARR_VAR}}\" ]" || echo "Warning: TF_VAR_${ARR_VAR} is empty"
 done

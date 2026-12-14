@@ -1,0 +1,7 @@
+terraform {
+  required_providers {
+    sonarr = {
+      source = "devopsarr/sonarr"
+    }
+  }
+}
