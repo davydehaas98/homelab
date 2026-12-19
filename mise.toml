@@ -15,7 +15,7 @@ stern = "1.35.0"
 talosctl = "1.14.8"
 terraform = "1.17.3"
 # For pipx
-uv = "0.13.17"
+uv = "0.14.0"
 yq = "4.55.1"
 # Its archive keeps the binary in usr/bin
 "github:turing-machines/tpi" = { version = "1.0.7", bin_path = "usr/bin" }
