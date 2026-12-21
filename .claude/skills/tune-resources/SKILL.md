@@ -20,8 +20,9 @@ memory.
 **Rules:**
 
 - Memory rounded up, as CPU: 10Mi steps below 100Mi, 50Mi steps below 1Gi, 0.5Gi steps from there.
-- Request: the peak use, or the VPA target if higher. Limit: the VPA upper bound, or the peak if higher; higher after
-  OOM kills. When unsure (databases, machine learning, Java, spiky or young apps), go higher.
+- Request: the peak use, or the VPA target if higher. Limit: the VPA upper bound, or the peak if higher, and at least
+  1.5 times the request; higher after OOM kills. A limit reserves nothing, so lowering one gains little. When unsure
+  (databases, machine learning, Java, spiky or young apps), go higher.
 - Every value follows these rules, also where there is no VPA (jobs, init containers): round the current value up.
 - Never a limit without a request: the request then equals the limit.
 - The summed requests must stay under the nodes' allocatable memory, per node: `midgard-0` runs every app with a volume

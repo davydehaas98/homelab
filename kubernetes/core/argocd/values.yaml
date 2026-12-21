@@ -63,7 +63,7 @@ argo-cd:
       enabled: true
       resources:
         limits:
-          memory: 40Mi
+          memory: 50Mi
         requests:
           cpu: 10m
           memory: 30Mi
@@ -104,7 +104,7 @@ argo-cd:
       minAvailable: 1
     resources:
       limits:
-        memory: 1Gi
+        memory: 1.5Gi
       requests:
         cpu: 300m
         memory: 400Mi
@@ -127,7 +127,7 @@ argo-cd:
       create: false
     resources:
       limits:
-        memory: 150Mi
+        memory: 250Mi
       requests:
         cpu: 30m
         memory: 150Mi

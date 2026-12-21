@@ -51,7 +51,7 @@ loki:
   sidecar:
     resources:
       limits:
-        memory: 200Mi
+        memory: 250Mi
       requests:
         cpu: 10m
         memory: 150Mi
@@ -59,7 +59,7 @@ loki:
   memcachedExporter:
     resources:
       limits:
-        memory: 40Mi
+        memory: 60Mi
       requests:
         cpu: 30m
         memory: 40Mi

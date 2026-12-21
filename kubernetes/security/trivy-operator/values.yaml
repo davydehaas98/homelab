@@ -15,7 +15,7 @@ trivy-operator:
 
   resources:
     limits:
-      memory: 750Mi
+      memory: 850Mi
     requests:
       cpu: 30m
       memory: 550Mi

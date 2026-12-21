@@ -53,7 +53,7 @@ velero:
 
   resources:
     limits:
-      memory: 2Gi
+      memory: 2.5Gi
     requests:
       cpu: 30m
       memory: 1.5Gi

@@ -42,7 +42,7 @@ extraClaims:
 
 resources:
   limits:
-    memory: 500Mi
+    memory: 600Mi
   requests:
     cpu: 1500m
     memory: 400Mi

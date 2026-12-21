@@ -25,7 +25,7 @@ emptyDirs:
 
 resources:
   limits:
-    memory: 30Mi
+    memory: 50Mi
   requests:
     cpu: 10m
     memory: 30Mi

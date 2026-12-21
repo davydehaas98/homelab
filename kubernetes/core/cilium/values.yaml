@@ -59,7 +59,7 @@ cilium:
         memory: 300Mi
       requests:
         cpu: 30m
-        memory: 150Mi
+        memory: 200Mi
     prometheus:
       serviceMonitor:
         enabled: true
@@ -151,14 +151,14 @@ cilium:
       backend:
         resources:
           limits:
-            memory: 60Mi
+            memory: 90Mi
           requests:
             cpu: 40m
             memory: 60Mi
       frontend:
         resources:
           limits:
-            memory: 40Mi
+            memory: 50Mi
           requests:
             cpu: 10m
             memory: 30Mi

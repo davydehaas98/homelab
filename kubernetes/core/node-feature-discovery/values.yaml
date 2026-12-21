@@ -11,7 +11,7 @@ node-feature-discovery:
   gc:
     resources:
       limits:
-        memory: 60Mi
+        memory: 80Mi
       requests:
         memory: 50Mi
 
@@ -25,7 +25,7 @@ node-feature-discovery:
 
     resources:
       limits:
-        memory: 80Mi
+        memory: 150Mi
       requests:
         cpu: 30m
         memory: 80Mi

@@ -14,7 +14,7 @@ policy-reporter:
 
     resources:
       limits:
-        memory: 40Mi
+        memory: 60Mi
       requests:
         cpu: 10m
         memory: 40Mi

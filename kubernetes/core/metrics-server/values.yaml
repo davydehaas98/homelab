@@ -17,7 +17,7 @@ metrics-server:
 
   resources:
     limits:
-      memory: 150Mi
+      memory: 250Mi
     requests:
       cpu: 30m
       memory: 150Mi

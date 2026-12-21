@@ -22,7 +22,7 @@ zigbee2mqtt:
 
     resources:
       limits:
-        memory: 250Mi
+        memory: 300Mi
       requests:
         cpu: 10m
         memory: 200Mi

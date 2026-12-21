@@ -26,7 +26,7 @@ immich:
                   - ALL
             resources:
               limits:
-                memory: 40Mi
+                memory: 60Mi
               requests:
                 cpu: 30m
                 memory: 40Mi
@@ -58,7 +58,7 @@ immich:
                   - ALL
             resources:
               limits:
-                memory: 2Gi
+                memory: 3Gi
               requests:
                 cpu: 80m
                 memory: 1Gi

@@ -2,7 +2,7 @@ grafana:
   sidecar:
     resources:
       limits:
-        memory: 200Mi
+        memory: 250Mi
       requests:
         cpu: 40m
         memory: 150Mi
@@ -87,7 +87,7 @@ grafana:
 
   resources:
     limits:
-      memory: 1Gi
+      memory: 1.5Gi
     requests:
       cpu: 40m
       memory: 600Mi

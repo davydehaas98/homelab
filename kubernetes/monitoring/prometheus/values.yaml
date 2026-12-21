@@ -26,7 +26,7 @@ kube-prometheus-stack:
   prometheusOperator:
     resources:
       limits:
-        memory: 100Mi
+        memory: 150Mi
       requests:
         cpu: 100m
         memory: 90Mi
@@ -160,7 +160,7 @@ kube-prometheus-stack:
   kube-state-metrics:
     resources:
       limits:
-        memory: 200Mi
+        memory: 300Mi
       requests:
         cpu: 30m
         memory: 200Mi
@@ -183,7 +183,7 @@ kube-prometheus-stack:
     namespaceOverride: prometheus-node-exporter
     resources:
       limits:
-        memory: 40Mi
+        memory: 60Mi
       requests:
         cpu: 10m
         memory: 40Mi

@@ -43,7 +43,7 @@ spec:
               port: valkey
           resources:
             limits:
-              memory: 40Mi
+              memory: 50Mi
             requests:
               cpu: 10m
               memory: 30Mi

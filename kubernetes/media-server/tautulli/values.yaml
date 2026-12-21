@@ -13,7 +13,7 @@ probe:
 
 resources:
   limits:
-    memory: 400Mi
+    memory: 550Mi
   requests:
     cpu: 20m
     memory: 350Mi
