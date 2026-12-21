@@ -133,7 +133,7 @@ volumes:
     # yamllint disable-line rule:line-length
     claim: alertmanager-prometheus-kube-prometheus-alertmanager-db-alertmanager-prometheus-kube-prometheus-alertmanager-0
   - name: prometheus-db
-    size: 10Gi
+    size: 30Gi
     namespace: prometheus
     claim: prometheus-prometheus-kube-prometheus-prometheus-db-prometheus-prometheus-kube-prometheus-prometheus-0
   - name: seaweedfs-data

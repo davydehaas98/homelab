@@ -2,9 +2,8 @@
 
 Source: [`kubernetes/monitoring/prometheus/`](https://github.com/davydehaas98/homelab/tree/main/kubernetes/monitoring/prometheus)
 
-Prometheus keeps 15 days, or less when its 8GB size limit is reached first: about 5 days now. Without a
-port-forward, `kubectl get --raw` reaches it and Alertmanager through the API server
-proxy, under `/api/v1/namespaces/prometheus/services/<service>:<port>/proxy/`:
+Prometheus keeps 14 days. Without a port-forward, `kubectl get --raw` reaches it and Alertmanager through the API
+server proxy, under `/api/v1/namespaces/prometheus/services/<service>:<port>/proxy/`:
 
 - Prometheus: `prometheus-kube-prometheus-prometheus:9090`, then `api/v1/query?query=...`. Past alerts are the series
   `ALERTS` (`alertstate` firing or pending); a sum over time counts samples per series, not minutes.

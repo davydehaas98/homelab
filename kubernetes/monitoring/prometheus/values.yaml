@@ -40,9 +40,9 @@ kube-prometheus-stack:
   prometheus:
     prometheusSpec:
       externalUrl: https://prometheus.davydehaas.dev
-      retention: 15d
-      # Below the 10Gi of templates/prometheus-volume.yaml
-      retentionSize: 8GB
+      retention: 14d
+      # Below the 30Gi volume; 14 days take about 19GB
+      retentionSize: 25GB
       # Every monitor and rule in the cluster, not only this release's
       serviceMonitorSelectorNilUsesHelmValues: false
       podMonitorSelectorNilUsesHelmValues: false
@@ -77,7 +77,7 @@ kube-prometheus-stack:
               - ReadWriteOnce
             resources:
               requests:
-                storage: 10Gi
+                storage: 30Gi
 
   alertmanager:
     # Everything to Discord and ntfy except the alerts below
