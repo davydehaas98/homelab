@@ -3,7 +3,7 @@ FROM debian:13.8-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git jq openssh-client xz-utils && rm -rf /var/lib/apt/lists/*
 
 # Trusting the workspace's mise.toml installs bumped versions on first use
-COPY --from=jdxcode/mise:2026.12.13 /usr/local/bin/mise /usr/local/bin/mise
+COPY --from=jdxcode/mise:2026.12.14 /usr/local/bin/mise /usr/local/bin/mise
 ENV MISE_DATA_DIR=/opt/mise \
     MISE_TRUSTED_CONFIG_PATHS=/workspace:/workspaces \
     PATH="/opt/mise/shims:${PATH}"
