@@ -13,7 +13,7 @@ vpa:
         memory: 150Mi
       requests:
         cpu: 10m
-        memory: 80Mi
+        memory: 150Mi
 
   updater:
     enabled: false

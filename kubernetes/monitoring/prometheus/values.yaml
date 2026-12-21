@@ -26,10 +26,10 @@ kube-prometheus-stack:
   prometheusOperator:
     resources:
       limits:
-        memory: 90Mi
+        memory: 100Mi
       requests:
-        cpu: 10m
-        memory: 50Mi
+        cpu: 100m
+        memory: 90Mi
     prometheusConfigReloader:
       resources:
         limits:
@@ -59,10 +59,10 @@ kube-prometheus-stack:
                 - 192.168.10.44:2381
       resources:
         limits:
-          memory: 8Gi
+          memory: 4Gi
         requests:
-          cpu: 200m
-          memory: 3.5Gi
+          cpu: 150m
+          memory: 2.5Gi
       tolerations: &storage-tolerations
         - key: davydehaas.dev/dedicated
           operator: Equal
@@ -144,7 +144,7 @@ kube-prometheus-stack:
           memory: 150Mi
         requests:
           cpu: 10m
-          memory: 40Mi
+          memory: 50Mi
       tolerations: *storage-tolerations
       storage:
         volumeClaimTemplate:
@@ -160,10 +160,10 @@ kube-prometheus-stack:
   kube-state-metrics:
     resources:
       limits:
-        memory: 1Gi
+        memory: 200Mi
       requests:
         cpu: 30m
-        memory: 300Mi
+        memory: 200Mi
     # VPA recommendations, for the VPA dashboard
     rbac:
       extraRules:
@@ -183,7 +183,7 @@ kube-prometheus-stack:
     namespaceOverride: prometheus-node-exporter
     resources:
       limits:
-        memory: 60Mi
+        memory: 40Mi
       requests:
         cpu: 10m
         memory: 40Mi

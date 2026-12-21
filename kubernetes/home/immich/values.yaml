@@ -29,7 +29,7 @@ immich:
                 memory: 40Mi
               requests:
                 cpu: 30m
-                memory: 30Mi
+                memory: 40Mi
 
   # Its long jobs would slow etcd on the control plane nodes
   machine-learning:
@@ -58,10 +58,10 @@ immich:
                   - ALL
             resources:
               limits:
-                memory: 4Gi
+                memory: 2Gi
               requests:
                 cpu: 80m
-                memory: 2.5Gi
+                memory: 1Gi
 
   server:
     defaultPodOptions:

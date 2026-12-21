@@ -104,10 +104,10 @@ argo-cd:
       minAvailable: 1
     resources:
       limits:
-        memory: 2Gi
+        memory: 1Gi
       requests:
         cpu: 300m
-        memory: 550Mi
+        memory: 400Mi
     metrics:
       enabled: true
       serviceMonitor:

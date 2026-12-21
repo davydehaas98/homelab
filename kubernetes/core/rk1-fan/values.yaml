@@ -16,4 +16,4 @@ resources:
     memory: 16Mi
   requests:
     cpu: 1m
-    memory: 8Mi
+    memory: 10Mi

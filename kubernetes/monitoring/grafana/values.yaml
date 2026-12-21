@@ -87,10 +87,10 @@ grafana:
 
   resources:
     limits:
-      memory: 2Gi
+      memory: 1Gi
     requests:
       cpu: 40m
-      memory: 850Mi
+      memory: 600Mi
 
   # It runs as root, and the data is already owned by grafana
   initChownData:

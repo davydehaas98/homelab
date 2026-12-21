@@ -56,7 +56,7 @@ velero:
       memory: 2Gi
     requests:
       cpu: 30m
-      memory: 700Mi
+      memory: 1.5Gi
 
   # Reads other pods' volumes from the host as root, with a Kyverno exemption
   nodeAgent:
@@ -109,4 +109,4 @@ offsite:
       memory: 512Mi
     requests:
       cpu: 10m
-      memory: 128Mi
+      memory: 150Mi

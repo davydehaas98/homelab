@@ -52,4 +52,4 @@ seaweedfs:
     resources:
       requests:
         cpu: 30m
-        memory: 950Mi
+        memory: 1.5Gi

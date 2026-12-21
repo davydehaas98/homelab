@@ -20,7 +20,7 @@ metrics-server:
       memory: 150Mi
     requests:
       cpu: 30m
-      memory: 90Mi
+      memory: 150Mi
 
   serviceMonitor:
     enabled: true

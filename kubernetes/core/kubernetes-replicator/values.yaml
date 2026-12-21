@@ -22,4 +22,4 @@ kubernetes-replicator:
       memory: 90Mi
     requests:
       cpu: 10m
-      memory: 50Mi
+      memory: 80Mi

@@ -17,7 +17,7 @@ policy-reporter:
         memory: 40Mi
       requests:
         cpu: 10m
-        memory: 30Mi
+        memory: 40Mi
 
   plugin:
     kyverno:

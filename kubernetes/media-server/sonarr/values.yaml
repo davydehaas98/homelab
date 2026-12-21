@@ -35,10 +35,10 @@ extraClaims:
 resources:
   limits:
     cpu: 1000m
-    memory: 2Gi
+    memory: 750Mi
   requests:
     cpu: 40m
-    memory: 1000Mi
+    memory: 400Mi
 
 persistence:
   size: 5Gi

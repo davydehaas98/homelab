@@ -56,7 +56,7 @@ cert-manager:
         memory: 150Mi
       requests:
         cpu: 10m
-        memory: 50Mi
+        memory: 70Mi
 
   cainjector:
     resources:

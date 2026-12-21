@@ -21,7 +21,7 @@ resources:
     memory: 1.5Gi
   requests:
     cpu: 150m
-    memory: 650Mi
+    memory: 750Mi
 
 # Copies the `home-assistant-config` ConfigMaps and Secrets to the volume: once at start, then on change
 serviceAccountName: home-assistant
