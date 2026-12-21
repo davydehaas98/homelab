@@ -1,8 +1,8 @@
 apiVersion: v2
 name: trivy-operator
-version: 1.0.0
+version: 1.0.1
 
 dependencies:
   - name: trivy-operator
-    version: 0.32.1
-    repository: oci://ghcr.io/aquasecurity/helm-charts
+    version: 0.39.0
+    repository: https://aquasecurity.github.io/helm-charts/
