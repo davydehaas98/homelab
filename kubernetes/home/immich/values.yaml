@@ -50,7 +50,7 @@ immich:
             # Keep equal to the server's tag
             image:
               repository: ghcr.io/immich-app/immich-machine-learning
-              tag: v4.0.0
+              tag: v4.0.1
             securityContext:
               allowPrivilegeEscalation: false
               capabilities:
