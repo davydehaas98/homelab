@@ -10,6 +10,11 @@
       "/\\.yaml$/"
     ]
   },
+  "kubernetes": {
+    "managerFilePatterns": [
+      "/^kubernetes/.+/templates/.+\\.yaml$/"
+    ]
+  },
   "packageRules": [
     {
       "matchUpdateTypes": [
@@ -86,6 +91,14 @@
         "ghcr.io/linuxserver/lidarr"
       ],
       "allowedVersions": "<8"
+    },
+    {
+      "description": "TimescaleDB tags are pg<Postgres major>.<minor>-ts<version>. The Postgres major stays fixed, and a TimescaleDB update needs ALTER EXTENSION, so none automerges.",
+      "matchPackageNames": [
+        "docker.io/timescale/timescaledb-ha"
+      ],
+      "versioning": "regex:^pg(?<compatibility>\\d+)\\.(?<build>\\d+)-ts(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$",
+      "automerge": false
     }
   ]
 }
