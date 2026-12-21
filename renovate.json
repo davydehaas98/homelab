@@ -71,6 +71,16 @@
       "separateMultipleMinor": false
     },
     {
+      "description": "The Prometheus operator (kube-prometheus-stack) and its CRDs (prometheus-crd), in one PR.",
+      "matchDepNames": [
+        "kube-prometheus-stack",
+        "prometheus-operator-crds"
+      ],
+      "groupName": "prometheus",
+      "separateMinorPatch": false,
+      "separateMultipleMinor": false
+    },
+    {
       "description": "linuxserver still publishes tags of Lidarr 0.8 (2021) as 8.x, which look newer than the current 3.x.",
       "matchPackageNames": [
         "ghcr.io/linuxserver/lidarr"
