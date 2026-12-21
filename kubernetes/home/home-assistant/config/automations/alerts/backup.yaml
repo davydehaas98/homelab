@@ -2,8 +2,12 @@
   alias: Backup failed
   description: ""
   triggers:
+    # A restart replays the last event from unavailable
     - trigger: state
       entity_id: event.backup_automatic_backup
+      not_from:
+        - "unavailable"
+        - "unknown"
   conditions:
     - condition: template
       value_template: "{{ trigger.to_state.attributes.event_type == 'failed' }}"

@@ -67,6 +67,17 @@
         {% set alert = state_attr('automation.ventilate', 'last_triggered') %}
         {% set done = state_attr('automation.ventilate_done', 'last_triggered') %}
         {{ alert is not none and (done is none or alert > done) }}
+    # Only when every value that can raise the alert is back to normal, and none is unavailable
+    - condition: template
+      value_template: >-
+        {% set humidity = ['sensor.bedroom_climate_sensor_humidity', 'sensor.bedroom_air_quality_humidity',
+                           'sensor.living_climate_sensor_humidity'] | map('states') | list %}
+        {% set pm25 = states('sensor.bedroom_air_quality_pm25') %}
+        {% set voc = states('sensor.bedroom_air_quality_voc_index') %}
+        {{ pm25 | is_number and pm25 | float < 50
+           and voc | is_number and voc | float < 350
+           and humidity | select('is_number') | list | count == 3
+           and humidity | map('float') | max < 70 }}
   actions:
     - action: notify.mobile_app_davys_iphone_18_pro_max
       data:
@@ -114,6 +125,13 @@
         {% set alert = state_attr('automation.humidify', 'last_triggered') %}
         {% set done = state_attr('automation.humidify_done', 'last_triggered') %}
         {{ alert is not none and (done is none or alert > done) }}
+    # Only when all sensors are back to normal, and none is unavailable
+    - condition: template
+      value_template: >-
+        {% set humidity = ['sensor.bedroom_climate_sensor_humidity', 'sensor.bedroom_air_quality_humidity',
+                           'sensor.living_climate_sensor_humidity'] | map('states') | list %}
+        {{ humidity | select('is_number') | list | count == 3
+           and humidity | map('float') | min > 30 }}
   actions:
     - action: notify.mobile_app_davys_iphone_18_pro_max
       data:
