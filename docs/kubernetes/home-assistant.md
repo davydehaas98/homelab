@@ -15,7 +15,7 @@ A sidecar writes `config/` to the volume after a sync, but Home Assistant only a
 | Coming home        | Arriving home, from 1 hour before sunset until sunrise | Bedroom, Iris, kitchen and Go on, 50% warm; hallway 20%  |
 | Leaving home       | Leaving home                                           | All lights on the ground floor off                       |
 | Toilet occupied    | Motion in the toilet                                   | Toilet light on, 50%                                     |
-| Toilet free        | No motion for 15 minutes                               | Toilet light off, retried until it reports off           |
+| Toilet free        | No motion for 15 minutes                               | Toilet light off                                         |
 | Toilet light level | Toilet light on or changed, as after the wall switch   | Back to 50%                                              |
 
 ## Alerts (`config/automations/alerts`)
