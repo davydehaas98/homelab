@@ -12,8 +12,8 @@ Its target and upper bound are only as good as its history;
 a young VPA, or an upper bound far above use, is a reason to stay careful.
 
 **Gather** per container with the Grafana MCP (`query_prometheus`, datasource `prometheus`): current request and
-limit, peak use over Prometheus' whole history (15 days at most), VPA target and upper bound
-(`kube_customresource_vpa_containerrecommendations_*`), and OOM kills. Pods are matched to their VPA by
+limit, peak use over Prometheus' whole history (about 5 days, see `docs/kubernetes/prometheus.md`), VPA target and
+upper bound (`kube_customresource_vpa_containerrecommendations_*`), and OOM kills. Pods are matched to their VPA by
 `target_name`; the trivy-operator scan jobs are short-lived and not tuned. Sum requests and limits against the nodes'
 allocatable memory.
 

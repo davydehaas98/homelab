@@ -65,8 +65,9 @@ Before changing an app, read its page `docs/kubernetes/<app>.md`, if it has one.
 - **Network policies.** Databases, caches and SeaweedFS only take connections from their own clients, through a
   `NetworkPolicy` in the templates of the app. A new client of one needs a rule there; Hubble shows what Cilium drops.
 - **Monitoring.** Prometheus picks up ServiceMonitors and PodMonitors from all namespaces. Its CRDs come from the
-  `prometheus-crd` app, which must match the operator version. Grafana only reads dashboard ConfigMaps from its
-  own namespace. Querying Prometheus, Alertmanager and Loki: `docs/kubernetes/prometheus.md`.
+  `prometheus-crd` app, which must match the operator version; Renovate bumps both in one PR. Grafana only reads
+  dashboard ConfigMaps from its own namespace. Querying Prometheus, Alertmanager and Loki:
+  `docs/kubernetes/prometheus.md`.
 - **Sync.** Apps with `serverSideApply: true` also get the `ServerSideDiff` annotation, so defaults the API server
   adds don't show as `OutOfSync`.
 
@@ -78,7 +79,8 @@ dev container, never on the host, which may lack them or have other versions; fr
 `sh scripts/validate.sh [-t] <group>/<app> ...` (there are no other tests: yamllint on the plain YAML, see
 `.yamllint`, and per app the dependencies, lint, a render with a Namespace and the architectures of its images; `-t`
 adds the Terraform). The `validate` workflow runs it on the apps a pull request changes, always with `-t`. Renovate
-bumps chart, image and tool versions, and automerges patch and digest updates only when it passes.
+bumps chart, image and tool versions, also images in an app's `templates/`, and automerges patch and digest
+updates only when it passes.
 `scripts/render-diff.sh` shows what a change does to an app's manifests, `scripts/debug-app.sh` debugs an app and
 `scripts/seal-secret.sh` seals a Secret.
 

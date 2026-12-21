@@ -4,6 +4,7 @@
 
 [![Validate](https://github.com/davydehaas98/homelab/actions/workflows/validate.yaml/badge.svg?event=pull_request)](https://github.com/davydehaas98/homelab/actions/workflows/validate.yaml)<br/>
 [![Terraform Cloudflare](https://github.com/davydehaas98/homelab/actions/workflows/terraform-cloudflare.yaml/badge.svg)](https://github.com/davydehaas98/homelab/actions/workflows/terraform-cloudflare.yaml)<br/>
+[![Terraform AWS](https://github.com/davydehaas98/homelab/actions/workflows/terraform-aws.yaml/badge.svg)](https://github.com/davydehaas98/homelab/actions/workflows/terraform-aws.yaml)<br/>
 [![Terraform OCI](https://github.com/davydehaas98/homelab/actions/workflows/terraform-oci.yaml/badge.svg)](https://github.com/davydehaas98/homelab/actions/workflows/terraform-oci.yaml)
 
 **Versions:**

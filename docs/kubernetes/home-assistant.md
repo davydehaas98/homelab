@@ -5,6 +5,9 @@ Source: [`kubernetes/home/home-assistant/`](https://github.com/davydehaas98/home
 The automations and scripts in `config/`. What is made in the editors of Home Assistant is not in git and not listed
 here, see `config/integrations/ui.yaml`.
 
+A sidecar writes `config/` to the volume after a sync, but Home Assistant only applies it after a reload of the YAML
+(Developer tools, YAML) or a restart of the pod.
+
 ## Lights (`config/automations/lights`)
 
 | Automation         | When                                                   | Does                                                     |

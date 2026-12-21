@@ -32,6 +32,9 @@ it created the object, so after adding an entry, give the field a second owner w
 Its VolumeSnapshotClass needs the CRDs of `storage/snapshot-controller`; on a fresh cluster sync this app again once
 that one is healthy.
 
+The CSI sidecar images are the chart's defaults, which upstream rarely bumps; check them against the Kubernetes
+version before a Kubernetes upgrade.
+
 Talos imports the pools at boot; their mountpoints must be under `/var`.
 
 The volumes are backed up by [Velero](velero.md).
