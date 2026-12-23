@@ -84,27 +84,6 @@ jellyfin:
       volumeMounts:
         - name: library
           mountPath: /media
-    # Moves the metadata out of the config volume, once; remove after the first start
-    - name: move-metadata
-      image: docker.io/library/busybox:1.38.0
-      command:
-        - sh
-        - -c
-        - |
-          set -eu
-          [ -n "$(ls /config/metadata 2>/dev/null)" ] || exit 0
-          cp -a /config/metadata/* /metadata/
-          find /config/metadata -mindepth 1 -delete
-      securityContext:
-        allowPrivilegeEscalation: false
-        capabilities:
-          drop:
-            - ALL
-      volumeMounts:
-        - name: config
-          mountPath: /config
-        - name: metadata
-          mountPath: /metadata
 
   httpRoute:
     enabled: true
