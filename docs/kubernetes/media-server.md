@@ -2,6 +2,10 @@
 
 Source: [`kubernetes/media-server/media-server/`](https://github.com/davydehaas98/homelab/tree/main/kubernetes/media-server/media-server)
 
+Seerr takes requests, Sonarr, Radarr, Lidarr and LazyLibrarian manage them, Prowlarr searches, SABnzbd downloads,
+Bazarr adds subtitles, and Plex and Jellyfin play, see the [diagrams](../index.md#diagrams). This app holds the storage
+they share.
+
 The `media` claim is a `local` volume on the media disk of `midgard-0` (`/var/mnt/media`), and the `backups` claim is the
 static ZFS volume `media-server-backups` on `tank`, shared by the apps for their own backups. Both are in the
 `media-server` namespace. Each app has its own ZFS volume for its config, see

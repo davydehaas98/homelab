@@ -12,6 +12,7 @@ metadata and the Plex cache. A pod with the annotation `backup.velero.io/backup-
 files instead of a snapshot, so don't set it.
 
 The CloudNativePG databases also have their own backups, see [`storage/cloudnative-pg`](cloudnative-pg.md).
+
 ## Repository password
 
 Kopia encrypts the volume backups with the password in `templates/velero-repo-credentials.yaml`, which is in 1Password.

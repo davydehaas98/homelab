@@ -2,7 +2,7 @@
 
 Source: [`kubernetes/storage/cloudnative-pg/`](https://github.com/davydehaas98/homelab/tree/main/kubernetes/storage/cloudnative-pg)
 
-The operator, and the Barman Cloud plugin that backs up its databases to the bucket `cnpg` on SeaweedFS. The plugin runs
+PostgreSQL for AirTrail, Authentik, Immich and Nextcloud: the operator, and the Barman Cloud plugin that backs up its databases to the bucket `cnpg` on SeaweedFS. The plugin runs
 next to the operator; its certificates come from cert-manager.
 
 A database app has `templates/database-backup.yaml` with an ObjectStore and a ScheduledBackup, and the plugin in

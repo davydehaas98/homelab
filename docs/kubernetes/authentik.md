@@ -2,8 +2,8 @@
 
 Source: [`kubernetes/security/authentik/`](https://github.com/davydehaas98/homelab/tree/main/kubernetes/security/authentik)
 
-Identity provider at <https://auth.davydehaas.dev>. On a new install, set the `akadmin` password at
-<https://auth.davydehaas.dev/if/flow/initial-setup/>.
+Identity provider at <https://auth.davydehaas.dev>, behind the logins of most apps. On a new install, set the
+`akadmin` password at <https://auth.davydehaas.dev/if/flow/initial-setup/>.
 
 ## Secrets
 
@@ -27,8 +27,8 @@ PostgreSQL run by CloudNativePG (`templates/database.yaml`), which makes the dat
 
 ## OIDC clients
 
-Each entry in `oidcClients` gets a blueprint with a provider, an application and an `authentik Admins` binding. Its
-slug is the issuer path (`/application/o/<slug>/`) in the app's `SecurityPolicy`. To add one:
+Each entry in `oidcClients` gets a blueprint with a provider, an application and an `authentik Admins` binding, which
+`openAccess: true` leaves out. Its slug is the issuer path (`/application/o/<slug>/`) in the app's `SecurityPolicy`. To add one:
 
 1. Add the entry to `oidcClients`, with `namespace` when the app's is not the slug, and to `envFrom` the app's Secret
    `<slug>-oidc-credentials` with the prefix `<slug>-` (the render fails without it).

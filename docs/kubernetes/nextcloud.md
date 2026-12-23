@@ -2,7 +2,8 @@
 
 Source: [`kubernetes/home/nextcloud/`](https://github.com/davydehaas98/homelab/tree/main/kubernetes/home/nextcloud)
 
-The official chart, with the pieces it needs next to it:
+Files, calendar and contacts at <https://nextcloud.davydehaas.dev>. The official chart, with the pieces it needs next
+to it:
 
 - `templates/database.yaml`: PostgreSQL run by CloudNativePG (deploy `cloudnative-pg` first), on a ZFS volume of its own.
   CloudNativePG creates the Secret `nextcloud-database-app`, which the chart reads.

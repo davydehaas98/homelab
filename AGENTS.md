@@ -46,8 +46,8 @@ Before changing an app, read its page `docs/kubernetes/<app>.md`, if it has one.
   (`192.168.15.0/24`); only `midgard-0` and the LAN reach them, and they only reach Mosquitto on `midgard-0`
   (`terraform/unifi/firewall.tf`).
 - **Traffic.** The UniFi gateway forwards 80, 443 and UDP 443 to the Envoy Gateway's L2 address (`192.168.10.56`), the
-  entry point; the home network reaches it on `192.168.200.56`. The old domain `*.davydehaas.nl` serves Plex and
-  redirects other names to `davydehaas.dev` (`nlRedirects` in `kubernetes/core/envoy-gateway/values.yaml`); its DNS is a
+  entry point; the home network reaches it on `192.168.200.56`. The old domain `davydehaas.nl` serves the website
+  and Plex, and redirects other names to `davydehaas.dev` (`nlRedirects` in `kubernetes/core/envoy-gateway/values.yaml`); its DNS is a
   wildcard. Publish an app with an `HTTPRoute` on Gateway `envoy-gateway` (`sectionName: web-https`), no Ingress. Every
   hostname needs a DNS record in `terraform/cloudflare/davydehaas.dev/dns_record.tf`: `kubernetes_apps`, or
   `kubernetes_aliases` for `route.aliases`. Tools only for the home network go on Gateway

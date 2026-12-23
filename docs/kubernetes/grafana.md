@@ -2,6 +2,9 @@
 
 Source: [`kubernetes/monitoring/grafana/`](https://github.com/davydehaas98/homelab/tree/main/kubernetes/monitoring/grafana)
 
+Dashboards at <https://grafana.davydehaas.dev> over [Prometheus](prometheus.md), [Loki](loki.md) and Alertmanager.
+Dashboards are read from ConfigMaps in its own namespace only.
+
 Sealed with [`scripts/seal-secret.sh`](https://github.com/davydehaas98/homelab/blob/main/scripts/seal-secret.sh):
 
 - `templates/grafana-credentials.yaml`: Secret `grafana-credentials`, keys `admin-user` and `admin-password`.

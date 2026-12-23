@@ -2,6 +2,9 @@
 
 Source: [`kubernetes/monitoring/prometheus/`](https://github.com/davydehaas98/homelab/tree/main/kubernetes/monitoring/prometheus)
 
+Collects the metrics and, with Alertmanager, sends the alerts to Discord and [ntfy](ntfy.md). The always-firing
+`Watchdog` goes to AWS instead, which mails when it stops, see [`terraform/aws`](../terraform/aws.md).
+
 Prometheus keeps 14 days. Without a port-forward, `kubectl get --raw` reaches it and Alertmanager through the API
 server proxy, under `/api/v1/namespaces/prometheus/services/<service>:<port>/proxy/`:
 

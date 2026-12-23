@@ -23,7 +23,7 @@ fi
 IMAGE="gen/${NODE_NAME}.metal-arm64.raw"
 
 if [ ! -f "${IMAGE}" ]; then
-    echo "Image '${IMAGE}' not found, run rk1/gen-image.sh <version> ${NODE_NAME} first"
+    echo "Image '${IMAGE}' not found, run sh gen-image.sh -b rk1 -n ${NODE_NAME} -v <talos-version> first"
     exit 1
 fi
 

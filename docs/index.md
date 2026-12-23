@@ -10,6 +10,7 @@ Kubernetes cluster `yggdrasil` on Talos, with Cilium and Argo CD. Argo CD deploy
 - `terraform/`: Cloudflare DNS, the AWS and Oracle Cloud accounts, the arr settings (devopsarr) and the UniFi gateway,
   see [Terraform](terraform/index.md).
 - `.devcontainer/`: the CLIs from `mise.toml`, see [Dev container](dev-container.md).
+- `scripts/`: validating, debugging, sealing Secrets and building this site.
 - `docs/`: this site, with the [diagrams](diagrams/index.md) below.
 - `manuals/`: of the smart meter and water meter gateways.
 

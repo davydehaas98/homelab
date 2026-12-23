@@ -2,7 +2,7 @@
 
 Source: [`kubernetes/_library/app/`](https://github.com/davydehaas98/homelab/tree/main/kubernetes/_library/app)
 
-Shared templates for a single-container app: a StatefulSet and a Service, plus an optional volume,
+Shared templates for a single-container app: a StatefulSet (or Deployment) and a Service, plus an optional volume,
 `HTTPRoute` and OIDC `SecurityPolicy`. An app chart only sets values.
 
 ## Using it
@@ -59,7 +59,7 @@ Run `helm dependency update` on the app chart before rendering it locally; Argo 
 | `envFrom` | none | Environment variables from Secrets or ConfigMaps, a list of `secretRef` or `configMapRef` entries. |
 | `configFiles` | none | Files mounted into the app, a list of `name`, `mountPath` and either `files` (a map of file name to content) and/or `glob` (files of the app chart, such as `config/*.yaml`, not recursive), rendered into a ConfigMap, and the pod restarts when it changes, or `secret` (the name of an existing Secret, with `keys` to mount). `defaultMode` sets the permissions of the files. Each file is mounted on its own with a `subPath`, so it can sit in an `emptyDirs` folder that stays writable. |
 | `emptyDirs` | none | Scratch volumes, a list of `name`, `mountPath` and optionally `medium: Memory` and `sizeLimit`. Gone when the pod restarts. |
-| `route.enabled`, `route.hostnames`, `route.parentRefs` | off | `HTTPRoute` to the app. Also takes `annotations`, `labels`, `filters`, `matches` and `additionalRules`. |
+| `route.enabled`, `route.hostnames`, `route.parentRefs` | off | `HTTPRoute` to the app. Also takes `annotations`, `labels`, `filters`, `matches` and `additionalRules`. The first hostname is the link of the app in Argo CD. |
 | `route.aliases` | none | Extra hostnames that redirect (301) to the first hostname. A separate route, so the login keeps working. They need a DNS record too. |
 | `route.auth` | none | Why an app has no login at the gateway, with `oidc.enabled: false`: `native` (the app's own login, such as a mobile app that cannot follow a redirect) or `public`. Set as the annotation `davydehaas.dev/auth` of the route, which the Kyverno policy `require-route-login` checks. The route of a login is annotated `gateway`, an alias route `redirect` and a bypass route `bypass`. |
 | `oidc.enabled` | on | OIDC login on the route with an Envoy Gateway `SecurityPolicy`. Needs `route.enabled`, and an Authentik client with sealed credentials (the `add-oidc-client` skill): without them the route breaks, which is on purpose. Set `false`, with `route.auth`, to skip it. |

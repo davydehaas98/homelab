@@ -2,7 +2,7 @@
 
 Source: [`kubernetes/tools/ntfy/`](https://github.com/davydehaas98/homelab/tree/main/kubernetes/tools/ntfy)
 
-Push notifications at <https://ntfy.davydehaas.dev>. Access is denied without a user or token, both kept in `user.db`
+Push notifications at <https://ntfy.davydehaas.dev>, for Alertmanager among others. Access is denied without a user or token, both kept in `user.db`
 on the volume:
 
 ```shell

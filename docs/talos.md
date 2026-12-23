@@ -20,7 +20,7 @@ sh backup-configs.sh -c yggdrasil
 
 ## Images and flashing
 
-A board's schematic, node patches and scripts are in its directory (`rk1/`, `rpi4/`):
+A board's schematic, node patches and scripts are in its directory (`rk1/`, `rpi4/`, `i5-10600k/`):
 
 ```shell
 v=$(yq '.talos.image.tag' ../kubernetes/core/tuppr/values.yaml)

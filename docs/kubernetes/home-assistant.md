@@ -2,6 +2,8 @@
 
 Source: [`kubernetes/home/home-assistant/`](https://github.com/davydehaas98/homelab/tree/main/kubernetes/home/home-assistant)
 
+Home automation at <https://home-assistant.davydehaas.dev>. Zigbee devices reach it through Zigbee2MQTT and Mosquitto.
+
 The automations and scripts in `config/`. What is made in the editors of Home Assistant is not in git and not listed
 here, see `config/integrations/ui.yaml`.
 
@@ -10,13 +12,13 @@ A sidecar writes `config/` to the volume after a sync, but Home Assistant only a
 
 ## Lights (`config/automations/lights`)
 
-| Automation         | When                                                   | Does                                                     |
-| ------------------ | ------------------------------------------------------ | -------------------------------------------------------- |
-| Coming home        | Arriving home, from 1 hour before sunset until sunrise | Bedroom, Iris, kitchen and Go on, 50% warm; hallway 20%  |
-| Leaving home       | Leaving home                                           | All lights on the ground floor off                       |
-| Toilet occupied    | Motion in the toilet                                   | Toilet light on, 50%                                     |
-| Toilet free        | No motion for 15 minutes                               | Toilet light off                                         |
-| Toilet light level | Toilet light on or changed, as after the wall switch   | Back to 50%                                              |
+| Automation         | When                                                   | Does                                                        |
+| ------------------ | ------------------------------------------------------ | ----------------------------------------------------------- |
+| Coming home        | Arriving home, from 1 hour before sunset until sunrise | Bedroom, kitchen and Go 50% warm, Iris 50% red, hallway 20% |
+| Leaving home       | Leaving home                                           | All lights on the ground floor off                          |
+| Toilet occupied    | Motion in the toilet                                   | Toilet light on, 50%                                        |
+| Toilet free        | No motion for 15 minutes                               | Toilet light off                                            |
+| Toilet light level | Toilet light on or changed, as after the wall switch   | Back to 50%                                                 |
 
 ## Alerts (`config/automations/alerts`)
 

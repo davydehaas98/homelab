@@ -2,6 +2,9 @@
 
 Source: [`kubernetes/core/argocd/`](https://github.com/davydehaas98/homelab/tree/main/kubernetes/core/argocd)
 
+Keeps the cluster equal to `kubernetes/` on `main`, see [Apps](index.md). The UI is at <https://argocd.davydehaas.dev>,
+with the Authentik login only; `authentik Admins` are admins.
+
 Sealed with [`scripts/seal-secret.sh`](https://github.com/davydehaas98/homelab/blob/main/scripts/seal-secret.sh):
 
 - `templates/homelab-repo-ssh-key.yaml`: Secret `homelab-repo-ssh-key`, label `argocd.argoproj.io/secret-type: repository`,
