@@ -3,3 +3,9 @@ variable "aws_region" {
   type        = string
   default     = "eu-central-1"
 }
+
+variable "alert_email" {
+  description = "Address the budget mails"
+  type        = string
+  sensitive   = true
+}
