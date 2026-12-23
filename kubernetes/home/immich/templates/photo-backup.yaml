@@ -1,0 +1,113 @@
+# Copies the originals to S3 (terraform/aws-bootstrap/backup.tf), encrypted by rclone before they leave. `copy` never
+# removes anything there, so a photo deleted in Immich stays. The key and password are those of the off-site copy
+# (kubernetes/storage/velero), which kubernetes-replicator copies here.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: offsite-backup-credentials
+  annotations:
+    replicator.v1.mittwald.de/replicate-from: "velero/offsite-backup-credentials"
+type: Opaque
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: photo-backup
+spec:
+  schedule: {{ .Values.photoBackup.schedule | quote }}
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          automountServiceAccountToken: false
+          restartPolicy: OnFailure
+          tolerations:
+            - key: davydehaas.dev/dedicated
+              operator: Equal
+              value: storage
+              effect: NoSchedule
+          # The user of the Immich server, which owns the files
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            runAsNonRoot: true
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: rclone
+              image: {{ .Values.photoBackup.image.repository }}:{{ .Values.photoBackup.image.tag }}
+              imagePullPolicy: IfNotPresent
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  set -eu
+                  export RCLONE_CONFIG_CRYPT_PASSWORD="$(printf %s "$CRYPT_PASSWORD" | rclone obscure -)"
+                  export RCLONE_CONFIG_CRYPT_PASSWORD2="$(printf %s "$CRYPT_SALT" | rclone obscure -)"
+                  # By size only: the time of an object can't be changed once it is archived
+                  for dir in library upload; do
+                    rclone copy "/data/$dir" "crypt:immich/$dir" \
+                      --fast-list --size-only --transfers 4 --stats-one-line --stats 5m -v
+                  done
+              env:
+                - name: RCLONE_CONFIG
+                  value: /tmp/rclone.conf
+                - name: RCLONE_CONFIG_AWS_TYPE
+                  value: s3
+                - name: RCLONE_CONFIG_AWS_PROVIDER
+                  value: AWS
+                - name: RCLONE_CONFIG_AWS_REGION
+                  value: {{ .Values.photoBackup.region }}
+                - name: RCLONE_CONFIG_AWS_STORAGE_CLASS
+                  value: DEEP_ARCHIVE
+                # The user may not look up or create the bucket
+                - name: RCLONE_CONFIG_AWS_NO_CHECK_BUCKET
+                  value: "true"
+                - name: RCLONE_CONFIG_AWS_ACCESS_KEY_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: offsite-backup-credentials
+                      key: access-key-id
+                - name: RCLONE_CONFIG_AWS_SECRET_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: offsite-backup-credentials
+                      key: secret-access-key
+                - name: RCLONE_CONFIG_CRYPT_TYPE
+                  value: crypt
+                - name: RCLONE_CONFIG_CRYPT_REMOTE
+                  value: aws:{{ .Values.photoBackup.bucket }}
+                - name: CRYPT_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: offsite-backup-credentials
+                      key: password
+                - name: CRYPT_SALT
+                  valueFrom:
+                    secretKeyRef:
+                      name: offsite-backup-credentials
+                      key: salt
+              resources:
+                {{- toYaml .Values.photoBackup.resources | nindent 16 }}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop:
+                    - ALL
+              volumeMounts:
+                - name: tmp
+                  mountPath: /tmp
+                - name: library
+                  mountPath: /data
+                  readOnly: true
+          volumes:
+            - name: tmp
+              emptyDir: {}
+            - name: library
+              persistentVolumeClaim:
+                claimName: immich-library
+                readOnly: true

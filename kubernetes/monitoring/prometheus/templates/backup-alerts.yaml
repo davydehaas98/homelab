@@ -47,6 +47,16 @@ spec:
           annotations:
             summary: "{{`The last copy of the backups to S3 is {{ $value | humanizeDuration }} old`}}"
             description: "Check the Jobs of CronJob `offsite-backup` in velero and their logs."
+        - alert: PhotoBackupTooOld
+          expr: >-
+            time() - (kube_cronjob_status_last_successful_time{namespace="immich", cronjob="photo-backup"}
+            or kube_cronjob_created{namespace="immich", cronjob="photo-backup"}) > 26 * 3600
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{`The last copy of the photos to S3 is {{ $value | humanizeDuration }} old`}}"
+            description: "Check the Jobs of CronJob `photo-backup` in immich and their logs."
     - name: cloudnative-pg
       rules:
         - alert: DatabaseBackupTooOld

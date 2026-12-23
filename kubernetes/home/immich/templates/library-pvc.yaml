@@ -11,4 +11,4 @@ spec:
   volumeName: zfs-immich-library
   resources:
     requests:
-      storage: 200Gi
+      storage: 1024Gi

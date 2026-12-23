@@ -118,3 +118,20 @@ immich:
                   secretKeyRef:
                     name: immich-database-app
                     key: dbname
+
+# The nightly copy of the originals to S3 (templates/photo-backup.yaml), after the other off-site copy
+photoBackup:
+  image:
+    repository: docker.io/rclone/rclone
+    tag: 1.76.1
+
+  schedule: "30 4 * * *"
+  region: eu-central-1
+  bucket: davydehaas-homelab-backup
+
+  resources:
+    limits:
+      memory: 512Mi
+    requests:
+      cpu: 10m
+      memory: 100Mi

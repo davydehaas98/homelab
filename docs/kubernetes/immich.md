@@ -13,8 +13,23 @@ Photos at <https://immich.davydehaas.dev>, with Immich's own login.
 
 ## Backups
 
-The database has [its own backups](cloudnative-pg.md). **The photo library has none**: Velero leaves it out, and the
-RAIDZ1 pool only survives one failed disk.
+The database has [its own backups](cloudnative-pg.md). Velero leaves out the library; instead
+`templates/photo-backup.yaml` copies the originals (`library` and `upload`) daily at 04:30 UTC to
+`davydehaas-homelab-backup`, encrypted with `rclone crypt` and stored in Glacier Deep Archive. It only adds files, so
+a photo deleted in Immich stays there. Thumbnails and encoded video are not copied, as Immich makes them again.
+
+## Restoring the photos
+
+Deep Archive files must be thawed first, which takes up to 48 hours, costs money and needs an AWS administrator, as the
+backup's user may not do it. With the `rclone` settings of the CronJob and the administrator's credentials:
+
+```shell
+dir=$(rclone cryptdecode --reverse crypt: immich | awk '{print $NF}')
+rclone backend restore "aws:davydehaas-homelab-backup/$dir" -o priority=Bulk -o lifetime=14
+rclone copy crypt:immich <library>   # once thawed
+```
+
+Then restore the database from the same time or later.
 
 ## Upgrading
 

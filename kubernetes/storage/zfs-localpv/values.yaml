@@ -57,7 +57,9 @@ volumes:
     claim: immich-database-1
   - name: immich-library
     pool: tank
-    size: 200Gi
+    size: 1024Gi
+    # Also read by the photo backup
+    shared: "yes"
     namespace: immich
   - name: media-server-backups
     pool: tank
