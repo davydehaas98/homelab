@@ -7,9 +7,9 @@ is on `tank`. Each volume gets a CSI snapshot, which a data mover pod copies to 
 is removed, so every file in a volume is from the same moment. A new volume is included without any setting.
 
 Left out are the namespaces in `excludedNamespaces` in `values.yaml`, whose data is not worth keeping or is the bucket
-itself, and claims with the label `velero.io/exclude-from-backup: "true"`: the media, the Immich library and the Plex
-cache. A pod with the annotation `backup.velero.io/backup-volumes` would get a copy of its live files instead of a
-snapshot, so don't set it.
+itself, and claims with the label `velero.io/exclude-from-backup: "true"`: the media, the Immich library, the Jellyfin
+metadata and the Plex cache. A pod with the annotation `backup.velero.io/backup-volumes` would get a copy of its live
+files instead of a snapshot, so don't set it.
 
 The CloudNativePG databases also have their own backups, see [`storage/cloudnative-pg`](cloudnative-pg.md).
 ## Repository password

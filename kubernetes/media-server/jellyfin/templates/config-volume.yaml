@@ -11,3 +11,18 @@ spec:
   resources:
     requests:
       storage: 20Gi
+---
+# Images Jellyfin can download again, so left out of the backups
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: jellyfin-metadata
+  labels:
+    velero.io/exclude-from-backup: "true"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: zfs-fast
+  resources:
+    requests:
+      storage: 30Gi
