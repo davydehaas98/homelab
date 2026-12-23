@@ -60,6 +60,7 @@ zigbee2mqtt:
     enabled: true
     annotations:
       davydehaas.dev/auth: gateway
+      link.argocd.argoproj.io/external-link: https://zigbee.davydehaas.dev
     parentRefs:
       - name: envoy-gateway
         namespace: envoy-gateway

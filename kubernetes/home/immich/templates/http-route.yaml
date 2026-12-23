@@ -3,6 +3,7 @@ kind: HTTPRoute
 metadata:
   annotations:
     davydehaas.dev/auth: native
+    link.argocd.argoproj.io/external-link: https://immich.davydehaas.dev
   name: immich
 spec:
   parentRefs:

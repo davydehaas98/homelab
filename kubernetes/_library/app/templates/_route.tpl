@@ -9,8 +9,11 @@
 apiVersion: {{ .Values.route.apiVersion | default "gateway.networking.k8s.io/v1" }}
 kind: {{ .Values.route.kind | default "HTTPRoute" }}
 metadata:
-  {{- if or $auth .Values.route.annotations }}
+  {{- if or $auth .Values.route.annotations .Values.route.hostnames }}
   annotations:
+    {{- with .Values.route.hostnames }}
+    link.argocd.argoproj.io/external-link: https://{{ tpl (first .) $ }}
+    {{- end }}
     {{- with $auth }}
     davydehaas.dev/auth: {{ . }}
     {{- end }}

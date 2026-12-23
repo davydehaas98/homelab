@@ -47,6 +47,7 @@ grafana-mcp:
       enabled: true
       annotations:
         davydehaas.dev/auth: native
+        link.argocd.argoproj.io/external-link: https://grafana.mcp.davydehaas.dev
       hostnames:
         - grafana.mcp.davydehaas.dev
       parentRefs:

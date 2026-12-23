@@ -30,6 +30,7 @@ headlamp:
     enabled: true
     annotations:
       davydehaas.dev/auth: gateway
+      link.argocd.argoproj.io/external-link: https://headlamp.davydehaas.dev
     hostnames:
       - headlamp.davydehaas.dev
     parentRefs:

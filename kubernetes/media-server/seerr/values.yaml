@@ -39,6 +39,7 @@ seerr-chart:
       enabled: true
       annotations:
         davydehaas.dev/auth: native
+        link.argocd.argoproj.io/external-link: https://seerr.davydehaas.dev
       parentRefs:
         - name: envoy-gateway
           namespace: envoy-gateway

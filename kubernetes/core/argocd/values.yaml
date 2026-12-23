@@ -83,6 +83,7 @@ argo-cd:
       enabled: true
       annotations:
         davydehaas.dev/auth: native
+        link.argocd.argoproj.io/external-link: https://argocd.davydehaas.dev
       hostnames:
         - argocd.davydehaas.dev
       parentRefs:

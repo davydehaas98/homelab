@@ -3,6 +3,7 @@ kind: HTTPRoute
 metadata:
   annotations:
     davydehaas.dev/auth: gateway
+    link.argocd.argoproj.io/external-link: https://hubble.davydehaas.dev
   name: hubble
 spec:
   parentRefs:

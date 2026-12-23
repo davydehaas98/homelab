@@ -3,6 +3,7 @@ kind: HTTPRoute
 metadata:
   annotations:
     davydehaas.dev/auth: native
+    link.argocd.argoproj.io/external-link: https://open-webui.davydehaas.dev
   name: open-webui
 spec:
   parentRefs:
