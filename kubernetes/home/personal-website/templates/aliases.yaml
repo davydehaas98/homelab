@@ -25,5 +25,5 @@ spec:
         - type: RequestRedirect
           requestRedirect:
             scheme: https
-            hostname: davydehaas.nl
+            hostname: {{ first .Values.route.hostnames }}
             statusCode: 301
