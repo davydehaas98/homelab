@@ -1,6 +1,7 @@
-# The nightly backups: Velero (volumes and resources, kubernetes/storage/velero) and the Barman Cloud plugin of each
-# CloudNativePG database (kubernetes/storage/cloudnative-pg). Both run once a day, so a backup older than 26 hours was
-# missed. An idle database archives no WAL for hours, so only a backlog or a failure of archiving counts.
+# The nightly backups: Velero (volumes and resources, kubernetes/storage/velero), the CronJobs for etcd and the copies to
+# S3, and the Barman Cloud plugin of each CloudNativePG database (kubernetes/storage/cloudnative-pg). All run once a day,
+# so a backup older than 26 hours was missed. An idle database archives no WAL for hours, so only a backlog or a failure
+# of archiving counts.
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
@@ -36,27 +37,19 @@ spec:
           annotations:
             summary: "Prometheus has no Velero backup metrics"
             description: "Check the ServiceMonitor `velero` and its target in Prometheus."
+    - name: backup-jobs
+      rules:
         # Counts from the CronJob's creation until the first run succeeds
-        - alert: OffsiteBackupTooOld
+        - alert: BackupJobTooOld
           expr: >-
-            time() - (kube_cronjob_status_last_successful_time{namespace="velero", cronjob="offsite-backup"}
-            or kube_cronjob_created{namespace="velero", cronjob="offsite-backup"}) > 26 * 3600
+            time() - (kube_cronjob_status_last_successful_time{cronjob=~"offsite-backup|photo-backup|talos-backup"}
+            or kube_cronjob_created{cronjob=~"offsite-backup|photo-backup|talos-backup"}) > 26 * 3600
           for: 15m
           labels:
             severity: warning
           annotations:
-            summary: "{{`The last copy of the backups to S3 is {{ $value | humanizeDuration }} old`}}"
-            description: "Check the Jobs of CronJob `offsite-backup` in velero and their logs."
-        - alert: PhotoBackupTooOld
-          expr: >-
-            time() - (kube_cronjob_status_last_successful_time{namespace="immich", cronjob="photo-backup"}
-            or kube_cronjob_created{namespace="immich", cronjob="photo-backup"}) > 26 * 3600
-          for: 15m
-          labels:
-            severity: warning
-          annotations:
-            summary: "{{`The last copy of the photos to S3 is {{ $value | humanizeDuration }} old`}}"
-            description: "Check the Jobs of CronJob `photo-backup` in immich and their logs."
+            summary: "{{`The last successful {{ $labels.cronjob }} is {{ $value | humanizeDuration }} old`}}"
+            description: "{{`Check the Jobs of CronJob {{ $labels.namespace }}/{{ $labels.cronjob }} and their logs.`}}"
     - name: cloudnative-pg
       rules:
         - alert: DatabaseBackupTooOld

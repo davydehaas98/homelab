@@ -3,10 +3,8 @@
 Source: [`kubernetes/tools/wireguard/`](https://github.com/davydehaas98/homelab/tree/main/kubernetes/tools/wireguard)
 
 Not deployed (`deploy: false`). WireGuard VPN with a web interface (wg-easy). The VPN port is UDP 51820 on
-`192.168.200.61`, a LoadBalancer address. The admin interface (port 51821) has no route: use
+`192.168.200.69`, a LoadBalancer address. The admin interface (port 51821) has no route: use
 `kubectl -n wireguard port-forward statefulset/wireguard 51821`.
-
-The private gateway holds `.61` now, so choose another free address of the Cilium pool first.
 
 Setup, in order:
 
