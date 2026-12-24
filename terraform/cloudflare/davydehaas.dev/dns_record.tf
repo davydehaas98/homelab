@@ -111,16 +111,13 @@ locals {
     "usenet",
   ]
 
-  game_servers = [
-    "factorio",
-  ]
-
-  # Off port 25565 a server also gets an SRV record
-  minecraft_servers = {
-    minecraft  = 25565
-    ftb        = 25566
-    arachne    = 25567
-    skyfactory = 25568
+  # The LoadBalancer addresses in kubernetes/games
+  game_servers = {
+    factorio   = "192.168.200.58"
+    minecraft  = "192.168.200.62"
+    arachne    = "192.168.200.63"
+    ftb        = "192.168.200.66"
+    skyfactory = "192.168.200.67"
   }
 }
 
@@ -164,33 +161,16 @@ resource "cloudflare_dns_record" "wildcard" {
   proxied = false
 }
 
+# Private addresses, not forwarded by the UniFi gateway
 resource "cloudflare_dns_record" "game_server" {
-  for_each = toset(concat(local.game_servers, keys(local.minecraft_servers)))
+  for_each = local.game_servers
 
-  name    = each.value
+  name    = each.key
   ttl     = 1
   type    = "A"
   zone_id = var.zone_id
 
-  comment = "Game server"
-  content = var.ipv4_address
+  comment = "Game server, home network only"
+  content = each.value
   proxied = false
-}
-
-resource "cloudflare_dns_record" "minecraft_srv" {
-  for_each = { for name, port in local.minecraft_servers : name => port if port != 25565 }
-
-  name     = "_minecraft._tcp.${each.key}"
-  ttl      = 1
-  type     = "SRV"
-  zone_id  = var.zone_id
-  priority = 0
-
-  comment = "Minecraft server"
-  data = {
-    port     = each.value
-    priority = 0
-    weight   = 0
-    target   = "${each.key}.davydehaas.dev"
-  }
 }
