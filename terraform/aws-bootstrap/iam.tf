@@ -17,10 +17,18 @@ locals {
   }
 
   state_bucket_arn = "arn:aws:s3:::davydehaas-terraform-state"
+
+  cloudflare_zones = {
+    dev = "davydehaas.dev"
+    nl  = "davydehaas.nl"
+  }
 }
 
-resource "aws_iam_role" "github_state_cloudflare_dev" {
-  name = "github-state-cloudflare-dev"
+# A role per zone, for the state of its stack in terraform/cloudflare
+resource "aws_iam_role" "github_state_cloudflare" {
+  for_each = local.cloudflare_zones
+
+  name = "github-state-cloudflare-${each.key}"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -33,9 +41,11 @@ resource "aws_iam_role" "github_state_cloudflare_dev" {
   })
 }
 
-resource "aws_iam_role_policy" "github_state_cloudflare_dev" {
-  name = "terraform-state-cloudflare-dev"
-  role = aws_iam_role.github_state_cloudflare_dev.name
+resource "aws_iam_role_policy" "github_state_cloudflare" {
+  for_each = local.cloudflare_zones
+
+  name = "terraform-state-cloudflare-${each.key}"
+  role = aws_iam_role.github_state_cloudflare[each.key].name
 
   policy = jsonencode({
     Version = "2012-10-17"
@@ -57,7 +67,7 @@ resource "aws_iam_role_policy" "github_state_cloudflare_dev" {
         Action   = "s3:ListBucket"
         Resource = local.state_bucket_arn
         Condition = {
-          StringLike = { "s3:prefix" = ["cloudflare/davydehaas.dev/*"] }
+          StringLike = { "s3:prefix" = ["cloudflare/${each.value}/*"] }
         }
       },
       {
@@ -67,62 +77,28 @@ resource "aws_iam_role_policy" "github_state_cloudflare_dev" {
           "s3:PutObject",
           "s3:DeleteObject"
         ]
-        Resource = "${local.state_bucket_arn}/cloudflare/davydehaas.dev/*"
+        Resource = "${local.state_bucket_arn}/cloudflare/${each.value}/*"
       }
     ]
   })
 }
 
-resource "aws_iam_role" "github_state_cloudflare_nl" {
-  name = "github-state-cloudflare-nl"
-
-  assume_role_policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [{
-      Effect    = "Allow"
-      Principal = { Federated = aws_iam_openid_connect_provider.github.arn }
-      Action    = "sts:AssumeRoleWithWebIdentity"
-      Condition = local.github_oidc_sub_condition
-    }]
-  })
+moved {
+  from = aws_iam_role.github_state_cloudflare_dev
+  to   = aws_iam_role.github_state_cloudflare["dev"]
 }
 
-resource "aws_iam_role_policy" "github_state_cloudflare_nl" {
-  name = "terraform-state-cloudflare-nl"
-  role = aws_iam_role.github_state_cloudflare_nl.name
+moved {
+  from = aws_iam_role_policy.github_state_cloudflare_dev
+  to   = aws_iam_role_policy.github_state_cloudflare["dev"]
+}
 
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Effect = "Allow"
-        Action = [
-          "s3:GetBucketAcl",
-          "s3:GetBucketCORS",
-          "s3:GetBucketLocation",
-          "s3:GetBucketPolicy",
-          "s3:GetBucketVersioning",
-          "s3:GetBucketWebsite"
-        ]
-        Resource = local.state_bucket_arn
-      },
-      {
-        Effect   = "Allow"
-        Action   = "s3:ListBucket"
-        Resource = local.state_bucket_arn
-        Condition = {
-          StringLike = { "s3:prefix" = ["cloudflare/davydehaas.nl/*"] }
-        }
-      },
-      {
-        Effect = "Allow"
-        Action = [
-          "s3:GetObject",
-          "s3:PutObject",
-          "s3:DeleteObject"
-        ]
-        Resource = "${local.state_bucket_arn}/cloudflare/davydehaas.nl/*"
-      }
-    ]
-  })
+moved {
+  from = aws_iam_role.github_state_cloudflare_nl
+  to   = aws_iam_role.github_state_cloudflare["nl"]
+}
+
+moved {
+  from = aws_iam_role_policy.github_state_cloudflare_nl
+  to   = aws_iam_role_policy.github_state_cloudflare["nl"]
 }

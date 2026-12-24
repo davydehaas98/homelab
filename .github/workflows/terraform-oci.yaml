@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "terraform/oci/**"
+      - ".github/actions/terraform/**"
       - ".github/workflows/terraform-oci.yaml"
   workflow_dispatch:
 
@@ -21,9 +22,6 @@ jobs:
     concurrency:
       group: terraform-oci
       cancel-in-progress: false
-    defaults:
-      run:
-        working-directory: terraform/oci
     permissions:
       contents: read
     steps:
@@ -49,32 +47,7 @@ jobs:
           key_file=~/.oci/oci_api_key.pem
           CONFIG
 
-      # The version of mise.toml
-      - name: Setup Terraform
-        uses: jdx/mise-action@v5.7.0
+      - name: Plan and apply
+        uses: ./.github/actions/terraform
         with:
-          install_args: terraform
-
-      - name: Init
-        run: terraform init -input=false
-
-      - name: Format
-        run: terraform fmt -check -diff
-
-      - name: Validate
-        run: terraform validate
-
-      # Exit code 2 means changes
-      - name: Plan
-        id: plan
-        run: |
-          set +e
-          terraform plan -input=false -detailed-exitcode -out=tfplan
-          code=$?
-          set -e
-          [ "$code" -ne 1 ] || exit 1
-          if [ "$code" -eq 2 ]; then echo "changes=true"; else echo "changes=false"; fi >> "$GITHUB_OUTPUT"
-
-      - name: Apply
-        if: steps.plan.outputs.changes == 'true'
-        run: terraform apply -input=false tfplan
+          directory: terraform/oci

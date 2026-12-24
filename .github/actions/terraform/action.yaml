@@ -1,0 +1,50 @@
+name: Terraform
+description: Plans a stack and applies its changes. The caller has set the credentials.
+
+inputs:
+  directory:
+    description: Folder of the stack
+    required: true
+
+runs:
+  using: composite
+  steps:
+    # The version of mise.toml
+    - name: Setup Terraform
+      uses: jdx/mise-action@v5.7.0
+      with:
+        install_args: terraform
+
+    - name: Init
+      shell: bash
+      working-directory: ${{ inputs.directory }}
+      run: terraform init -input=false
+
+    - name: Format
+      shell: bash
+      working-directory: ${{ inputs.directory }}
+      run: terraform fmt -check -diff
+
+    - name: Validate
+      shell: bash
+      working-directory: ${{ inputs.directory }}
+      run: terraform validate
+
+    # Exit code 2 means changes. The plan file can hold secrets, so it stays on the runner.
+    - name: Plan
+      id: plan
+      shell: bash
+      working-directory: ${{ inputs.directory }}
+      run: |
+        set +e
+        terraform plan -input=false -detailed-exitcode -out=tfplan
+        code=$?
+        set -e
+        [ "$code" -ne 1 ] || exit 1
+        if [ "$code" -eq 2 ]; then echo "changes=true"; else echo "changes=false"; fi >> "$GITHUB_OUTPUT"
+
+    - name: Apply
+      if: steps.plan.outputs.changes == 'true'
+      shell: bash
+      working-directory: ${{ inputs.directory }}
+      run: terraform apply -input=false tfplan
