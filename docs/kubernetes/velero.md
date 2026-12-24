@@ -13,6 +13,19 @@ files instead of a snapshot, so don't set it.
 
 The CloudNativePG databases also have their own backups, see [`storage/cloudnative-pg`](cloudnative-pg.md).
 
+## Restore check
+
+`Completed` only says the backup was written, so restore a volume from the last nightly backup every three months, and
+after a change to Velero, its plugin or the schedule:
+
+1. Make a namespace for the test and a `Restore` of that backup with only `persistentvolumeclaims`, a `labelSelector` for
+   one small app, and a `namespaceMapping` to the test namespace. The real app keeps running.
+2. Start a pod there that mounts the claim, on `midgard-0` with its toleration; the data only comes once a pod uses it.
+3. The `Restore` must be `Completed`. Compare the files with those of the app, and run `PRAGMA integrity_check` on an
+   SQLite database.
+4. Delete the `Restore`, the namespace, and the volume's PV and `ZFSVolume`, which stay behind otherwise. Take their name
+   from the claim first, as real volumes can be named `pvc-*` too.
+
 ## Repository password
 
 Kopia encrypts the volume backups with the password in `templates/velero-repo-credentials.yaml`, which is in 1Password.

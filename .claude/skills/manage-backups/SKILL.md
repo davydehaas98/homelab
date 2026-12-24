@@ -17,11 +17,15 @@ Read-only. A schedule that exists proves nothing, so look at the last run of eac
 
 - **Velero:** `backups.velero.io` (`kubectl get backup` resolves to CloudNativePG): `Completed`, no errors, and its
   `datauploads.velero.io` all `Completed`. No VolumeSnapshots may stay behind, as they count towards a volume's quota.
+  A backup that stays in `Deleting` has its reason in its `deletebackuprequests.velero.io`; with `BLOB not found`,
+  restart Velero, whose list of files can be outdated. None of this proves that a restore works, so say when the last
+  restore check was, if known.
 - **Databases:** per Cluster, `ContinuousArchiving` in its status, `serverRecoveryWindow` in the status of its
   ObjectStore (the Cluster's own `lastSuccessfulBackup` stays empty with the plugin), and `failed_count` against
   `archived_count` in `pg_stat_archiver`. A backup that fails while the pod restarts is not a fault in itself; the next
   one must complete.
 - **etcd:** the last job of the `talos-backup` CronJob.
+- **Off-site and photos:** the last success of the CronJobs `offsite-backup` (`velero`) and `photo-backup` (`immich`).
 - **Room:** `df` of `/data` in SeaweedFS.
 
 ## Restore
@@ -31,8 +35,8 @@ overwriting its volume needs the user's go-ahead.
 
 - **A volume, from Velero:** a Restore of `persistentvolumeclaims` only, with `namespaceMapping` to a test namespace, so
   no second copy of an app starts. Stop if a restored claim has a `volumeName` of a real volume (`zfs-*`). It waits
-  until a pod uses the claim, so start one on `midgard-0` with its toleration. To select some claims, label them before
-  the Backup, as a Restore cannot pick them by name; remove the labels afterwards.
+  until a pod uses the claim, so start one on `midgard-0` with its toleration. A Restore cannot pick
+  claims by name, only by the labels they had in the Backup, such as `app.kubernetes.io/instance`.
 - **A database, from Barman:** a temporary Cluster next to the real one, as in the CloudNativePG docs. No `plugins` of
   its own in a test, so it does not write to the same path.
 - **A database on a snapshot:** start its image on the restored claim with the settings of the real pod, on a local
