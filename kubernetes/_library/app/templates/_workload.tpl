@@ -29,10 +29,6 @@ spec:
       labels:
         {{- include "app.selectorLabels" . | nindent 8 }}
     spec:
-      {{- with .Values.nodeSelector }}
-      nodeSelector:
-        {{- toYaml . | nindent 8 }}
-      {{- end }}
       {{- if or .Values.persistence .Values.extraClaims }}
       tolerations:
         - key: davydehaas.dev/dedicated

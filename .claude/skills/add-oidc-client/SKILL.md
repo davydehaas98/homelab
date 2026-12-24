@@ -28,9 +28,9 @@ Three things must land in **one change**, as a policy without its Secret breaks 
    Authentik copies it. Run `seal-oidc-client.sh` in the dev container, with `~/.kube` mounted as `kubeseal` needs the
    cluster. The pair is generated in the script and never printed, so you may run it yourself, but never read the
    Secrets back.
-3. **The route policy.** For a library app, `oidc.enabled: true` (and `oidc.slug` if it differs from the chart name).
-   For an upstream chart, a `SecurityPolicy` in `templates/` with the issuer, authorization, token and end-session
-   endpoints set explicitly (so the gateway does not fetch the discovery document), as in `zigbee2mqtt`.
+3. **The route policy.** For a library app, `oidc.enabled: true`.
+   For an upstream chart, the template `app.gatewayLogin` (`docs/kubernetes/app-chart.md`), as in `zigbee2mqtt`. The slug
+   has to be the name of the `HTTPRoute`.
 
 The changed `envFrom` restarts Authentik, whose worker applies the blueprints at start. Then check the
 `SecurityPolicy` is `Accepted` and the login redirects to `auth.davydehaas.dev`.

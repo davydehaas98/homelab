@@ -41,7 +41,6 @@ Run `helm dependency update` on the app chart before rendering it locally; Argo 
 | `args` | none | Arguments of the container, replacing the `CMD` of the image. |
 | `env` | | Environment variables as a map. `TZ` is always set (`UTC`). A value that is a map becomes `valueFrom`, for one key of a Secret (`secretKeyRef`). |
 | `podSecurityContext`, `securityContext`, `resources` | `{}` | Passed to the pod and the container. The pod gets `seccompProfile: RuntimeDefault` and the container `allowPrivilegeEscalation: false` unless the values set them. |
-| `nodeSelector` | none | Labels a node must have, for a heavy app that should stay off the control plane nodes. |
 | `hostNetwork` | off | Run the pod on the network of its node instead of the pod network, for an app that finds devices on the LAN (mDNS, SSDP) or that they must find, such as a HomeKit bridge. It listens on the ports of the node, and the namespace needs the label `pod-security.kubernetes.io/enforce: privileged` as the default level forbids it. The DNS policy is set so the names of the cluster keep working. |
 | `gpu.deviceClassName` | none | Give the container a GPU of this DeviceClass (`gpu.intel.com`, `kubernetes/core/intel-gpu-resource-driver`), with a ResourceClaimTemplate. |
 | `hostPort` | none | Also listen on this port of the pod's node, for a client that cannot change its address. The namespace needs the label `pod-security.kubernetes.io/enforce: privileged`. |
@@ -64,8 +63,6 @@ Run `helm dependency update` on the app chart before rendering it locally; Argo 
 | `route.aliases` | none | Extra hostnames that redirect (301) to the first hostname. A separate route, so the login keeps working. They need a DNS record too. |
 | `route.auth` | none | Why an app has no login at the gateway, with `oidc.enabled: false`: `native` (the app's own login, such as a mobile app that cannot follow a redirect) or `public`. Set as the annotation `davydehaas.dev/auth` of the route, which the Kyverno policy `require-route-login` checks. The route of a login is annotated `gateway`, an alias route `redirect` and a bypass route `bypass`. |
 | `oidc.enabled` | on | OIDC login on the route with an Envoy Gateway `SecurityPolicy`. Needs `route.enabled`, and an Authentik client with sealed credentials (the `add-oidc-client` skill): without them the route breaks, which is on purpose. Set `false`, with `route.auth`, to skip it. |
-| `oidc.slug` | chart name | Application slug at the identity provider. |
-| `oidc.secretName` | `<app>-oidc-credentials` | Secret with the `client-id` and `client-secret`. |
 | `oidc.bypassPaths` | none | Paths that skip the login, as a second route without the policy (`<app>-bypass`). For an API that clients call with the app's own API key. |
 | `oidc.privateHostname` | none | Puts that route on this name under `*.lan.davydehaas.dev` on the private gateway, so the internet cannot reach the paths. It needs a record in `kubernetes_private_apps`. |
 
