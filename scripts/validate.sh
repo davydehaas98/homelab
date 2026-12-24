@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 #
-# Lints the plain YAML and renders the given apps, checking that their images publish the architecture of their node;
+# Lints the plain YAML, the scripts and the workflows, and renders the given apps, checking that their images publish the architecture of their node;
 # -t also validates Terraform.
 #
 # Usage: sh scripts/validate.sh [-t] [<group>/<app> ...]
@@ -68,8 +68,19 @@ check_images() {
     return "${STATUS}"
 }
 
+# The files git tracks, without those deleted but not committed yet
+tracked() {
+    git ls-files "$@" | while read -r FILE; do
+        if [ -f "${FILE}" ]; then echo "${FILE}"; fi
+    done
+}
+
 echo "Linting YAML.."
-git ls-files -z '*.yaml' '*.yml' | xargs -0 yamllint
+tracked '*.yaml' '*.yml' | xargs yamllint
+
+echo "Linting scripts and workflows.."
+tracked '*.sh' | xargs shellcheck --severity warning
+actionlint
 
 for APP in "$@"; do
     echo "Validating ${APP}.."

@@ -41,5 +41,7 @@ hash() {
 if [ -n "${DRY_RUN}" ]; then
     hash | sed 's/^\([^:]*\):\(\$[0-9]*\$\).*/\1: \2 hash/'
 else
-    hash | sh scripts/seal-secret.sh -n mosquitto-passwd -N mosquitto -a home/mosquitto -k passwd
+    # Captured first, so a failure stops here
+    HASHES=$(hash)
+    printf '%s\n' "${HASHES}" | sh scripts/seal-secret.sh -n mosquitto-passwd -N mosquitto -a home/mosquitto -k passwd
 fi

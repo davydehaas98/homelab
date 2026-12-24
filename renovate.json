@@ -15,6 +15,19 @@
       "/^kubernetes/.+/templates/.+\\.yaml$/"
     ]
   },
+  "customManagers": [
+    {
+      "description": "Images CloudNativePG mounts as an extension, whose key is `reference` and not `image`.",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^kubernetes/.+/values\\.yaml$/"
+      ],
+      "matchStrings": [
+        "\\sreference: (?<depName>[^\\s:]+):(?<currentValue>\\S+)"
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ],
   "packageRules": [
     {
       "matchUpdateTypes": [
@@ -91,6 +104,14 @@
         "ghcr.io/linuxserver/lidarr"
       ],
       "allowedVersions": "<8"
+    },
+    {
+      "description": "VectorChord tags are pg<Postgres major>-v<version>. The Postgres major stays fixed, and Immich only supports some versions, so none automerges.",
+      "matchPackageNames": [
+        "ghcr.io/tensorchord/vchord-scratch"
+      ],
+      "versioning": "regex:^pg(?<compatibility>\\d+)-v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$",
+      "automerge": false
     },
     {
       "description": "TimescaleDB tags are pg<Postgres major>.<minor>-ts<version>. The Postgres major stays fixed, and a TimescaleDB update needs ALTER EXTENSION, so none automerges.",

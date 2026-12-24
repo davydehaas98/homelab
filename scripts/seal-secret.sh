@@ -65,6 +65,7 @@ for KEY in ${KEYS}; do
         # Without a trailing newline `read` fails, but still sets the value
         IFS= read -r VALUE || [ -n "${VALUE}" ]
     fi
+    [ -n "${VALUE}" ] || { echo "The value of ${KEY} is empty" >&2; exit 1; }
     # Through the environment, so the value is not in a process list
     SECRET=$(printf '%s' "${SECRET}" | KEY="${KEY}" VALUE="${VALUE}" jq '.stringData[env.KEY] = env.VALUE | del(.data[env.KEY])')
 done

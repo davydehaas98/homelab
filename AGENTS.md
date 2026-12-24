@@ -77,10 +77,10 @@ CLI versions are pinned in `mise.toml`, and the dev container (`.devcontainer/`)
 dev container, never on the host, which may lack them or have other versions; from the host,
 `podman exec -w /workspace homelab-dev <command>`. Validate before pushing with
 `sh scripts/validate.sh [-t] <group>/<app> ...` (there are no other tests: yamllint on the plain YAML, see
-`.yamllint`, and per app the dependencies, lint, a render with a Namespace and the architectures of its images; `-t`
-adds the Terraform). The `validate` workflow runs it on the apps a pull request changes, always with `-t`. Renovate
-bumps chart, image and tool versions, also images in an app's `templates/`, and automerges patch and digest
-updates only when it passes.
+`.yamllint`, shellcheck and actionlint, and per app the dependencies, lint, a render with a Namespace and the
+architectures of its images; `-t` adds the Terraform). The `validate` workflow runs it on the apps a pull request
+changes, always with `-t`. Renovate bumps chart, image and tool versions, also images in an app's `templates/`, and
+automerges patch and digest updates only when it passes.
 `scripts/render-diff.sh` shows what a change does to an app's manifests, `scripts/debug-app.sh` debugs an app and
 `scripts/seal-secret.sh` seals a Secret.
 

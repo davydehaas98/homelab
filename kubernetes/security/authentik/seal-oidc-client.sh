@@ -23,12 +23,15 @@ if [ -z "${SLUG}" ] || [ -z "${NAMESPACE}" ] || [ -z "${APP}" ]; then
     exit 1
 fi
 
-jq -n --arg name "${SLUG}-oidc-credentials" --arg namespace "${NAMESPACE}" \
-    --arg id "$(openssl rand -hex 20)" --arg secret "$(openssl rand -hex 32)" \
+# Captured first, so a failure does not seal an empty value or empty the file
+ID=$(openssl rand -hex 20)
+SECRET=$(openssl rand -hex 32)
+SEALED=$(jq -n --arg name "${SLUG}-oidc-credentials" --arg namespace "${NAMESPACE}" \
+    --arg id "${ID}" --arg secret "${SECRET}" \
     '{apiVersion: "v1", kind: "Secret", type: "Opaque",
       metadata: {name: $name, namespace: $namespace, annotations: {"replicator.v1.mittwald.de/replication-allowed": "true",
         "replicator.v1.mittwald.de/replication-allowed-namespaces": "authentik"}},
       stringData: {"client-id": $id, "client-secret": $secret}}' |
-    kubeseal --controller-namespace kube-system --controller-name sealed-secrets-controller --format yaml \
-    > "../../${APP}/templates/oidc-credentials.yaml"
+    kubeseal --controller-namespace kube-system --controller-name sealed-secrets-controller --format yaml)
+printf '%s\n' "${SEALED}" > "../../${APP}/templates/oidc-credentials.yaml"
 echo "Sealed the OIDC client '${SLUG}'"
