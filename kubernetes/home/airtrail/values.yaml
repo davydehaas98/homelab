@@ -1,6 +1,6 @@
 image:
   repository: docker.io/johly/airtrail
-  tag: v3.15.1
+  tag: v3.16.0
 
 port: 3000
 
