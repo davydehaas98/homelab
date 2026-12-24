@@ -1,8 +1,8 @@
 #!/bin/sh
 set -e
 #
-# Lints the plain YAML, the scripts and the workflows, and renders the given apps, checking that their images publish the architecture of their node;
-# -t also validates Terraform.
+# Lints the plain YAML, the scripts and the workflows, and renders the given apps, checking that their images publish the
+# architecture of their node; -t also validates Terraform.
 #
 # Usage: sh scripts/validate.sh [-t] [<group>/<app> ...]
 
@@ -38,7 +38,7 @@ list_images() {
             end
         ) as $archs |
         (($pod.initContainers // []) + $pod.containers)[] | $archs + "|" + .image
-    ' "$1" | sort -u
+    ' "$1"
 }
 
 image_archs() {
@@ -92,7 +92,12 @@ for APP in "$@"; do
     if ! grep -q '^kind: Namespace$' "${RENDER}"; then
         echo "Warning: the render of ${APP} has no Namespace, which then has to come from another app"
     fi
-    list_images "${RENDER}" > "${IMAGES}"
+    if ! list_images "${RENDER}" > "${IMAGES}"; then
+        echo "Error: cannot read the images of ${APP}"
+        FAILED=1
+        continue
+    fi
+    sort -u -o "${IMAGES}" "${IMAGES}"
     if ! check_images "${IMAGES}"; then
         FAILED=1
     fi

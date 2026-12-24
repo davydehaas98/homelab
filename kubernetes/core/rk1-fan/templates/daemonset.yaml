@@ -13,6 +13,8 @@ spec:
       app.kubernetes.io/name: rk1-fan
   template:
     metadata:
+      annotations:
+        checksum/scripts: {{ .Files.Get "files/set-trip-points.sh" | sha256sum }}
       labels:
         app.kubernetes.io/name: rk1-fan
     spec:
@@ -25,22 +27,28 @@ spec:
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           command:
             - sh
-            - -c
-            - |
-              set -e
-              ZONE=/sys/class/thermal/thermal_zone0
-              [ "$(cat "${ZONE}/type")" = "package-thermal" ] || { echo "thermal_zone0 is not package-thermal"; exit 1; }
-              # Highest first, so the trip points stay in order while they are raised
-              for TRIP in {{ range $i, $t := reverse .Values.tripPoints }}{{ sub (len $.Values.tripPoints) $i }}:{{ $t }} {{ end }}; do
-                N=${TRIP%:*}
-                [ "$(cat "${ZONE}/trip_point_${N}_type")" = "active" ] || { echo "trip point ${N} is not active"; exit 1; }
-                echo "${TRIP#*:}000" > "${ZONE}/trip_point_${N}_temp"
-              done
-              for N in 1 2 3 4 5; do echo "trip point ${N}: $(cat "${ZONE}/trip_point_${N}_temp")"; done
-              trap 'exit 0' TERM
-              while true; do sleep 3600 & wait $!; done
+            - /scripts/set-trip-points.sh
+          env:
+            - name: TRIP_POINTS
+              value: {{ join " " .Values.tripPoints | quote }}
           securityContext:
             privileged: true
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - name: scripts
+              mountPath: /scripts
+              readOnly: true
+      volumes:
+        - name: scripts
+          configMap:
+            name: rk1-fan
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rk1-fan
+data:
+  set-trip-points.sh: |
+    {{- .Files.Get "files/set-trip-points.sh" | trim | nindent 4 }}
 {{- end }}

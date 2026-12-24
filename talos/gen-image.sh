@@ -17,11 +17,16 @@ do
     esac
 done
 
+if [ -z "${BOARD}" ] || [ -z "${NODE_NAME}" ] || [ -z "${TALOS_VERSION}" ]; then
+    echo "Usage: sh gen-image.sh -b <board> -n <node-name> -v <talos-version>" >&2
+    exit 1
+fi
+
 echo "
 Generating Talos image.. (node: '${NODE_NAME}', version: '${TALOS_VERSION}')
 "
 
-ID=$(sh ${BOARD}/gen-schematic-id.sh "${NODE_NAME}")
+ID=$(sh "${BOARD}/gen-schematic-id.sh" "${NODE_NAME}")
 
 case ${BOARD} in
     i5-10600k) IMAGE_TYPE=metal-amd64.raw ;;
@@ -36,13 +41,13 @@ mkdir -p gen
 echo "
 Retrieving image from '${WEBSITE}.xz' ..
 "
-curl --location ${WEBSITE}.xz --output ${IMAGE}.xz
+curl --fail --location "${WEBSITE}.xz" --output "${IMAGE}.xz"
 
 echo "
 Decompressing image '${IMAGE}.xz' ..
 "
 
-xz --decompress --force --verbose ${IMAGE}.xz
+xz --decompress --force --verbose "${IMAGE}.xz"
 
 echo "
 Image downloaded and decompressed to '${IMAGE}'

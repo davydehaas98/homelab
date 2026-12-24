@@ -22,6 +22,11 @@ do
     esac
 done
 
+if [ -z "${CLUSTER_NAME}" ]; then
+    echo "Usage: sh backup-configs.sh -c <cluster-name>" >&2
+    exit 1
+fi
+
 upload() {
     TITLE="${CLUSTER_NAME} $1"
     # Keeps `op item get` from consuming the piped contents
@@ -33,8 +38,14 @@ upload() {
     echo "Uploaded '${TITLE}'"
 }
 
+TALOSCONFIG="${TALOSCONFIG:-$HOME/.talos/config}"
+# A missing file would overwrite a good backup with an empty one
+for FILE in "${TALOSCONFIG}" gen/secrets.yaml; do
+    [ -s "${FILE}" ] || { echo "${FILE} is missing or empty" >&2; exit 1; }
+done
+
 # `op` does not find stdin with a redirect
-cat "${TALOSCONFIG:-$HOME/.talos/config}" | upload talosconfig config
+cat "${TALOSCONFIG}" | upload talosconfig config
 cat gen/secrets.yaml | upload "talos secrets" secrets.yaml
 
 # Captured first, so a kubectl failure does not upload an empty document

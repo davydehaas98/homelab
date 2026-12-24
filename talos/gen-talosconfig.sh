@@ -18,6 +18,11 @@ do
     esac
 done
 
+if [ -z "${CLUSTER_NAME}" ] || [ -z "${NODE_NAME}" ]; then
+    echo "Usage: sh gen-talosconfig.sh -c <cluster-name> -n <node-name>" >&2
+    exit 1
+fi
+
 CLUSTER_ENDPOINT=$(sed -n 's/^endpoint: //p' patches/cluster.yaml)
 
 if [ ! -f gen/secrets.yaml ]; then
@@ -31,7 +36,7 @@ fi
 
 echo "Generating talosconfig.."
 talosctl gen config \
-    ${CLUSTER_NAME} ${CLUSTER_ENDPOINT} \
+    "${CLUSTER_NAME}" "${CLUSTER_ENDPOINT}" \
     --output-types talosconfig \
     --output gen/talosconfig \
     --with-secrets gen/secrets.yaml \
@@ -41,6 +46,6 @@ echo "Generated talosconfig at gen/talosconfig"
 talosctl config merge gen/talosconfig
 
 # The VIP only comes alive after bootstrap
-talosctl config endpoint ${NODE_NAME}
+talosctl config endpoint "${NODE_NAME}"
 
 echo "Merged talosconfig, endpoint set to '${NODE_NAME}'"

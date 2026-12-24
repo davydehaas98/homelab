@@ -1,5 +1,13 @@
 # Copies the backup buckets on SeaweedFS to S3, encrypted by rclone before they leave. It runs here for the Velero
 # identity of SeaweedFS, which can read every bucket, and for the network policy of SeaweedFS.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: offsite-backup
+data:
+  offsite-backup.sh: |
+    {{- .Files.Get "files/offsite-backup.sh" | trim | nindent 4 }}
+---
 apiVersion: batch/v1
 kind: CronJob
 metadata:
@@ -26,17 +34,11 @@ spec:
               image: {{ .Values.offsite.image.repository }}:{{ .Values.offsite.image.tag }}
               imagePullPolicy: IfNotPresent
               command:
-                - /bin/sh
-                - -c
-                - |
-                  set -eu
-                  export RCLONE_CONFIG_CRYPT_PASSWORD="$(printf %s "$CRYPT_PASSWORD" | rclone obscure -)"
-                  export RCLONE_CONFIG_CRYPT_PASSWORD2="$(printf %s "$CRYPT_SALT" | rclone obscure -)"
-                  for bucket in {{ join " " .Values.offsite.buckets }}; do
-                    rclone sync "seaweedfs:$bucket" "crypt:$bucket" \
-                      --fast-list --update --use-server-modtime --transfers 8 --stats-one-line --stats 5m -v
-                  done
+                - sh
+                - /scripts/offsite-backup.sh
               env:
+                - name: BUCKETS
+                  value: {{ join " " .Values.offsite.buckets }}
                 - name: RCLONE_CONFIG
                   value: /tmp/rclone.conf
                 - name: AWS_SHARED_CREDENTIALS_FILE
@@ -93,12 +95,18 @@ spec:
               volumeMounts:
                 - name: tmp
                   mountPath: /tmp
+                - name: scripts
+                  mountPath: /scripts
+                  readOnly: true
                 - name: credentials
                   mountPath: /credentials
                   readOnly: true
           volumes:
             - name: tmp
               emptyDir: {}
+            - name: scripts
+              configMap:
+                name: offsite-backup
             - name: credentials
               secret:
                 secretName: velero-credentials

@@ -18,7 +18,7 @@ do
     esac
 done
 shift $((OPTIND - 1))
-[ $# -gt 0 ] || { grep '^# Usage' "$0" >&2; exit 1; }
+[ $# -gt 0 ] || { echo "Usage: sh scripts/render-diff.sh [-r <ref>] [-n <ref>] <group>/<app> [<group>/<app> ...]" >&2; exit 1; }
 NEW_LABEL=${NEW_REF:-the working tree}
 
 TMP=$(mktemp -d)

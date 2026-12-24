@@ -8,7 +8,7 @@ set -e
 
 cd "$(dirname "$0")/../../.."
 
-[ $# -gt 0 ] || { grep '^# Usage' "$0" >&2; exit 1; }
+[ $# -gt 0 ] || { echo "Usage: sh kubernetes/home/mosquitto/seal-passwd.sh <account> [<account> ...]" >&2; exit 1; }
 for ACCOUNT in "$@"; do
     case "${ACCOUNT}" in
         ''|*[!a-z0-9-]*) echo "account must be lowercase letters, digits and dashes, got '${ACCOUNT}'" >&2; exit 1 ;;
@@ -16,7 +16,7 @@ for ACCOUNT in "$@"; do
 done
 
 [ -t 0 ] && trap 'stty echo' EXIT INT TERM
-LINES=""
+ACCOUNTS=""
 for ACCOUNT in "$@"; do
     if [ -t 0 ]; then
         stty -echo
@@ -28,20 +28,21 @@ for ACCOUNT in "$@"; do
         read -r PASSWORD
     fi
     [ -n "${PASSWORD}" ] || { echo "the password of ${ACCOUNT} is empty" >&2; exit 1; }
-    LINES="${LINES}${ACCOUNT} ${PASSWORD}
+    ACCOUNTS="${ACCOUNTS}${ACCOUNT} ${PASSWORD}
 "
 done
 
 # mosquitto_passwd is only in the broker's image
 hash() {
-    printf '%s' "${LINES}" | kubectl -n mosquitto exec -i statefulset/mosquitto -- sh -c \
-        'f=$(mktemp); while read -r u p; do mosquitto_passwd -b "$f" "$u" "$p"; done; cat "$f"; rm -f "$f"'
+    printf '%s' "${ACCOUNTS}" | kubectl -n mosquitto exec -i statefulset/mosquitto -- sh -c \
+        'f=$(mktemp); trap "rm -f $f" EXIT
+        while read -r u p; do mosquitto_passwd -b "$f" "$u" "$p" || exit 1; done; cat "$f"'
 }
 
+# Captured first, so a failure stops here
+HASHES=$(hash)
 if [ -n "${DRY_RUN}" ]; then
-    hash | sed 's/^\([^:]*\):\(\$[0-9]*\$\).*/\1: \2 hash/'
+    printf '%s\n' "${HASHES}" | sed 's/^\([^:]*\):\(\$[0-9]*\$\).*/\1: \2 hash/'
 else
-    # Captured first, so a failure stops here
-    HASHES=$(hash)
     printf '%s\n' "${HASHES}" | sh scripts/seal-secret.sh -n mosquitto-passwd -N mosquitto -a home/mosquitto -k passwd
 fi

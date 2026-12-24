@@ -9,6 +9,14 @@ metadata:
     replicator.v1.mittwald.de/replicate-from: "velero/offsite-backup-credentials"
 type: Opaque
 ---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: photo-backup
+data:
+  photo-backup.sh: |
+    {{- .Files.Get "files/photo-backup.sh" | trim | nindent 4 }}
+---
 apiVersion: batch/v1
 kind: CronJob
 metadata:
@@ -41,17 +49,8 @@ spec:
               image: {{ .Values.photoBackup.image.repository }}:{{ .Values.photoBackup.image.tag }}
               imagePullPolicy: IfNotPresent
               command:
-                - /bin/sh
-                - -c
-                - |
-                  set -eu
-                  export RCLONE_CONFIG_CRYPT_PASSWORD="$(printf %s "$CRYPT_PASSWORD" | rclone obscure -)"
-                  export RCLONE_CONFIG_CRYPT_PASSWORD2="$(printf %s "$CRYPT_SALT" | rclone obscure -)"
-                  # By size only: the time of an object can't be changed once it is archived
-                  for dir in library upload; do
-                    rclone copy "/data/$dir" "crypt:immich/$dir" \
-                      --fast-list --size-only --transfers 4 --stats-one-line --stats 5m -v
-                  done
+                - sh
+                - /scripts/photo-backup.sh
               env:
                 - name: RCLONE_CONFIG
                   value: /tmp/rclone.conf
@@ -101,12 +100,18 @@ spec:
               volumeMounts:
                 - name: tmp
                   mountPath: /tmp
+                - name: scripts
+                  mountPath: /scripts
+                  readOnly: true
                 - name: library
                   mountPath: /data
                   readOnly: true
           volumes:
             - name: tmp
               emptyDir: {}
+            - name: scripts
+              configMap:
+                name: photo-backup
             # Read-only in the container only: the node refuses a read-only mount of a dataset Immich has read-write
             - name: library
               persistentVolumeClaim:
