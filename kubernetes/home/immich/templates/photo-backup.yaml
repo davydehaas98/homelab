@@ -107,7 +107,7 @@ spec:
           volumes:
             - name: tmp
               emptyDir: {}
+            # Read-only in the container only: the node refuses a read-only mount of a dataset Immich has read-write
             - name: library
               persistentVolumeClaim:
                 claimName: immich-library
-                readOnly: true
