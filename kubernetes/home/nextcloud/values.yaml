@@ -112,7 +112,7 @@ nextcloud:
 
 # The database (docs/kubernetes/app-chart.md)
 database:
-  image: ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie
+  image: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie
   size: 10Gi
   volumeName: zfs-nextcloud-database
   resources:
