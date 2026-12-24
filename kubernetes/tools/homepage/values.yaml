@@ -7,6 +7,9 @@ port: 3000
 
 kind: Deployment
 
+# Reads the nodes and pods (templates/rbac.yaml)
+serviceAccountName: homepage
+
 env:
   HOMEPAGE_ALLOWED_HOSTS: homepage.davydehaas.dev
   # Read for `{{HOMEPAGE_FILE_...}}`: homepage-keys, and the API keys of the *arr apps (see configFiles)

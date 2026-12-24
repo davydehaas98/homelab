@@ -18,6 +18,7 @@ spec:
       labels:
         app.kubernetes.io/name: tracearr-postgres
     spec:
+      automountServiceAccountToken: false
       tolerations:
         - key: davydehaas.dev/dedicated
           operator: Equal

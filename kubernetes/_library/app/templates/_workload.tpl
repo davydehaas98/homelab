@@ -42,6 +42,8 @@ spec:
       {{- end }}
       {{- with .Values.serviceAccountName }}
       serviceAccountName: {{ . }}
+      {{- else }}
+      automountServiceAccountToken: false
       {{- end }}
       {{- if .Values.hostNetwork }}
       hostNetwork: true

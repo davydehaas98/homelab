@@ -20,6 +20,7 @@ spec:
       labels:
         app.kubernetes.io/name: {{ $name }}
     spec:
+      automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
         runAsUser: 999

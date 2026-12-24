@@ -45,7 +45,7 @@ Run `helm dependency update` on the app chart before rendering it locally; Argo 
 | `hostNetwork` | off | Run the pod on the network of its node instead of the pod network, for an app that finds devices on the LAN (mDNS, SSDP) or that they must find, such as a HomeKit bridge. It listens on the ports of the node, and the namespace needs the label `pod-security.kubernetes.io/enforce: privileged` as the default level forbids it. The DNS policy is set so the names of the cluster keep working. |
 | `gpu.deviceClassName` | none | Give the container a GPU of this DeviceClass (`gpu.intel.com`, `kubernetes/core/intel-gpu-resource-driver`), with a ResourceClaimTemplate. |
 | `hostPort` | none | Also listen on this port of the pod's node, for a client that cannot change its address. The namespace needs the label `pod-security.kubernetes.io/enforce: privileged`. |
-| `serviceAccountName` | none | Service account of the pod, for an app (or an init container) that talks to the Kubernetes API. The app's chart makes the account and its role. |
+| `serviceAccountName` | none | Service account of the pod, for an app (or an init container) that talks to the Kubernetes API; without one the pod gets no API token. The app's chart makes the account and its role. |
 | `initContainers` | none | A list of init containers, as in a pod spec. One with `restartPolicy: Always` is a sidecar that starts before the app and runs next to it. The volume of the app is named `config`. |
 | `probe` | `httpGet` on `/` | Startup, liveness and readiness probe; the port is named `http`. The startup probe allows 15 minutes. |
 | `persistence` | none | The app's volume, a claim named `<app>-config`. Leave it out for a stateless app. |
