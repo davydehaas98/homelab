@@ -16,7 +16,7 @@ Photos at <https://immich.davydehaas.dev>, with Immich's own login.
 The database has [its own backups](cloudnative-pg.md). Velero leaves out the library; instead
 `templates/photo-backup.yaml` copies the originals (`library` and `upload`) daily at 04:30 UTC to
 `davydehaas-homelab-backup`, encrypted with `rclone crypt` and stored in Glacier Deep Archive. It only adds files, so
-a photo deleted in Immich stays there. Thumbnails and encoded video are not copied, as Immich makes them again.
+a photo deleted in Immich stays there, and one deleted or overwritten in the bucket stays as an old version. Thumbnails and encoded video are not copied, as Immich makes them again.
 
 ## Restoring the photos
 

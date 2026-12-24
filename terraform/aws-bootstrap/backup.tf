@@ -1,6 +1,6 @@
 # The off-site copy of the nightly backups (kubernetes/storage/velero). It is here, applied by hand, so CI can't touch
-# it. The user of the sync job can't delete old versions, so what it overwrites or deletes stays for a week. Its access
-# key is made by hand, to keep it out of the state.
+# it. The user of the sync jobs can't delete old versions, so what it overwrites or deletes stays: for a week, and the
+# photos (kubernetes/home/immich) for good. Its access key is made by hand, to keep it out of the state.
 resource "aws_s3_bucket" "backup" {
   bucket = "davydehaas-homelab-backup"
 
@@ -26,18 +26,41 @@ resource "aws_s3_bucket_versioning" "backup" {
   }
 }
 
+# The folders of the nightly copy (velero, cnpg, talos-backup), whose old versions expire. rclone encrypts the names, so
+# a new password or salt changes them. Any other folder, such as the photos, keeps its old versions.
+locals {
+  expiring_folders = [
+    "59aq888e2cts8g54nai5so32ss/",
+    "6f7650ume3u96ahbh5sf14ie90/",
+    "eg0rsrj984pcvblma1et1gfha0/",
+  ]
+}
+
 resource "aws_s3_bucket_lifecycle_configuration" "backup" {
   bucket = aws_s3_bucket.backup.id
 
+  dynamic "rule" {
+    for_each = local.expiring_folders
+
+    content {
+      id     = "expire-old-versions-${trimsuffix(rule.value, "/")}"
+      status = "Enabled"
+
+      filter {
+        prefix = rule.value
+      }
+
+      noncurrent_version_expiration {
+        noncurrent_days = 7
+      }
+    }
+  }
+
   rule {
-    id     = "expire-old-versions"
+    id     = "clean-up"
     status = "Enabled"
 
     filter {}
-
-    noncurrent_version_expiration {
-      noncurrent_days = 7
-    }
 
     expiration {
       expired_object_delete_marker = true

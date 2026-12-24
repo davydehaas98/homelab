@@ -23,7 +23,7 @@ and the data in the bucket first.
 
 `templates/offsite-backup.yaml` copies the buckets `velero`, `cnpg` and `talos-backup` to the S3 bucket
 `davydehaas-homelab-backup` daily at 04:00 UTC, with `rclone crypt`. The bucket and its user are in
-[`terraform/aws-bootstrap`](../terraform/aws-bootstrap.md); old versions are kept 7 days. With the
+[`terraform/aws-bootstrap`](../terraform/aws-bootstrap.md); old versions are kept 7 days, and those of the photos for good. With the
 [photos of Immich](immich.md#backups), it is what survives losing `tank`, and it needs the encryption password and salt, which are in 1Password.
 
 Make an access key for the IAM user `homelab-backup` and two random values in 1Password, then seal them from the
