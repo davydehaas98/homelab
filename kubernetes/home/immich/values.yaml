@@ -138,7 +138,7 @@ photoBackup:
 
 # The database (docs/kubernetes/app-chart.md)
 database:
-  image: ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie
+  image: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie
   name: app
   size: 32Gi
   volumeName: zfs-immich-database
