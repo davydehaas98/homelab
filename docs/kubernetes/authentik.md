@@ -21,9 +21,8 @@ jq -n --arg key "$(openssl rand -base64 60 | tr -d '\n')" '{
 
 ## Database
 
-PostgreSQL run by CloudNativePG (`templates/database.yaml`), which makes the database password in the Secret
-`authentik-database-app`. Its backups are in `templates/database-backup.yaml`, see
-[CloudNativePG](cloudnative-pg.md).
+PostgreSQL run by [CloudNativePG](cloudnative-pg.md) (`database` in `values.yaml`), which makes the database password in
+the Secret `authentik-database-app`.
 
 ## OIDC clients
 

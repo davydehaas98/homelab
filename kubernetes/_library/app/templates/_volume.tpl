@@ -10,9 +10,6 @@ metadata:
   name: {{ $name }}-config
   labels:
     {{- include "app.selectorLabels" . | nindent 4 }}
-    {{- with .Values.persistence.labels }}
-    {{- toYaml . | nindent 4 }}
-    {{- end }}
 spec:
   accessModes:
     - ReadWriteOnce

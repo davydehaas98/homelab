@@ -43,10 +43,6 @@ route:
     - dispatcharr.davydehaas.dev
   aliases:
     - dvr.davydehaas.dev
-  parentRefs:
-    - name: envoy-gateway
-      namespace: envoy-gateway
-      sectionName: web-https
 
 oidc:
   enabled: true

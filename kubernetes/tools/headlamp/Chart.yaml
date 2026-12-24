@@ -6,3 +6,6 @@ dependencies:
   - name: headlamp
     version: 0.47.0
     repository: https://kubernetes-sigs.github.io/headlamp/
+  - name: app
+    version: 1.0.0
+    repository: file://../../_library/app

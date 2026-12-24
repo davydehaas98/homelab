@@ -93,7 +93,3 @@ route:
     - home-assistant.davydehaas.dev
   aliases:
     - hass.davydehaas.dev
-  parentRefs:
-    - name: envoy-gateway
-      namespace: envoy-gateway
-      sectionName: web-https

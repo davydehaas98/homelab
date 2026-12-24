@@ -51,10 +51,6 @@ route:
     - lidarr.davydehaas.dev
   aliases:
     - music.davydehaas.dev
-  parentRefs:
-    - name: envoy-gateway
-      namespace: envoy-gateway
-      sectionName: web-https
 
 oidc:
   enabled: true

@@ -12,10 +12,8 @@ metadata:
   labels:
     {{- include "app.labels" . | nindent 4 }}
 spec:
-  {{- with .Values.route.parentRefs }}
   parentRefs:
-    {{- toYaml . | nindent 4 }}
-  {{- end }}
+    {{- include "app.parentRefs" . | nindent 4 }}
   hostnames:
     {{- toYaml .Values.route.aliases | nindent 4 }}
   rules:

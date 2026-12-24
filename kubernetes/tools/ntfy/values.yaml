@@ -79,10 +79,6 @@ route:
   enabled: true
   hostnames:
     - ntfy.davydehaas.dev
-  parentRefs:
-    - name: envoy-gateway
-      namespace: envoy-gateway
-      sectionName: web-https
   auth: native
 
 oidc:

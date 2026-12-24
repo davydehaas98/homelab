@@ -6,40 +6,23 @@
 {{- else -}}
 {{- $auth = .Values.route.auth | default "" -}}
 {{- end }}
-apiVersion: {{ .Values.route.apiVersion | default "gateway.networking.k8s.io/v1" }}
-kind: {{ .Values.route.kind | default "HTTPRoute" }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
 metadata:
-  {{- if or $auth .Values.route.annotations .Values.route.hostnames }}
   annotations:
-    {{- with .Values.route.hostnames }}
-    link.argocd.argoproj.io/external-link: https://{{ tpl (first .) $ }}
-    {{- end }}
+    link.argocd.argoproj.io/external-link: https://{{ first .Values.route.hostnames }}
     {{- with $auth }}
     davydehaas.dev/auth: {{ . }}
     {{- end }}
-    {{- with .Values.route.annotations }}
-    {{- toYaml . | nindent 4 }}
-    {{- end }}
-  {{- end }}
   name: {{ template "app.fullname" . }}
   labels:
     {{- include "app.labels" . | nindent 4 }}
-    {{- with .Values.route.labels }}
-    {{- toYaml . | nindent 4 }}
-    {{- end }}
 spec:
-  {{- with .Values.route.parentRefs }}
   parentRefs:
-    {{- toYaml . | nindent 4 }}
-  {{- end }}
-  {{- with .Values.route.hostnames }}
+    {{- include "app.parentRefs" . | nindent 4 }}
   hostnames:
-    {{- tpl (toYaml .) $ | nindent 4 }}
-  {{- end }}
+    {{- toYaml .Values.route.hostnames | nindent 4 }}
   rules:
-    {{- if .Values.route.additionalRules }}
-    {{- tpl (toYaml .Values.route.additionalRules) $ | nindent 4 }}
-    {{- end }}
     - backendRefs:
         - name: {{ template "app.fullname" . }}
           port: {{ .Values.port }}
@@ -47,8 +30,10 @@ spec:
       filters:
         {{- toYaml . | nindent 8 }}
       {{- end }}
-      {{- with .Values.route.matches }}
-      matches:
-        {{- toYaml . | nindent 8 }}
-      {{- end }}
+{{- end -}}
+
+{{/* The Gateway of the app's routes: `route.parentRefs`, or the public one */}}
+{{- define "app.parentRefs" -}}
+{{- $public := list (dict "name" "envoy-gateway" "namespace" "envoy-gateway" "sectionName" "web-https") -}}
+{{- toYaml (.Values.route.parentRefs | default $public) -}}
 {{- end -}}

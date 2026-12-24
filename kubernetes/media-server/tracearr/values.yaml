@@ -51,10 +51,6 @@ route:
   enabled: true
   hostnames:
     - tracearr.davydehaas.dev
-  parentRefs:
-    - name: envoy-gateway
-      namespace: envoy-gateway
-      sectionName: web-https
 
 oidc:
   enabled: true
@@ -62,3 +58,15 @@ oidc:
   bypassPaths:
     - /api
   privateHostname: tracearr.lan.davydehaas.dev
+
+valkey:
+  image: docker.io/valkey/valkey:9.2.2-alpine
+  # The namespace is shared with the other media apps
+  clientLabels:
+    app.kubernetes.io/name: tracearr
+  resources:
+    limits:
+      memory: 50Mi
+    requests:
+      cpu: 10m
+      memory: 30Mi

@@ -5,10 +5,10 @@ Source: [`kubernetes/storage/cloudnative-pg/`](https://github.com/davydehaas98/h
 PostgreSQL for AirTrail, Authentik, Immich and Nextcloud: the operator, and the Barman Cloud plugin that backs up its databases to the bucket `cnpg` on SeaweedFS. The plugin runs
 next to the operator; its certificates come from cert-manager.
 
-A database app has `templates/database-backup.yaml` with an ObjectStore and a ScheduledBackup, and the plugin in
-`plugins` of its Cluster. The ObjectStore reads the Secret `database-backup-credentials`, which kubernetes-replicator
-copies from `templates/database-backup-credentials.yaml` here into an empty Secret of that name in the database's
-`database-backup.yaml`; a new database adds that Secret and its namespace to the annotation here. The Cluster's pod
+An app gets its database from the template [`app.database`](app-chart.md#other-templates): the Cluster with the plugin,
+an ObjectStore and a ScheduledBackup. The ObjectStore reads the Secret `database-backup-credentials`, which
+kubernetes-replicator copies from `templates/database-backup-credentials.yaml` here; a new database adds its namespace to
+the annotation there. The Cluster's pod
 then gets a sidecar that archives the WAL continuously and takes a base backup nightly, kept 14 days, so a database can
 be restored to any moment in that time. The credentials are made in the [SeaweedFS docs](seaweedfs.md#credentials).
 

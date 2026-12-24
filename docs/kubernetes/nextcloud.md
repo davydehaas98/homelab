@@ -5,9 +5,9 @@ Source: [`kubernetes/home/nextcloud/`](https://github.com/davydehaas98/homelab/t
 Files, calendar and contacts at <https://nextcloud.davydehaas.dev>. The official chart, with the pieces it needs next
 to it:
 
-- `templates/database.yaml`: PostgreSQL run by CloudNativePG (deploy `cloudnative-pg` first), on a ZFS volume of its own.
+- `database` in `values.yaml`: PostgreSQL run by CloudNativePG (deploy `cloudnative-pg` first), on a ZFS volume of its own.
   CloudNativePG creates the Secret `nextcloud-database-app`, which the chart reads.
-- `templates/valkey.yaml`: the cache and file locking, without storage.
+- `valkey` in `values.yaml`: the cache and file locking, without storage.
 - `templates/nextcloud-credentials.yaml`: Secret `nextcloud-credentials`, keys `username` and `password` of the admin.
   Seal it with [`scripts/seal-secret.sh`](https://github.com/davydehaas98/homelab/blob/main/scripts/seal-secret.sh).
 

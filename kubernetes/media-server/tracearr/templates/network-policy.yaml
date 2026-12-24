@@ -16,21 +16,3 @@ spec:
               app.kubernetes.io/name: tracearr
       ports:
         - port: 5432
----
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-  name: tracearr-valkey
-spec:
-  podSelector:
-    matchLabels:
-      app.kubernetes.io/name: tracearr-valkey
-  policyTypes:
-    - Ingress
-  ingress:
-    - from:
-        - podSelector:
-            matchLabels:
-              app.kubernetes.io/name: tracearr
-      ports:
-        - port: 6379

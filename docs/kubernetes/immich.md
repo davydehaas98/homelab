@@ -34,4 +34,4 @@ Then restore the database from the same time or later.
 ## Upgrading
 
 Keep the tags of the server and machine learning equal, and read the release notes first. The VectorChord image in
-`templates/database.yaml` has to match the PostgreSQL major version.
+`values.yaml` has to match the PostgreSQL major version.

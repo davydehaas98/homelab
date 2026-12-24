@@ -48,10 +48,6 @@ route:
   enabled: true
   hostnames:
     - sonarr-4k.davydehaas.dev
-  parentRefs:
-    - name: envoy-gateway
-      namespace: envoy-gateway
-      sectionName: web-https
 
 oidc:
   enabled: true
