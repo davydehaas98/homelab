@@ -106,6 +106,17 @@
       "allowedVersions": "<8"
     },
     {
+      "description": "A PostgreSQL major takes the database offline for its upgrade, so one PR per app.",
+      "matchPackageNames": [
+        "ghcr.io/cloudnative-pg/postgresql"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "additionalBranchPrefix": "{{parentDir}}-",
+      "commitMessageSuffix": "({{parentDir}})"
+    },
+    {
       "description": "VectorChord tags are pg<Postgres major>-v<version>. The Postgres major stays fixed, and Immich only supports some versions, so none automerges.",
       "matchPackageNames": [
         "ghcr.io/tensorchord/vchord-scratch"

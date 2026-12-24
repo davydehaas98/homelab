@@ -18,6 +18,8 @@ spec:
   instances: {{ $db.instances | default 1 }}
   # All instances run on midgard-0, where the volumes are, so a budget would block its drain
   enablePDB: false
+  # Don't wait for the apps to disconnect, as they never do. Older Clusters have the former default of 180 stored
+  smartShutdownTimeout: 0
   plugins:
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true
