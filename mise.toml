@@ -2,7 +2,7 @@
 # Keep equal to the Argo CD version in kubernetes/core/argocd
 argocd = "3.6.7"
 cilium-cli = "0.20.3"
-claude = "2.1.357"
+claude = "2.1.358"
 crane = "0.22.1"
 gh = "2.108.0"
 helm = "4.3.3"
