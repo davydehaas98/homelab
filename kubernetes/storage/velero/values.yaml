@@ -89,6 +89,8 @@ velero:
           - loki
           - prometheus
           - seaweedfs
+          # Its records of earlier uploads would make every restore of a volume fail
+          - velero
 
 # The off-site copy, an hour after talos-backup (templates/offsite-backup.yaml, terraform/aws-bootstrap/backup.tf)
 offsite:
