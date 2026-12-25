@@ -39,6 +39,8 @@ fluent-bit:
         HTTP_Listen 0.0.0.0
         HTTP_Port {{ .Values.metricsPort }}
         Health_Check On
+        # Seconds; the default lets retries wait over half an hour
+        scheduler.cap 60
     inputs: |
       [INPUT]
         Name tail
@@ -46,6 +48,7 @@ fluent-bit:
         Path /var/log/containers/*.log
         Parser containerd
         Tag kubernetes.*
+        DB /var/lib/fluent-bit/tail.db
         Mem_Buf_Limit 5MB
         Skip_Long_Lines On
         Buffer_Chunk_Size 64KB
@@ -83,15 +86,51 @@ fluent-bit:
         # The pod metadata is in the labels
         Remove_Keys kubernetes,stream,logtag
         Drop_Single_Key raw
+        # The default drops logs after one retry, so an outage of Loki loses them
+        Retry_Limit no_limits
   # yamllint enable rule:line-length
 
   daemonSetVolumes:
     - name: varlog
       hostPath:
         path: /var/log
+    # How far each log was read, so a restart continues there
+    - name: state
+      hostPath:
+        path: /var/lib/fluent-bit
+        type: DirectoryOrCreate
   daemonSetVolumeMounts:
     - name: varlog
       mountPath: /var/log
+    - name: state
+      mountPath: /var/lib/fluent-bit
+
+  # The node creates the directory as root
+  initContainers:
+    - name: chown-state
+      image: docker.io/library/busybox:1.38.0
+      command:
+        - chown
+        - "1000"
+        - /var/lib/fluent-bit
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          add:
+            - CHOWN
+          drop:
+            - ALL
+        readOnlyRootFilesystem: true
+        runAsUser: 0
+      resources:
+        limits:
+          memory: 20Mi
+        requests:
+          cpu: 10m
+          memory: 10Mi
+      volumeMounts:
+        - name: state
+          mountPath: /var/lib/fluent-bit
 
   tolerations:
     - operator: Exists

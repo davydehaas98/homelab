@@ -91,15 +91,6 @@ cilium:
       cpu: 200m
       memory: 650Mi
 
-  monitor:
-    enabled: true
-    resources:
-      limits:
-        memory: 90Mi
-      requests:
-        cpu: 40m
-        memory: 50Mi
-
   prometheus:
     enabled: true
     serviceMonitor:

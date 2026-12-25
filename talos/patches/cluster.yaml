@@ -20,7 +20,7 @@ workloadIsolation: false
 ---
 apiVersion: v1alpha1
 kind: ResolverConfig
-# Not DHCP's DNS, which is AdGuard Home: without DNS the nodes cannot pull its image
+# Not AdGuard Home: without DNS the nodes cannot pull its image
 nameservers:
   - address: 192.168.1.1
   - address: 1.1.1.1

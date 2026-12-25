@@ -106,6 +106,16 @@ import {
 }
 
 import {
+  to = module.prowlarr.prowlarr_application_sonarr.sonarr_4k
+  id = "5"
+}
+
+import {
+  to = module.prowlarr.prowlarr_application_radarr.radarr_4k
+  id = "6"
+}
+
+import {
   to = module.prowlarr.prowlarr_sync_profile.usenet
   id = "2"
 }
@@ -196,6 +206,49 @@ import {
 }
 
 import {
+  to = module.radarr_4k.radarr_root_folder.this
+  id = "1"
+}
+
+import {
+  to = module.radarr_4k.radarr_download_client_sabnzbd.sabnzbd
+  id = "1"
+}
+
+import {
+  to = module.radarr_4k.radarr_notification_discord.discord
+  id = "1"
+}
+
+import {
+  for_each = {
+    hevc                  = 1
+    upscaled              = 2
+    av1                   = 3
+    br_disk               = 4
+    surround_sound        = 5
+    low_quality           = 6
+    multi_audio           = 7
+    avc                   = 8
+    three_d               = 9
+    hdr                   = 10
+    dv_without_hdr        = 11
+    not_original_language = 12
+    ten_bit               = 13
+    sdr                   = 14
+    repack_proper         = 15
+  }
+
+  to = module.radarr_4k.radarr_custom_format.this[each.key]
+  id = each.value
+}
+
+import {
+  to = module.radarr_4k.radarr_quality_profile.this["uhd"]
+  id = "7"
+}
+
+import {
   to = module.radarr_4k.radarr_naming.this
   id = "1"
 }
@@ -215,6 +268,49 @@ import {
 
   to = module.radarr_4k.radarr_quality_definition.this[each.key]
   id = each.value.id
+}
+
+import {
+  to = module.sonarr_4k.sonarr_root_folder.this
+  id = "1"
+}
+
+import {
+  to = module.sonarr_4k.sonarr_download_client_sabnzbd.sabnzbd
+  id = "1"
+}
+
+import {
+  to = module.sonarr_4k.sonarr_notification_discord.discord
+  id = "1"
+}
+
+import {
+  for_each = {
+    multi_audio           = 1
+    low_quality           = 2
+    av1                   = 3
+    hevc                  = 4
+    br_disk               = 5
+    surround_sound        = 6
+    ten_bit               = 7
+    sdr                   = 8
+    avc                   = 9
+    upscaled              = 10
+    not_original_language = 11
+    three_d               = 12
+    dv_without_hdr        = 13
+    hdr                   = 14
+    repack_proper         = 15
+  }
+
+  to = module.sonarr_4k.sonarr_custom_format.this[each.key]
+  id = each.value
+}
+
+import {
+  to = module.sonarr_4k.sonarr_quality_profile.this["uhd"]
+  id = "7"
 }
 
 import {

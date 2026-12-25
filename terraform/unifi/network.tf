@@ -113,7 +113,7 @@ resource "unifi_network" "iptv" {
   }
 }
 
-# Isolated: its devices reach the internet, not each other or the other networks, apart from firewall.tf
+# Isolated: its devices reach the internet and each other, not the other networks, apart from firewall.tf
 resource "unifi_network" "iot" {
   name             = "IoT"
   purpose          = "corporate"
