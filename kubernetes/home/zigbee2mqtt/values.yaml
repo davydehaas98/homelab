@@ -72,6 +72,8 @@ zigbee2mqtt:
     # The chart sets the topic of Zigbee2MQTT 1.x
     homeassistant:
       status_topic: homeassistant/status
+    availability:
+      enabled: true
     mqtt:
       server: mqtt://mosquitto.mosquitto.svc.cluster.local:1883
       user: admin

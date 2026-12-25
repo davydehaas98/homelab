@@ -53,24 +53,6 @@ template:
              and has_value('sensor.electricity_price_tariff_1') and has_value('sensor.electricity_price_tariff_2') }}
 
 utility_meter:
-  hourly_energy_delivered_offpeak:
-    unique_id: hourly_energy_delivered_offpeak
-    source: sensor.dsmr_reading_electricity_delivered_1
-    cycle: hourly
-  hourly_energy_delivered_peak:
-    unique_id: hourly_energy_delivered_peak
-    source: sensor.dsmr_reading_electricity_delivered_2
-    cycle: hourly
-
-  hourly_energy_returned_offpeak:
-    unique_id: hourly_energy_returned_offpeak
-    source: sensor.dsmr_reading_electricity_returned_1
-    cycle: hourly
-  hourly_energy_returned_peak:
-    unique_id: hourly_energy_returned_peak
-    source: sensor.dsmr_reading_electricity_returned_2
-    cycle: hourly
-
   daily_energy_delivered_offpeak:
     unique_id: daily_energy_delivered_offpeak
     source: sensor.dsmr_reading_electricity_delivered_1
@@ -79,30 +61,3 @@ utility_meter:
     unique_id: daily_energy_delivered_peak
     source: sensor.dsmr_reading_electricity_delivered_2
     cycle: daily
-
-  daily_energy_returned_offpeak:
-    unique_id: daily_energy_returned_offpeak
-    source: sensor.dsmr_reading_electricity_returned_1
-    cycle: daily
-  daily_energy_returned_peak:
-    unique_id: daily_energy_returned_peak
-    source: sensor.dsmr_reading_electricity_returned_2
-    cycle: daily
-
-  monthly_energy_delivered_offpeak:
-    unique_id: monthly_energy_delivered_offpeak
-    source: sensor.dsmr_reading_electricity_delivered_1
-    cycle: monthly
-  monthly_energy_delivered_peak:
-    unique_id: monthly_energy_delivered_peak
-    source: sensor.dsmr_reading_electricity_delivered_2
-    cycle: monthly
-
-  monthly_energy_returned_offpeak:
-    unique_id: monthly_energy_returned_offpeak
-    source: sensor.dsmr_reading_electricity_returned_1
-    cycle: monthly
-  monthly_energy_returned_peak:
-    unique_id: monthly_energy_returned_peak
-    source: sensor.dsmr_reading_electricity_returned_2
-    cycle: monthly
