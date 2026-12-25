@@ -1,4 +1,9 @@
 seaweedfs:
+  global:
+    seaweedfs:
+      automountServiceAccountToken: false
+      createClusterRole: false
+
   master:
     enabled: false
   volume:
@@ -8,6 +13,8 @@ seaweedfs:
 
   allInOne:
     enabled: true
+    # Without its own account it gets the default one, with a token
+    serviceAccountName: seaweedfs
 
     s3:
       enabled: true

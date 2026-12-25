@@ -216,6 +216,9 @@ authentik:
 
   server:
     replicas: 2
+    # The chart only applies the second with the first set
+    serviceAccountName: default
+    automountServiceAccountToken: false
     pdb:
       enabled: true
       minAvailable: 1
