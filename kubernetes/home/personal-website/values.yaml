@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/davydehaas98/personal-website
-  tag: 2026.12.28
+  tag: 2026.12.31
 
 replicas: 2
 
