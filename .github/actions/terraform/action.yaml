@@ -11,7 +11,7 @@ runs:
   steps:
     # The version of mise.toml
     - name: Setup Terraform
-      uses: jdx/mise-action@v5.7.0
+      uses: jdx/mise-action@v5.7.1
       with:
         install_args: terraform
 
