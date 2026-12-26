@@ -26,7 +26,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup tools
-        uses: jdx/mise-action@v5.7.0
+        uses: jdx/mise-action@v5.7.1
         with:
           install_args: actionlint crane helm shellcheck terraform uv yq pipx:yamllint
 
