@@ -1,4 +1,5 @@
-# Gatus follows redirects, so a login page counts as up
+# Gatus follows redirects, so a login page counts as up. A failed connection has status 0, so [STATUS] < 400 needs
+# [CONNECTED] with it.
 metrics: true
 
 storage:
@@ -22,6 +23,7 @@ endpoints:
     url: http://dispatcharr.media-server.svc.cluster.local:9191
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -31,6 +33,7 @@ endpoints:
     url: http://jellyfin.media-server.svc.cluster.local:8096
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -40,6 +43,7 @@ endpoints:
     url: http://seerr.media-server.svc.cluster.local:5055
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -49,6 +53,7 @@ endpoints:
     url: http://sonarr.media-server.svc.cluster.local:8989
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -58,6 +63,7 @@ endpoints:
     url: http://radarr.media-server.svc.cluster.local:7878
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -67,6 +73,7 @@ endpoints:
     url: http://radarr-4k.media-server.svc.cluster.local:7878
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -76,6 +83,7 @@ endpoints:
     url: http://sonarr-4k.media-server.svc.cluster.local:8989
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -85,6 +93,7 @@ endpoints:
     url: http://lidarr.media-server.svc.cluster.local:8686
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -94,6 +103,7 @@ endpoints:
     url: http://lazylibrarian.media-server.svc.cluster.local:5299
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -103,6 +113,7 @@ endpoints:
     url: http://bazarr.media-server.svc.cluster.local:6767
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -112,6 +123,7 @@ endpoints:
     url: http://prowlarr.media-server.svc.cluster.local:9696
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -122,6 +134,7 @@ endpoints:
     url: https://sabnzbd.davydehaas.dev
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
       - "[CERTIFICATE_EXPIRATION] > 168h"
@@ -132,6 +145,7 @@ endpoints:
     url: http://actual-budget.actual-budget.svc.cluster.local:5006
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -141,6 +155,7 @@ endpoints:
     url: http://home-assistant.home-assistant.svc.cluster.local:8123
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -150,6 +165,7 @@ endpoints:
     url: http://immich-server.immich.svc.cluster.local:2283
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -159,6 +175,7 @@ endpoints:
     url: http://memos.memos.svc.cluster.local:5230
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -168,11 +185,12 @@ endpoints:
     url: http://airtrail.airtrail.svc.cluster.local:3000
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
       - type: discord
-  # Both reject other hostnames
+  # Nextcloud rejects other hostnames
   - name: Nextcloud
     group: Home
     url: http://nextcloud.nextcloud.svc.cluster.local:8080/status.php
@@ -180,6 +198,7 @@ endpoints:
     headers:
       Host: nextcloud.davydehaas.dev
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -189,6 +208,7 @@ endpoints:
     url: http://personal-website.personal-website.svc.cluster.local:8080
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -198,6 +218,7 @@ endpoints:
     url: http://zigbee2mqtt.zigbee2mqtt.svc.cluster.local:8080
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -207,6 +228,7 @@ endpoints:
     url: http://grafana.grafana.svc.cluster.local:80
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -216,6 +238,7 @@ endpoints:
     url: http://prometheus-kube-prometheus-prometheus.prometheus.svc.cluster.local:9090
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -225,6 +248,7 @@ endpoints:
     url: http://argocd-server.argocd.svc.cluster.local:80
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -234,6 +258,7 @@ endpoints:
     url: http://authentik-server.authentik.svc.cluster.local:80
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -243,6 +268,7 @@ endpoints:
     url: http://headlamp.headlamp.svc.cluster.local:80
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -252,6 +278,7 @@ endpoints:
     url: http://hubble-ui.kube-system.svc.cluster.local:80
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -261,6 +288,7 @@ endpoints:
     url: http://policy-reporter-ui.policy-reporter.svc.cluster.local:8080
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -270,6 +298,7 @@ endpoints:
     url: http://adguard-home.adguard-home.svc.cluster.local:80
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -281,6 +310,7 @@ endpoints:
     headers:
       Host: homepage.davydehaas.dev
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -290,6 +320,7 @@ endpoints:
     url: http://it-tools.it-tools.svc.cluster.local:8080
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -309,6 +340,7 @@ endpoints:
     url: http://omni-tools.omni-tools.svc.cluster.local:8080
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -319,6 +351,7 @@ endpoints:
     url: https://plex.davydehaas.dev/identity
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
       - "[CERTIFICATE_EXPIRATION] > 168h"
@@ -329,6 +362,7 @@ endpoints:
     url: http://tautulli.media-server.svc.cluster.local:8181
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
     alerts:
@@ -338,6 +372,7 @@ endpoints:
     url: https://tracearr.davydehaas.dev
     interval: 1m
     conditions:
+      - "[CONNECTED] == true"
       - "[STATUS] < 400"
       - "[RESPONSE_TIME] < 2000"
       - "[CERTIFICATE_EXPIRATION] > 168h"
