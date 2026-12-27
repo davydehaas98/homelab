@@ -1,7 +1,9 @@
 nextcloud:
-  # The tag is rebuilt for PHP fixes
+  # With a digest, as the tag is rebuilt for PHP fixes, which Renovate then merges by itself
   image:
-    pullPolicy: Always
+    registry: docker.io
+    repository: library/nextcloud
+    tag: 35.0.4-apache@sha256:8c1f902eaa3790823facb734357a6697d606ef483a19a9db2b4999635085cfe1
 
   phpClientHttpsFix:
     enabled: true
@@ -36,6 +38,12 @@ nextcloud:
           secretKeyRef:
             name: nextcloud-oidc-credentials
             key: client-secret
+
+    # The JIT is off: more risk than gain here. The name sorts it after opcache-recommended.ini of the image
+    phpConfigs:
+      zz-jit.ini: |
+        opcache.jit=disable
+        opcache.jit_buffer_size=0
 
     # OIDC through the user_oidc app; `occ user_oidc:provider` is safe to rerun
     hooks:
