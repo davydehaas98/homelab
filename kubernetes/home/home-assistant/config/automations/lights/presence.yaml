@@ -1,6 +1,6 @@
-- id: '1740053048200'
+- id: "1740053048200"
   alias: Coming home
-  description: ''
+  description: ""
   triggers:
     - trigger: zone
       entity_id: person.davy
@@ -16,7 +16,6 @@
           before: sunrise
   actions:
     - action: light.turn_on
-      metadata: {}
       data:
         brightness_pct: 50
         color_temp_kelvin: 2000
@@ -51,9 +50,9 @@
               - condition: template
                 value_template: "{{ repeat.index >= 3 }}"
   mode: single
-- id: '1746124120811'
+- id: "1746124120811"
   alias: Leaving home
-  description: ''
+  description: ""
   triggers:
     - trigger: zone
       entity_id: person.davy
@@ -62,8 +61,7 @@
   conditions: []
   actions:
     - action: light.turn_off
-      metadata: {}
       data: {}
       target:
-        floor_id: '0'
+        floor_id: "0"
   mode: single

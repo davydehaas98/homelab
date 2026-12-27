@@ -4,7 +4,6 @@ metadata:
   name: letsencrypt-dns
 spec:
   acme:
-    email: davy.dehaas98@gmail.com
     server: https://acme-v02.api.letsencrypt.org/directory
     privateKeySecretRef:
       name: letsencrypt-dns-key

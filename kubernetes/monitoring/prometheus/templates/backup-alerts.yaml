@@ -18,7 +18,7 @@ spec:
             severity: warning
           annotations:
             summary: "{{`The last successful Velero backup is {{ $value | humanizeDuration }} old`}}"
-            description: "Check `kubectl -n velero get backups` and the logs of deploy/velero."
+            description: "Check `kubectl -n velero get backups.velero.io` and the logs of deploy/velero."
         - alert: VeleroBackupFailed
           expr: >-
             increase(velero_backup_failure_total{schedule="velero-daily"}[2h]) > 0

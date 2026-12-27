@@ -3,6 +3,7 @@ flowchart LR
         etcd[("etcd<br/>control plane")]
         subgraph midgard["midgard-0"]
             volumes[("ZFS volumes")]
+            photos[("Immich library<br/>on tank")]
             databases[("CloudNativePG<br/>databases")]
             seaweed[("SeaweedFS<br/>on tank")]
         end
@@ -17,6 +18,7 @@ flowchart LR
     etcd -->|"talos-backup, 03:00 UTC,<br/>age-encrypted"| seaweed
     you -->|"backup-configs.sh: Talos secrets,<br/>client configs, sealed-secrets keys"| onepassword
     seaweed -->|"rclone crypt, 04:00 UTC,<br/>old versions kept 7 days"| offsite
+    photos -->|"rclone crypt, 04:30 UTC,<br/>Deep Archive, never deleted"| offsite
 
     classDef server fill:#e8eef7,stroke:#5b7bb0,color:#000
     classDef cluster fill:#eaf5ea,stroke:#4f9a4f,color:#000

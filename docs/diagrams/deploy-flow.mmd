@@ -6,7 +6,7 @@ flowchart LR
     subgraph k8s["Cluster yggdrasil"]
         argo["Argo CD<br/>ApplicationSet"]
         api["Kubernetes API"]
-        kyverno["Kyverno<br/>route login, audits"]
+        kyverno["Kyverno<br/>route login, pod security"]
         sealed["Sealed Secrets<br/>controller"]
     end
 

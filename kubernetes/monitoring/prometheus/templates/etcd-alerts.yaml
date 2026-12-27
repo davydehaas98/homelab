@@ -1,4 +1,4 @@
-# etcd is on eMMC, so slow disk writes show here first
+# Slow disk writes show here first, as on the eMMC and SD card
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
@@ -23,7 +23,7 @@ spec:
             severity: warning
           annotations:
             summary: "{{`etcd on {{ $labels.instance }} syncs its log slowly`}}"
-            description: "The 99th percentile of the WAL fsync is above 0.5 seconds: the eMMC of the node is slow or worn."
+            description: "The 99th percentile of the WAL fsync is above 0.5 seconds: the disk of the node is slow or worn."
         - alert: EtcdHighCommitDuration
           expr: histogram_quantile(0.99, sum by (instance, le) (rate(etcd_disk_backend_commit_duration_seconds_bucket{job="kube-etcd"}[5m]))) > 0.25
           for: 10m
@@ -31,7 +31,7 @@ spec:
             severity: warning
           annotations:
             summary: "{{`etcd on {{ $labels.instance }} commits slowly`}}"
-            description: "The 99th percentile of the backend commit is above 0.25 seconds: the eMMC of the node is slow or worn."
+            description: "The 99th percentile of the backend commit is above 0.25 seconds: the disk of the node is slow or worn."
         - alert: EtcdFrequentLeaderChanges
           expr: sum(increase(etcd_server_leader_changes_seen_total{job="kube-etcd"}[1h])) > 3
           labels:

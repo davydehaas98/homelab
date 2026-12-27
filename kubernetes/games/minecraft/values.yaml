@@ -1,4 +1,4 @@
-# To test a game server on an RK1. No autopause, which needs extra privileges.
+# No autopause, which needs extra privileges.
 image:
   repository: docker.io/itzg/minecraft-server
   tag: 2026.12.1-java25

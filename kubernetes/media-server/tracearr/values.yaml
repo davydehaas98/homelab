@@ -44,7 +44,7 @@ resources:
   limits:
     memory: 600Mi
   requests:
-    cpu: 1500m
+    cpu: 50m
     memory: 400Mi
 
 route:

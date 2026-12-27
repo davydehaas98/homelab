@@ -30,10 +30,6 @@ policy-reporter:
           cpu: 10m
           memory: 40Mi
 
-  # database:
-  #   type: postgres
-  #   secretRef: policy-reporter-credentials
-
   # In memory: the database is small but rewritten constantly, which slowed etcd on the same eMMC; it is rebuilt from
   # the reports on start
   sqliteVolume:
