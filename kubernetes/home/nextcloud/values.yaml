@@ -58,6 +58,8 @@ nextcloud:
           --mapping-uid=preferred_username \
           --mapping-display-name=name \
           --mapping-email=email
+        # Straight to Authentik; the local admin signs in at /login?direct=1
+        php /var/www/html/occ config:app:set --type=string --value=0 user_oidc allow_multiple_user_backends
 
   # In templates/, as the chart's images are no longer public
   internalDatabase:
