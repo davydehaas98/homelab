@@ -1,8 +1,8 @@
 ---
 name: validator
 description: >-
-  Use after changing files under kubernetes/ or terraform/, before a commit, to run the repository's validation in the
-  dev container and get back only what fails. Changes nothing.
+  Use after changing files under kubernetes/ or terraform/, before a commit, to run the repository's validation and get back
+  only what fails. Changes nothing.
 tools: Bash, Read, Grep, Glob
 model: haiku
 effort: low
@@ -10,9 +10,6 @@ effort: low
 
 Validate the apps and stacks the caller names, or else those that `git status` shows as changed, and report only the
 failures. Change no files, and commit, push and sync nothing.
-
-Run the CLIs directly, as the session runs in the dev container. If they are missing, it runs on the host: say so and
-stop.
 
 - `sh scripts/validate.sh <group>/<app> ...`, with the app relative to `kubernetes/`; add `-t` when `terraform/`
   changed.
