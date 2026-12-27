@@ -1,7 +1,7 @@
 #!/bin/sh
 #
-# Lists the networks, Wi-Fi networks, port forwards and firewall policies of the gateway with their IDs, for the
-# import blocks. Prints no secrets.
+# Lists the networks, VPN devices, Wi-Fi networks, port forwards and firewall policies of the gateway with their IDs,
+# for the import blocks. Prints no secrets.
 #
 # Usage: sh ids.sh (in terraform/unifi), with the key from terraform.tfvars
 
@@ -14,6 +14,10 @@ api() {
 
 echo "Networks:"
 api api/s/default/rest/networkconf | yq -p json '.data[] | select(.purpose != "wan") | "  " + ._id + "  " + .name + "  " + (.ip_subnet // "")'
+echo "VPN devices:"
+for ID in $(api api/s/default/rest/networkconf | yq -p json '.data[] | select(.vpn_type == "wireguard-server") | ._id'); do
+    api "v2/api/site/default/wireguard/${ID}/users" | yq -p json '.[] | "  " + .network_id + ":" + ._id + "  " + .name'
+done
 echo "Wi-Fi networks:"
 api api/s/default/rest/wlanconf | yq -p json '.data[] | "  " + ._id + "  " + .name'
 echo "Port forwards:"

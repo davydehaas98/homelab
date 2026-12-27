@@ -82,3 +82,18 @@ import {
   to = unifi_device_port.gateway_midgard
   id = "0c:ea:14:61:52:39/1"
 }
+
+import {
+  to = unifi_vpn_server.wireguard
+  id = "357fff7a-1da2-487d-8772-7c87136310e6"
+}
+
+import {
+  to = unifi_wireguard_peer.device["iphone"]
+  id = "357fff7a-1da2-487d-8772-7c87136310e6:544f7c37-fc0f-4c42-95b2-04292a0993ef"
+}
+
+import {
+  to = unifi_wireguard_peer.device["macbook"]
+  id = "357fff7a-1da2-487d-8772-7c87136310e6:b6a69477-e1c0-4f0e-8c87-244699e817af"
+}

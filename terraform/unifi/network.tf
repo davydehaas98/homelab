@@ -1,5 +1,5 @@
 # The networks of the gateway, with the settings that differ between them written out; the rest keeps its value in the
-# UI. All but Guest are in the Internal zone. The WireGuard server is a VPN, not a network this resource covers.
+# UI. All but Guest are in the Internal zone. The WireGuard server is in vpn.tf.
 
 locals {
   # The gateway's address and prefix per network; the DHCP ranges and fixed addresses are hosts in it

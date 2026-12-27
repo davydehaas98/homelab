@@ -14,13 +14,15 @@ stays in the UI.
 | `switch.tf`          | The switch and gateway ports whose native network is not the LAN, such as the Turing Pi's |
 | `clients.tf`         | The fixed addresses of the nodes and the BMC on Servers, and of the smart devices on IoT  |
 | `firewall.tf`        | The exceptions to the isolation of IoT, for the apps on `midgard-0` and the LAN           |
+| `vpn.tf`             | The WireGuard server for remote access, and its devices                                   |
 | `imports.tf`         | Import blocks that adopt the settings made in the UI                                      |
 | `ids.sh`             | Lists the IDs of the managed settings, for imports                                        |
 
 ## Applying
 
 Only by hand, from the home network: the provider talks to the gateway at `192.168.1.1`. The state is local
-(`terraform.tfstate`, gitignored); if it is lost, the import blocks adopt the settings again.
+(`terraform.tfstate`, gitignored) and holds the VPN server's private key; if it is lost, the import blocks adopt
+the settings again.
 
 The API key is `unifi_api_key` in `terraform.tfvars` (gitignored), made in UniFi Network under Settings → Control
 Plane → Integrations. Never run `terraform fmt` on the whole directory, as it prints that

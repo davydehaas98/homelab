@@ -12,5 +12,5 @@ One stack per directory, each with its own page.
 - [`oci-bootstrap`](oci-bootstrap.md): the compartment, state bucket, CI user and quota of Oracle Cloud,
   applied by hand.
 - [`oci`](oci.md): what runs on the Always Free tier of Oracle Cloud, applied by CI on a merge to `main`.
-- [`unifi`](unifi.md): the networks, Wi-Fi, switch ports, firewall, port forwards and BGP of the UniFi
+- [`unifi`](unifi.md): the networks, Wi-Fi, switch ports, firewall, port forwards, VPN and BGP of the UniFi
   gateway, applied by hand.
