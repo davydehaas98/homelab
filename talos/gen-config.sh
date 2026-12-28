@@ -61,8 +61,10 @@ fi
 # Last, so its taints survive the cluster patch removing the default ones
 set -- "$@" --config-patch "@${BOARD}/nodes/${NODE_NAME}.yaml"
 
+# The 1.15 defaults add etcd documents that conflict with `cluster.etcd` in patches/controlplane.yaml
 talosctl gen config \
     "${CLUSTER_NAME}" "${CLUSTER_ENDPOINT}" \
+    --talos-version v1.14 \
     --output "gen/${NODE_NAME}.yaml" \
     --output-types "${NODE_TYPE}" \
     --kubernetes-version "${KUBERNETES_VERSION}" \
