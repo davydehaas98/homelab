@@ -9,6 +9,26 @@ node-problem-detector:
     log_monitors:
       - /config/kernel-monitor.json
       - /config/readonly-monitor.json
+      - /custom-config/disk-monitor.json
+    # The kernel monitor's IOError only matches "Buffer I/O error", which a disk that hangs does not log
+    custom_monitor_definitions:
+      disk-monitor.json: |
+        {
+          "plugin": "kmsg",
+          "logPath": "/dev/kmsg",
+          "lookback": "5m",
+          "bufferSize": 10,
+          "source": "disk-monitor",
+          "metricsReporting": true,
+          "conditions": [],
+          "rules": [
+            {
+              "type": "temporary",
+              "reason": "IOError",
+              "pattern": "(I/O|critical medium) error, dev .*"
+            }
+          ]
+        }
 
   metrics:
     enabled: true
