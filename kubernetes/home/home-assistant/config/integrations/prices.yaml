@@ -1,4 +1,4 @@
-# Prices for the energy settings and the cost sensors. Each price applies from its date, the first also before it;
+# Prices for the energy settings and the cost sensors. Each price applies from its date;
 # add a new one ahead of time and the sensor switches on that day.
 template:
   - sensor:
@@ -12,9 +12,9 @@ template:
             "2025-12-13": 0.24571,
             "2026-01-01": 0.23370,
             "2026-12-13": 0.24475,
+            "2027-01-01": 0.24040,
           } %}
-          {{ prices | dictsort | selectattr(0, "le", now().date() | string) | map(attribute=1) | list | last
-             | default(prices.values() | first) }}
+          {{ prices | dictsort | selectattr(0, "le", now().date() | string) | map(attribute=1) | list | last }}
       - name: "Electricity price tariff 2"
         unique_id: electricity_price_tariff_2
         unit_of_measurement: "EUR/kWh"
@@ -24,9 +24,9 @@ template:
             "2025-12-13": 0.23361,
             "2026-01-01": 0.22160,
             "2026-12-13": 0.29419,
+            "2027-01-01": 0.28984,
           } %}
-          {{ prices | dictsort | selectattr(0, "le", now().date() | string) | map(attribute=1) | list | last
-             | default(prices.values() | first) }}
+          {{ prices | dictsort | selectattr(0, "le", now().date() | string) | map(attribute=1) | list | last }}
       - name: "Water price"
         unique_id: water_price
         unit_of_measurement: "EUR/m³"
@@ -35,6 +35,6 @@ template:
             "2024-01-01": 1.25,
             "2025-01-01": 1.41,
             "2026-01-01": 1.51,
+            "2027-01-01": 1.69,
           } %}
-          {{ prices | dictsort | selectattr(0, "le", now().date() | string) | map(attribute=1) | list | last
-             | default(prices.values() | first) }}
+          {{ prices | dictsort | selectattr(0, "le", now().date() | string) | map(attribute=1) | list | last }}
