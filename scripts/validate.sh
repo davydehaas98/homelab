@@ -19,7 +19,8 @@ shift $((OPTIND - 1))
 
 RENDER=$(mktemp)
 IMAGES=$(mktemp)
-trap 'rm -f "${RENDER}" "${IMAGES}"' EXIT
+TERRAFORM_DATA=$(mktemp -d)
+trap 'rm -rf "${RENDER}" "${IMAGES}" "${TERRAFORM_DATA}"' EXIT
 
 # Prints each workload's image with the architectures it needs: amd64 with a volume (midgard-0), both for a
 # DaemonSet, arm64 for the rest (the RK1 nodes), unless a nodeSelector names one or the Intel GPU (midgard-0)
@@ -105,13 +106,15 @@ done
 
 if [ -n "${TERRAFORM}" ]; then
     echo "Validating terraform.."
+    # Not the .terraform of the stacks, as init then logs in to their backend
+    export TF_DATA_DIR="${TERRAFORM_DATA}"
     for STACK in terraform/aws terraform/aws-bootstrap terraform/cloudflare/davydehaas.dev terraform/cloudflare/davydehaas.nl terraform/devopsarr terraform/oci terraform/oci-bootstrap terraform/unifi; do
         echo "-- ${STACK}"
         LOCKED=""
         [ -f "${STACK}/.terraform.lock.hcl" ] && LOCKED=1
         terraform -chdir="${STACK}" init -backend=false > /dev/null
         terraform -chdir="${STACK}" validate
-        terraform -chdir="${STACK}" fmt -check
+        terraform fmt -check "${STACK}"/*.tf
         [ -n "${LOCKED}" ] || rm -f "${STACK}/.terraform.lock.hcl"
     done
 fi
