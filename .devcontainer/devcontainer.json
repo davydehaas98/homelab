@@ -1,17 +1,28 @@
 {
   "name": "homelab-dev",
-  "build": {
-    "dockerfile": "Dockerfile",
-    "context": ".."
-  },
+  // Built here, as VS Code would give the image its own name
+  "initializeCommand": ["podman", "build", "-t", "homelab-dev", "-f", ".devcontainer/Dockerfile", "."],
+  "image": "localhost/homelab-dev",
+  "runArgs": [
+    "--hostname=homelab",
+    "--name=homelab-dev",
+    "--publish=127.0.0.1:2222:22",
+    "--restart=unless-stopped"
+  ],
+  // The desktop app connects to sshd, also when VS Code is closed
+  "overrideCommand": false,
+  "shutdownAction": "none",
   // HOME on Linux and macOS, USERPROFILE on Windows: exactly one expands
   "mounts": [
+    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.claude/CLAUDE.md,target=/root/.claude/CLAUDE.md,type=bind,readonly",
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.kube,target=/root/.kube,type=bind",
-    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.talos,target=/root/.talos,type=bind",
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.oci,target=/root/.oci,type=bind,readonly",
-    "source=homelab-claude,target=/root/.claude,type=volume"
+    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.ssh,target=/run/host/ssh,type=bind,readonly",
+    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.talos,target=/root/.talos,type=bind",
+    "source=homelab-claude,target=/root/.claude,type=volume",
+    "source=homelab-gh-config,target=/root/.config/gh,type=volume"
   ],
-  "remoteEnv": {
+  "containerEnv": {
     "GRAFANA_MCP_TOKEN": "${localEnv:GRAFANA_MCP_TOKEN}"
   },
   "customizations": {
@@ -22,7 +33,6 @@
         "hashicorp.terraform",
         "ms-kubernetes-tools.vscode-kubernetes-tools",
         "redhat.vscode-yaml",
-        "tamasfe.even-better-toml",
         "timonwong.shellcheck"
       ]
     }

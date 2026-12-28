@@ -1,6 +1,7 @@
 # Dev container
 
-Debian with the CLIs from [`mise.toml`](https://github.com/davydehaas98/homelab/blob/main/mise.toml) and Claude Code, mounting `~/.kube`, `~/.talos` and `~/.oci` (read-only) from the host.
+Debian with the CLIs from [`mise.toml`](https://github.com/davydehaas98/homelab/blob/main/mise.toml) and Claude Code, on Windows or macOS.
+It mounts `~/.claude/CLAUDE.md`, `~/.kube`, `~/.oci`, `~/.ssh` and `~/.talos` from the host, all read-only except `~/.kube` and `~/.talos`.
 Versions Renovate bumps install on first use, without a rebuild.
 
 ## Podman
@@ -18,27 +19,15 @@ port can stop listening while it shows as running.
 
 ## Desktop app
 
-Without VS Code, the container runs in the background with sshd on `127.0.0.1:2222`, for the Code tab's SSH sessions.
-It lets in the public key mounted as `authorized_keys`, which the SSH agent must hold, and keeps its host key and the
-logins of Claude Code and `gh` in volumes.
-Git uses the host's `~/.gitconfig` and `~/.ssh/id_ed25519`, which must have no passphrase:
+The container runs sshd on `127.0.0.1:2222` for the Code tab's SSH sessions, and stays up when VS Code closes.
+It lets in `~/.ssh/id_ed25519`, which Git in the container also signs and pushes with, so it must have no passphrase.
 
-```shell
-podman build -t homelab-dev -f .devcontainer/Dockerfile .
-podman run -d --name homelab-dev --hostname homelab --restart unless-stopped -p 127.0.0.1:2222:22 \
-  -v "$PWD:/workspace" -v "$HOME/.kube:/root/.kube" -v "$HOME/.talos:/root/.talos" -v "$HOME/.oci:/root/.oci:ro" \
-  -v "$HOME/.ssh/homelab-ssh.pub:/etc/ssh/authorized_keys:ro" -v homelab-dev-ssh:/etc/ssh/keys \
-  -v "$HOME/.ssh/id_ed25519:/run/host/id_ed25519:ro" -v "$HOME/.ssh/known_hosts:/etc/ssh/ssh_known_hosts:ro" \
-  -v "$HOME/.gitconfig:/run/host/gitconfig:ro" -v homelab-claude:/root/.claude -v homelab-gh-config:/root/.config/gh \
-  -v "$HOME/.claude/CLAUDE.md:/root/.claude/CLAUDE.md:ro" -e GRAFANA_MCP_TOKEN -w /workspace localhost/homelab-dev
-```
+Add the host to `~/.ssh/config`: `HostName 127.0.0.1`, `Port 2222`, `User root`, the key as `IdentityFile` and
+`IdentityAgent none`.
+Then add its alias as an SSH connection in the desktop app, with folder `/workspaces/homelab`.
 
-Add the host to `~/.ssh/config` (`HostName 127.0.0.1`, `Port 2222`, `User root`, the key as `IdentityFile`) and its
-alias as an SSH connection in the desktop app, with folder `/workspace`.
-A rebuilt image needs `podman rm -f homelab-dev` and the run again.
-
-The container also serves Remote Control as `homelab`, for the Claude app, once `claude` in `/workspace` has trusted
-the folder and `claude remote-control` has been enabled there by hand; its log is `/var/log/remote-control.log`.
+The container also serves Remote Control as `homelab`, for the Claude app, once `claude` in `/workspaces/homelab` has
+trusted the folder and `claude remote-control` has been enabled there by hand; its log is `/var/log/remote-control.log`.
 
 ## Cluster CLIs
 
@@ -53,11 +42,13 @@ kubectl config set-context --current --namespace=argocd
 argocd app list --core
 ```
 
-`talosctl` needs `~/.talos`, which the command above mounts.
+`talosctl` uses `~/.talos/config`.
+
+`gh` keeps its login in the `homelab-gh-config` volume; log in once with `gh auth login`.
 
 ## Claude Code
 
-Run `claude`; its login is kept in the `homelab-claude` volume. `.mcp.json` adds the read-only Grafana MCP
+Run `claude`; its login, sessions and memory are kept in the `homelab-claude` volume. `.mcp.json` adds the read-only Grafana MCP
 server in the cluster (`kubernetes/monitoring/grafana-mcp`), which needs the `server-token` of its sealed
 `grafana-mcp-credentials`. Set it on the host and restart VS Code:
 
@@ -65,16 +56,8 @@ server in the cluster (`kubernetes/monitoring/grafana-mcp`), which needs the `se
 [Environment]::SetEnvironmentVariable('GRAFANA_MCP_TOKEN', '<token>', 'User')
 ```
 
-## Git signing
+## Git
 
-1Password's SSH agent serves the Ed25519 key that authenticates to GitHub and signs commits. VS Code forwards the
-agent and copies `~/.gitconfig` (reopen the container after changing it). RSA keys can't sign through the forwarded
-agent. On a new machine, enable the agent in 1Password (Settings > Developer); on Windows, free its pipe first in an
-administrator PowerShell, then restart 1Password:
-
-```powershell
-C:\Windows\System32\OpenSSH\ssh-add.exe -D
-Stop-Service ssh-agent; Set-Service ssh-agent -StartupType Disabled
-```
-
-Check with `ssh-add -l` and `ssh -T git@github.com`.
+Git in the container signs commits and authenticates to GitHub with a copy of `~/.ssh/id_ed25519`, without an SSH agent.
+VS Code copies the name, email and signing settings from `~/.gitconfig`; reopen the container after changing it.
+Check with `ssh -T git@github.com`.

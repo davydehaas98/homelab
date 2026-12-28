@@ -76,7 +76,7 @@ Before changing an app, read its page `docs/kubernetes/<app>.md`, if it has one.
 
 CLI versions are pinned in `mise.toml`, and the dev container (`.devcontainer/`) has them. Always run the CLIs in the
 dev container, never on the host, which may lack them or have other versions; from the host,
-`podman exec -w /workspace homelab-dev <command>`. Validate before pushing with
+`podman exec -w /workspaces/homelab homelab-dev <command>`. Validate before pushing with
 `sh scripts/validate.sh [-t] <group>/<app> ...` (there are no other tests: yamllint on the plain YAML, see
 `.yamllint`, shellcheck and actionlint, and per app the dependencies, lint, a render with a Namespace and the
 architectures of its images; `-t` adds the Terraform). The `validate` workflow runs it on the apps a pull request
