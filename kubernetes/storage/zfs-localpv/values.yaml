@@ -11,6 +11,12 @@ zfs-localpv:
   zfsController:
     snapshotController:
       enabled: false
+    resources:
+      limits:
+        memory: 100Mi
+      requests:
+        cpu: 10m
+        memory: 20Mi
 
   zfsNode:
     # Talos' root is read-only
@@ -23,6 +29,14 @@ zfs-localpv:
         operator: Equal
         value: storage
         effect: NoSchedule
+
+    # When the node stalls, Talos kills pods without a memory limit first
+    resources:
+      limits:
+        memory: 200Mi
+      requests:
+        cpu: 10m
+        memory: 30Mi
 
 # Existing datasets `<pool>/k8s/<name>`, imported as PV `zfs-<name>` for `namespace`/`claim`
 # (`pool` defaults to fast, `claim` to the name)

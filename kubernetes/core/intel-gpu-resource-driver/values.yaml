@@ -12,6 +12,14 @@ intel-gpu-resource-driver-chart:
       enabled: false
     privileged: true
 
+    # When the node stalls, Talos kills pods without a memory limit first
+    resources:
+      limits:
+        memory: 100Mi
+      requests:
+        cpu: 10m
+        memory: 20Mi
+
     tolerations:
       - key: davydehaas.dev/dedicated
         operator: Equal
