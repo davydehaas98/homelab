@@ -20,20 +20,22 @@ port can stop listening while it shows as running.
 
 Without VS Code, the container runs in the background with sshd on `127.0.0.1:2222`, for the Code tab's SSH sessions.
 It lets in the public key mounted as `authorized_keys`, which the SSH agent must hold, and keeps its host key and the
-logins of Claude Code and `gh` in volumes:
+logins of Claude Code and `gh` in volumes.
+Git uses the host's `~/.gitconfig` and `~/.ssh/id_ed25519`, which must have no passphrase:
 
 ```shell
 podman build -t homelab-dev -f .devcontainer/Dockerfile .
 podman run -d --name homelab-dev --hostname homelab --restart unless-stopped -p 127.0.0.1:2222:22 \
   -v "$PWD:/workspace" -v "$HOME/.kube:/root/.kube" -v "$HOME/.talos:/root/.talos" -v "$HOME/.oci:/root/.oci:ro" \
   -v "$HOME/.ssh/homelab-ssh.pub:/etc/ssh/authorized_keys:ro" -v homelab-dev-ssh:/etc/ssh/keys \
-  -v homelab-claude-config:/root/.claude -v homelab-gh-config:/root/.config/gh \
+  -v "$HOME/.ssh/id_ed25519:/run/host/id_ed25519:ro" -v "$HOME/.ssh/known_hosts:/etc/ssh/ssh_known_hosts:ro" \
+  -v "$HOME/.gitconfig:/run/host/gitconfig:ro" -v homelab-claude:/root/.claude -v homelab-gh-config:/root/.config/gh \
   -v "$HOME/.claude/CLAUDE.md:/root/.claude/CLAUDE.md:ro" -e GRAFANA_MCP_TOKEN -w /workspace localhost/homelab-dev
 ```
 
 Add the host to `~/.ssh/config` (`HostName 127.0.0.1`, `Port 2222`, `User root`, the key as `IdentityFile`) and its
-alias as an SSH connection in the desktop app, with folder `/workspace`. The agent isn't forwarded, so commits made
-there are unsigned. A rebuilt image needs `podman rm -f homelab-dev` and the run again.
+alias as an SSH connection in the desktop app, with folder `/workspace`.
+A rebuilt image needs `podman rm -f homelab-dev` and the run again.
 
 The container also serves Remote Control as `homelab`, for the Claude app, once `claude` in `/workspace` has trusted
 the folder and `claude remote-control` has been enabled there by hand; its log is `/var/log/remote-control.log`.
@@ -55,7 +57,7 @@ argocd app list --core
 
 ## Claude Code
 
-Run `claude`; its login is kept in the `homelab-claude-config` volume. `.mcp.json` adds the read-only Grafana MCP
+Run `claude`; its login is kept in the `homelab-claude` volume. `.mcp.json` adds the read-only Grafana MCP
 server in the cluster (`kubernetes/monitoring/grafana-mcp`), which needs the `server-token` of its sealed
 `grafana-mcp-credentials`. Set it on the host and restart VS Code:
 

@@ -12,6 +12,9 @@ printf 'SetEnv "PATH=%s" "MISE_DATA_DIR=%s" "MISE_TRUSTED_CONFIG_PATHS=%s" "CLAU
     > /etc/ssh/sshd_config.d/env.conf
 chmod 600 /etc/ssh/sshd_config.d/env.conf
 
+# A copy, as SSH refuses the file mode of a Windows mount
+install -D -m 600 /run/host/id_ed25519 /root/.ssh/id_ed25519 || true
+
 # Remote Control for the phone; it only starts once an interactive `claude` in /workspace has trusted the folder and
 # enabled Remote Control, and gives up after a long network outage, hence the loop
 (
