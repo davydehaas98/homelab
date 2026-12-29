@@ -25,6 +25,9 @@ spec:
       isWALArchiver: true
       parameters:
         barmanObjectName: {{ $cluster }}
+        {{- with $db.serverName }}
+        serverName: {{ . }}
+        {{- end }}
   affinity:
     tolerations:
       - key: davydehaas.dev/dedicated

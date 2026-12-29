@@ -72,8 +72,9 @@ An app includes these itself, also one with an upstream chart, which then has bo
 
 - **`{{ include "app.database" . }}`**: PostgreSQL by CloudNativePG as `<app>-database`, with its
   [backups](cloudnative-pg.md) and a NetworkPolicy. It reads `database` in the values: `image`, `size`, `resources`, and
-  optionally `volumeName`, `name` (of the database and its owner, default the app), `instances` and `postgresql` (as in
-  the Cluster).
+  optionally `volumeName`, `name` (of the database and its owner, default the app), `instances`, `postgresql` (as in
+  the Cluster) and `serverName` (its folder in the bucket, default the Cluster's name), which a
+  [major upgrade](cloudnative-pg.md#major-upgrades) changes.
 - **`{{ include "app.valkey" . }}`**: a Valkey without storage as `<app>-valkey`, with a NetworkPolicy. It reads
   `valkey`: `image`, `resources`, and optionally `clientLabels`, the labels of the pods that may connect (default all in
   the namespace).
