@@ -1,0 +1,36 @@
+name: Dev container
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - .devcontainer/**
+      - .dockerignore
+      - .github/workflows/devcontainer.yaml
+      - mise.toml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: devcontainer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: docker build --secret id=github_token,env=GITHUB_TOKEN -t homelab-dev -f .devcontainer/Dockerfile .
+
+      - name: Check tools
+        run: docker run --rm homelab-dev sh -c 'test -z "$(mise ls --missing --no-header)" && claude --version && kubectl version --client'

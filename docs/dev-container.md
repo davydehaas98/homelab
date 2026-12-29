@@ -3,6 +3,7 @@
 Debian with the CLIs from [`mise.toml`](https://github.com/davydehaas98/homelab/blob/main/mise.toml) and Claude Code, on Windows or macOS.
 It mounts `~/.claude/CLAUDE.md`, `~/.gitconfig`, `~/.kube`, `~/.oci`, `~/.ssh` and `~/.talos` from the host, all read-only except `~/.kube` and `~/.talos`.
 Versions Renovate bumps install on first use, without a rebuild.
+The `devcontainer` workflow builds the image on every pull request that changes it.
 
 ## Podman
 
