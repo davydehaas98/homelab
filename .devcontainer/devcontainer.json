@@ -15,6 +15,7 @@
   // HOME on Linux and macOS, USERPROFILE on Windows: exactly one expands
   "mounts": [
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.claude/CLAUDE.md,target=/root/.claude/CLAUDE.md,type=bind,readonly",
+    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.gitconfig,target=/run/host/gitconfig,type=bind,readonly",
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.kube,target=/root/.kube,type=bind",
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.oci,target=/root/.oci,type=bind,readonly",
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.ssh,target=/run/host/ssh,type=bind,readonly",

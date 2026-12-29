@@ -1,7 +1,7 @@
 # Dev container
 
 Debian with the CLIs from [`mise.toml`](https://github.com/davydehaas98/homelab/blob/main/mise.toml) and Claude Code, on Windows or macOS.
-It mounts `~/.claude/CLAUDE.md`, `~/.kube`, `~/.oci`, `~/.ssh` and `~/.talos` from the host, all read-only except `~/.kube` and `~/.talos`.
+It mounts `~/.claude/CLAUDE.md`, `~/.gitconfig`, `~/.kube`, `~/.oci`, `~/.ssh` and `~/.talos` from the host, all read-only except `~/.kube` and `~/.talos`.
 Versions Renovate bumps install on first use, without a rebuild.
 
 ## Podman
@@ -59,5 +59,5 @@ server in the cluster (`kubernetes/monitoring/grafana-mcp`), which needs the `se
 ## Git
 
 Git in the container signs commits and authenticates to GitHub with a copy of `~/.ssh/id_ed25519`, without an SSH agent.
-VS Code copies the name, email and signing settings from `~/.gitconfig`; reopen the container after changing it.
+Its name, email and signing settings come from the host's `~/.gitconfig`.
 Check with `ssh -T git@github.com`.

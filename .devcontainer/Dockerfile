@@ -12,7 +12,7 @@ RUN mise install
 
 ENV CLAUDE_CONFIG_DIR=/root/.claude
 
-# Over the ~/.gitconfig VS Code copies in, whose key and signing program are the host's
+# Over the host's ~/.gitconfig, whose key and signing program are for the host
 ENV GIT_CONFIG_COUNT=2 \
     GIT_CONFIG_KEY_0=user.signingkey GIT_CONFIG_VALUE_0=/root/.ssh/id_ed25519 \
     GIT_CONFIG_KEY_1=gpg.ssh.program GIT_CONFIG_VALUE_1=ssh-keygen
@@ -20,6 +20,7 @@ ENV GIT_CONFIG_COUNT=2 \
 # For the desktop app's SSH sessions
 RUN apt-get update && apt-get install -y --no-install-recommends openssh-server && rm -rf /var/lib/apt/lists/* \
     && git config --system --add safe.directory /workspaces/homelab \
+    && git config --system include.path /run/host/gitconfig \
     && echo 'export PATH="/opt/mise/shims:${PATH}"' > /etc/profile.d/mise.sh
 COPY .devcontainer/sshd.conf /etc/ssh/sshd_config.d/homelab.conf
 COPY .devcontainer/sshd.sh /usr/local/bin/sshd.sh
