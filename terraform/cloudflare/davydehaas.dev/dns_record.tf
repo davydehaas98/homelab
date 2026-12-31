@@ -1,5 +1,5 @@
 resource "cloudflare_dns_record" "wireguard" {
-  name    = "wireguard"
+  name    = "wireguard.davydehaas.dev"
   ttl     = 1
   type    = "CNAME"
   zone_id = var.zone_id
@@ -19,7 +19,7 @@ resource "cloudflare_dns_record" "spf1" {
 }
 
 resource "cloudflare_dns_record" "dmarc" {
-  name    = "_dmarc"
+  name    = "_dmarc.davydehaas.dev"
   ttl     = 1
   type    = "TXT"
   zone_id = var.zone_id
@@ -29,7 +29,7 @@ resource "cloudflare_dns_record" "dmarc" {
 }
 
 resource "cloudflare_dns_record" "dkim1" {
-  name    = "*._domainkey"
+  name    = "*._domainkey.davydehaas.dev"
   ttl     = 1
   type    = "TXT"
   zone_id = var.zone_id
@@ -128,7 +128,7 @@ locals {
 resource "cloudflare_dns_record" "kubernetes_app" {
   for_each = toset(concat(local.kubernetes_apps, local.kubernetes_aliases))
 
-  name    = each.value
+  name    = "${each.value}.davydehaas.dev"
   ttl     = 1
   type    = "A"
   zone_id = var.zone_id
@@ -142,7 +142,7 @@ resource "cloudflare_dns_record" "kubernetes_app" {
 resource "cloudflare_dns_record" "kubernetes_private_app" {
   for_each = toset(local.kubernetes_private_apps)
 
-  name    = each.value
+  name    = "${each.value}.davydehaas.dev"
   ttl     = 1
   type    = "A"
   zone_id = var.zone_id
@@ -154,7 +154,7 @@ resource "cloudflare_dns_record" "kubernetes_private_app" {
 
 # Other names get the gateway's 404 page instead of a DNS error
 resource "cloudflare_dns_record" "wildcard" {
-  name    = "*"
+  name    = "*.davydehaas.dev"
   ttl     = 1
   type    = "A"
   zone_id = var.zone_id
@@ -168,7 +168,7 @@ resource "cloudflare_dns_record" "wildcard" {
 resource "cloudflare_dns_record" "game_server" {
   for_each = local.game_servers
 
-  name    = each.key
+  name    = "${each.key}.davydehaas.dev"
   ttl     = 1
   type    = "A"
   zone_id = var.zone_id

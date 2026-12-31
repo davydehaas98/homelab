@@ -2,7 +2,7 @@
 resource "cloudflare_dns_record" "wildcard" {
   provider = cloudflare.nl
 
-  name    = "*"
+  name    = "*.davydehaas.nl"
   ttl     = 1
   type    = "CNAME"
   zone_id = var.zone_id
@@ -14,7 +14,7 @@ resource "cloudflare_dns_record" "wildcard" {
 resource "cloudflare_dns_record" "plex" {
   provider = cloudflare.nl
 
-  name    = "plex"
+  name    = "plex.davydehaas.nl"
   ttl     = 1
   type    = "CNAME"
   zone_id = var.zone_id
@@ -26,7 +26,7 @@ resource "cloudflare_dns_record" "plex" {
 resource "cloudflare_dns_record" "vpn" {
   provider = cloudflare.nl
 
-  name    = "vpn"
+  name    = "vpn.davydehaas.nl"
   ttl     = 1
   type    = "CNAME"
   zone_id = var.zone_id
@@ -38,7 +38,7 @@ resource "cloudflare_dns_record" "vpn" {
 resource "cloudflare_dns_record" "wireguard" {
   provider = cloudflare.nl
 
-  name    = "wireguard"
+  name    = "wireguard.davydehaas.nl"
   ttl     = 1
   type    = "CNAME"
   zone_id = var.zone_id
@@ -85,7 +85,7 @@ resource "cloudflare_dns_record" "mx" {
 resource "cloudflare_dns_record" "dmarc" {
   provider = cloudflare.nl
 
-  name    = "_dmarc"
+  name    = "_dmarc.davydehaas.nl"
   ttl     = 1
   type    = "TXT"
   zone_id = var.zone_id
@@ -97,7 +97,7 @@ resource "cloudflare_dns_record" "dmarc" {
 resource "cloudflare_dns_record" "dkim1" {
   provider = cloudflare.nl
 
-  name    = "*._domainkey"
+  name    = "*._domainkey.davydehaas.nl"
   ttl     = 1
   type    = "TXT"
   zone_id = var.zone_id
@@ -109,7 +109,7 @@ resource "cloudflare_dns_record" "dkim1" {
 resource "cloudflare_dns_record" "dkim_cf2024" {
   provider = cloudflare.nl
 
-  name    = "cf2024-1._domainkey"
+  name    = "cf2024-1._domainkey.davydehaas.nl"
   ttl     = 1
   type    = "TXT"
   zone_id = var.zone_id
