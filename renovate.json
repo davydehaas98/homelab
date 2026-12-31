@@ -65,6 +65,9 @@
         "talosctl"
       ],
       "groupName": "talos",
+      "group": {
+        "commitMessageTopic": "{{groupName}} ({{currentVersion}} → {{newVersion}})"
+      },
       "separateMinorPatch": false,
       "separateMultipleMinor": false
     },
@@ -75,6 +78,9 @@
         "kubectl"
       ],
       "groupName": "kubernetes",
+      "group": {
+        "commitMessageTopic": "{{groupName}} ({{currentVersion}} → {{newVersion}})"
+      },
       "separateMinorPatch": false,
       "separateMultipleMinor": false
     },
