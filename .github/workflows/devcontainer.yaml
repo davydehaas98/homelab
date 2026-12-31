@@ -33,4 +33,7 @@ jobs:
         run: docker build --secret id=github_token,env=GITHUB_TOKEN -t homelab-dev -f .devcontainer/Dockerfile .
 
       - name: Check tools
-        run: docker run --rm homelab-dev sh -c 'test -z "$(mise ls --missing --no-header)" && claude --version && kubectl version --client'
+        run: |
+          docker run --rm homelab-dev sh -c '
+            test -z "$(mise ls --missing --no-header)" && claude --version && kubectl version --client
+          '
