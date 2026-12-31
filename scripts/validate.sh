@@ -69,18 +69,18 @@ check_images() {
     return "${STATUS}"
 }
 
-# The files git tracks, without those deleted but not committed yet
-tracked() {
-    git ls-files "$@" | while read -r FILE; do
+# The files git tracks and new ones it does not ignore, without those deleted but not committed yet
+repo_files() {
+    git ls-files --cached --others --exclude-standard "$@" | while read -r FILE; do
         if [ -f "${FILE}" ]; then echo "${FILE}"; fi
     done
 }
 
 echo "Linting YAML.."
-tracked '*.yaml' '*.yml' | xargs yamllint
+repo_files '*.yaml' '*.yml' | xargs yamllint
 
 echo "Linting scripts and workflows.."
-tracked '*.sh' | xargs shellcheck --severity warning
+repo_files '*.sh' | xargs shellcheck --severity warning
 actionlint
 
 for APP in "$@"; do
