@@ -15,6 +15,11 @@ gateway-helm:
       extensionApis:
         enableBackend: true
 
+# The module with Coraza, see templates/waf.yaml. Each release supports only some Envoy versions.
+waf:
+  image:
+    reference: ghcr.io/tetratelabs/built-on-envoy/composer:0.18.0
+
 # Redirected to the same name under davydehaas.dev
 nlRedirects:
   - actual

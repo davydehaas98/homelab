@@ -16,6 +16,10 @@ It also does, for every route:
 - Security headers. The content security policy and frame options are only added where an app sets none.
 - Its own error page on 502, 503 and 504, and a 404 page for unknown names.
 
+The web application firewall, Coraza with the OWASP rules (`templates/waf.yaml`), runs on the private gateway only for
+now. It logs attacks and blocks nothing. It does not inspect request bodies, and a value that matches, such as a cookie,
+ends up in Loki. Check that its module supports the new Envoy version before updating either.
+
 The login in front of an app is a `SecurityPolicy` of the app, see [Authentik](authentik.md).
 
 Also here: the redirects from `davydehaas.nl` (`nlRedirects` in `values.yaml`), and the route to Plex, which points at

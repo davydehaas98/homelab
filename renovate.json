@@ -52,6 +52,13 @@
       "automerge": true
     },
     {
+      "description": "The WAF module has to support the running Envoy version, and a broken one takes down the gateway.",
+      "matchPackageNames": [
+        "ghcr.io/tetratelabs/built-on-envoy/composer"
+      ],
+      "automerge": false
+    },
+    {
       "description": "The personal website is my own image, so every release merges.",
       "matchPackageNames": [
         "ghcr.io/davydehaas98/personal-website"

@@ -3,6 +3,13 @@ kind: EnvoyProxy
 metadata:
   name: envoy-gateway
 spec:
+  dynamicModules:
+    - name: composer
+      source:
+        type: Local
+        local:
+          path: /etc/envoy/dynamic-modules/libcomposer.so
+      doNotClose: true
   provider:
     type: Kubernetes
     kubernetes:
@@ -23,13 +30,27 @@ spec:
                           cpu: 10m
                           memory: 100Mi
         replicas: 3
+        pod:
+          volumes:
+            - name: dynamic-modules
+              image:
+                reference: {{ .Values.waf.image.reference }}
+                pullPolicy: IfNotPresent
         container:
+          env:
+            # The Go module needs it, see its documentation
+            - name: GODEBUG
+              value: "cgocheck=0"
+          volumeMounts:
+            - name: dynamic-modules
+              mountPath: /etc/envoy/dynamic-modules
+              readOnly: true
           resources:
             limits:
               memory: 400Mi
             requests:
               cpu: 30m
-              memory: 150Mi
+              memory: 250Mi
       # maxUnavailable, so a replica that cannot start never blocks a drain
       envoyPDB:
         maxUnavailable: 1

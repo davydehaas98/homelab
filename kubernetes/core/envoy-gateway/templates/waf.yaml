@@ -1,0 +1,35 @@
+# Coraza with the OWASP rules. It only logs what it would block. Bodies are not inspected, as that buffers uploads.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyExtensionPolicy
+metadata:
+  name: waf
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: envoy-gateway-private
+  dynamicModule:
+    - name: composer
+      filterName: coraza-waf
+      config:
+        mode: REQUEST_ONLY
+        request_uri_path_only: true
+        log_to_envoy: false
+        metrics:
+          authority_label: virtual_host_name
+          rule_matches: true
+        directives:
+          - Include @coraza.conf
+          - SecRuleEngine DetectionOnly
+          - SecRequestBodyAccess Off
+          - SecResponseBodyAccess Off
+          # The audit log would put cookies and tokens in Loki
+          - SecAuditEngine Off
+          - Include @crs-setup.conf
+          # The default allows only GET, HEAD, POST and OPTIONS; the APIs and WebDAV use the rest
+          - >-
+            SecAction "id:900200,phase:1,pass,t:none,nolog,setvar:'tx.allowed_methods=GET HEAD POST OPTIONS PUT PATCH
+            DELETE PROPFIND PROPPATCH MKCOL COPY MOVE LOCK UNLOCK REPORT SEARCH'"
+          - Include @owasp_crs/*.conf
+          # Repeats the score of each match
+          - SecRuleRemoveById 980170
