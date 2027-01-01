@@ -78,8 +78,8 @@
       "type": "stat",
       "title": "Requests it would block",
       "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
+        "type": "loki",
+        "uid": "loki"
       },
       "gridPos": {
         "x": 6,
@@ -90,14 +90,12 @@
       "targets": [
         {
           "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
+            "type": "loki",
+            "uid": "loki"
           },
-          "expr": "sum(increase(envoy_dynamicmodulescustom_waf_rule_matched{rule_id=\"949110\"}[$__range])) or vector(0)",
-          "legendFormat": "",
-          "refId": "A",
-          "instant": true,
-          "range": false
+          "expr": "sum(count_over_time({namespace=\"envoy-gateway\", container=\"envoy\"} |= \"Coraza: Warning\" | json | line_format \"{{.msg}}\" | regexp `\\[id \"(?P<rule_id>\\d+)\"\\]` | rule_id = \"949110\" [$__range])) or vector(0)",
+          "queryType": "instant",
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -242,8 +240,8 @@
       "type": "timeseries",
       "title": "Matches by rule",
       "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
+        "type": "loki",
+        "uid": "loki"
       },
       "gridPos": {
         "x": 0,
@@ -254,14 +252,13 @@
       "targets": [
         {
           "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
+            "type": "loki",
+            "uid": "loki"
           },
-          "expr": "sum by (rule_id) (increase(envoy_dynamicmodulescustom_waf_rule_matched{rule_id!~\"949.*\"}[$__rate_interval])) > 0",
+          "expr": "sum by (rule_id) (count_over_time({namespace=\"envoy-gateway\", container=\"envoy\"} |= \"Coraza: Warning\" | json | line_format \"{{.msg}}\" | regexp `\\[id \"(?P<rule_id>\\d+)\"\\]` | rule_id !~ \"949.*\" [$__interval]))",
           "legendFormat": "{{rule_id}}",
-          "refId": "A",
-          "instant": false,
-          "range": true
+          "queryType": "range",
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -290,7 +287,7 @@
     },
     {
       "id": 6,
-      "type": "timeseries",
+      "type": "bargauge",
       "title": "Matches by route",
       "datasource": {
         "type": "prometheus",
@@ -308,36 +305,41 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum by (authority) (increase(envoy_dynamicmodulescustom_waf_rule_matched{rule_id!~\"949.*\"}[$__rate_interval])) > 0",
+          "expr": "sort_desc(sum by (authority) (max_over_time(envoy_dynamicmodulescustom_waf_rule_matched{rule_id!~\"949.*\"}[$__range])))",
           "legendFormat": "{{authority}}",
           "refId": "A",
-          "instant": false,
-          "range": true
+          "instant": true,
+          "range": false
         }
       ],
       "fieldConfig": {
         "defaults": {
           "unit": "short",
-          "custom": {
-            "drawStyle": "bars",
-            "fillOpacity": 60,
-            "stacking": {
-              "mode": "normal"
-            }
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
           }
         },
         "overrides": []
       },
       "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom"
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "desc"
+        "displayMode": "basic",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
         }
-      }
+      },
+      "description": "Counted from the start of each gateway pod, also before the time range"
     },
     {
       "id": 7,
