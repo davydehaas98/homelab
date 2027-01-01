@@ -99,6 +99,8 @@ cilium:
     enabled: true
     # Grafana only reads ConfigMaps of its own namespace
     namespace: grafana
+    annotations:
+      grafana_folder: Networking
 
   hubble:
     tls:
@@ -121,6 +123,8 @@ cilium:
       dashboards:
         enabled: true
         namespace: grafana
+        annotations:
+          grafana_folder: Networking
 
     relay:
       enabled: true

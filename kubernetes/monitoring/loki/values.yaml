@@ -90,10 +90,9 @@ loki:
 
   monitoring:
     namespace: grafana
+    # Most of them expect Loki as separate services; those that fit are in grafana-dashboards
     dashboards:
-      enabled: true
-      annotations:
-        grafana_folder: Loki
+      enabled: false
     serviceMonitor:
       enabled: true
 

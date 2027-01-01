@@ -1,6 +1,7 @@
-{{- $files := .Files.Glob "dashboards/**.json" }}
+{{- /* The folder of a file in dashboards/ is its folder in Grafana */ -}}
+{{- $files := .Files.Glob "dashboards/*/*.json" }}
 {{- range $path, $fileContents := $files }}
-{{- $dashboardName := regexReplaceAll "(^.*/)(.*)\\.json$" $path "${2}" }}
+{{- $dashboardName := trimSuffix ".json" (base $path) }}
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -9,6 +10,8 @@ metadata:
   namespace: grafana
   labels:
     grafana_dashboard: "1"
+  annotations:
+    grafana_folder: {{ base (dir $path) }}
 data:
   {{ $dashboardName }}.json: {{ $.Files.Get $path | toJson }}
 {{- end }}

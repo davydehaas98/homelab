@@ -97,6 +97,10 @@ argo-cd:
       requests:
         cpu: 30m
         memory: 150Mi
+    metrics:
+      enabled: true
+      serviceMonitor:
+        enabled: true
 
   repoServer:
     replicas: 2

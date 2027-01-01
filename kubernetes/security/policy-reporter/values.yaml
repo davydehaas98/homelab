@@ -39,3 +39,12 @@ policy-reporter:
 
   monitoring:
     enabled: true
+    grafana:
+      # Grafana only reads ConfigMaps of its own namespace
+      namespace: grafana
+      folder:
+        name: Security
+      dashboards:
+        enable:
+          # There are no ClusterPolicyReports
+          clusterPolicyReportDetails: false
