@@ -1,0 +1,4 @@
+deploy: true
+# Privileged for the host's disks, which this namespace allows and Kyverno excludes
+namespace: prometheus-node-exporter
+description: Disk health (SMART)

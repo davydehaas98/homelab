@@ -1,0 +1,65 @@
+prometheus-smartctl-exporter:
+  fullnameOverride: smartctl-exporter
+
+  # The only node with disks that matter; the others run from eMMC or an SD card, which have no SMART
+  nodeSelector:
+    kubernetes.io/hostname: midgard-0
+
+  resources:
+    limits:
+      memory: 100Mi
+    requests:
+      cpu: 10m
+      memory: 30Mi
+
+  # Only binds a role for PodSecurityPolicies, which Kubernetes no longer has
+  rbac:
+    create: false
+
+  serviceMonitor:
+    enabled: true
+
+  # On top of the chart's own rules, which miss the sector counts of a hard disk
+  prometheusRules:
+    enabled: true
+    rules:
+      # Hard disks wear faster above 55°C; the NVMe runs hotter and reports its own limit as a critical warning
+      smartCTLDDeviceTemperature:
+        expr: smartctl_device_temperature{temperature_type="current", device!~"nvme.*"} > 55
+        for: 15m
+        annotations:
+          summary: Disk is hotter than 55°C
+          description: "Disk {{ $labels.device }} on {{ $labels.instance }} is {{ $value }}°C."
+      diskUnreadableSectors:
+        enabled: true
+        alert: DiskUnreadableSectors
+        expr: smartctl_device_attribute{attribute_id=~"197|198", attribute_value_type="raw"} > 0
+        for: 15m
+        annotations:
+          summary: Disk has unreadable sectors
+          description: >-
+            Disk {{ $labels.device }} on {{ $labels.instance }} reports {{ $value }} for
+            {{ $labels.attribute_name }}. Check its backups and plan a replacement.
+        labels:
+          severity: critical
+      diskReallocatedSectorsGrowing:
+        enabled: true
+        alert: DiskReallocatedSectorsGrowing
+        expr: delta(smartctl_device_attribute{attribute_id="5", attribute_value_type="raw"}[1d]) > 0
+        annotations:
+          summary: Disk is replacing bad sectors
+          description: >-
+            Disk {{ $labels.device }} on {{ $labels.instance }} moved more sectors to its spare area in the last day.
+            A count that keeps growing means the disk is failing.
+        labels:
+          severity: warning
+      smartctlExporterMissing:
+        enabled: true
+        alert: SmartctlExporterMissing
+        expr: absent(smartctl_device_smart_status)
+        for: 1h
+        annotations:
+          summary: No disk health is reported
+          description: The smartctl exporter is down or finds no disks, so the other disk alerts cannot fire.
+        labels:
+          severity: warning
