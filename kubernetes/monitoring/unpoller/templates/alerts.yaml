@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: unpoller
+spec:
+  groups:
+    - name: unpoller
+      rules:
+        - alert: UnpollerStale
+          # -1 until the first answer; after that the old values stay, so the graphs look alive
+          expr: unpoller_prometheus_cache_age_seconds > 900 or unpoller_prometheus_cache_age_seconds < 0
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "UnPoller gets no data from the UniFi gateway"
+            description: "The gateway does not answer, or refuses the account in the Secret unpoller-credentials; see the log of UnPoller."

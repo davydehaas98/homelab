@@ -1,0 +1,35 @@
+image:
+  repository: ghcr.io/unpoller/unpoller
+  tag: v5.16.1
+
+port: 9130
+
+kind: Deployment
+
+env:
+  UP_INFLUXDB_DISABLE: "true"
+  UP_UNIFI_DEFAULT_URL: https://192.168.1.1
+  # Each of these requests leaks memory on the gateway (unpoller issue 1119)
+  UP_UNIFI_DEFAULT_SKIP_DEVICE_TAGS: "true"
+
+# UP_UNIFI_DEFAULT_USER and UP_UNIFI_DEFAULT_PASS, of a local UniFi account that can only view
+envFrom:
+  - secretRef:
+      name: unpoller-credentials
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+securityContext:
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+resources:
+  limits:
+    memory: 150Mi
+  requests:
+    cpu: 10m
+    memory: 50Mi
