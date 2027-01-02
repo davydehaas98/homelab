@@ -5,7 +5,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
     && ln -sf /usr/share/zoneinfo/Europe/Amsterdam /etc/localtime
 
 # Trusting the workspace's mise.toml installs bumped versions on first use
-COPY --from=jdxcode/mise:2026.12.21 /usr/local/bin/mise /usr/local/bin/mise
+COPY --from=jdxcode/mise:2027.1.1 /usr/local/bin/mise /usr/local/bin/mise
 ENV MISE_DATA_DIR=/opt/mise \
     MISE_TRUSTED_CONFIG_PATHS=/workspaces \
     PATH="/opt/mise/shims:${PATH}"
