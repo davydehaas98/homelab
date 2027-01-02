@@ -23,7 +23,7 @@ jellyfin:
       memory: 2.5Gi
     requests:
       cpu: 300m
-      memory: 700Mi
+      memory: 600Mi
 
   tolerations:
     - key: davydehaas.dev/dedicated

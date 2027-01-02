@@ -38,7 +38,7 @@ resources:
     memory: 700Mi
   requests:
     cpu: 30m
-    memory: 400Mi
+    memory: 250Mi
 
 persistence:
   size: 2Gi
