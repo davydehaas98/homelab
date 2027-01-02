@@ -14,7 +14,7 @@ kubeseal = "0.41.2"
 shellcheck = "0.12.0"
 stern = "1.35.0"
 # Keep equal to the Talos version on the nodes
-talosctl = "1.14.9"
+talosctl = "1.15.0"
 terraform = "1.17.3"
 # For pipx
 uv = "0.14.0"
