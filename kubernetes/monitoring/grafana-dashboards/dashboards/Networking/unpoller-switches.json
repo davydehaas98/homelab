@@ -1784,7 +1784,7 @@
               "refId": "L"
             },
             {
-              "expr": "unpoller_device_port_satisfaction_percent{port_id=\"$Port\", site_name=~\"$Site\"}",
+              "expr": "unpoller_device_port_satisfaction_ratio{port_id=\"$Port\", site_name=~\"$Site\"}",
               "format": "time_series",
               "hide": false,
               "instant": true,
